@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="ys-motif-rocket-t ys-motif-rocket-d">
+  <title id="ys-motif-rocket-t">Yusuf Soft rocket motif</title>
+  <desc id="ys-motif-rocket-d">Hand-inked editorial rocket in ivory, charcoal, and flat Warm Golden Yellow nose cone, fins, and lift strokes. Derived from 'The Architect' illustration; locked colors, do not recolor.</desc>
+  <g transform="rotate(32 64 64)">
+    <path d="M64 14 C76 26 82 44 82 66 L82 86 L46 86 L46 66 C46 44 52 26 64 14 Z" fill="#F7F5EF" stroke="#171717" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M64 14 C69 20 73 26 76 33 L52 33 C55 26 59 20 64 14 Z" fill="#F5B900" stroke="#171717" stroke-width="3.5" stroke-linejoin="round"/>
+    <circle cx="64" cy="53" r="9" fill="#171717"/>
+    <path d="M60 49 C62 47 65 47 67 48" fill="none" stroke="#F7F5EF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M46 60 L30 82 L46 86 Z" fill="#F5B900" stroke="#171717" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M82 60 L98 82 L82 86 Z" fill="#F5B900" stroke="#171717" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M53 86 L75 86 L71 96 L57 96 Z" fill="#171717" stroke="#171717" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M58 104 L61 114 M70 104 L67 114" fill="none" stroke="#F5B900" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M27 108 L21 114 M37 114 L33 120" fill="none" stroke="#171717" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

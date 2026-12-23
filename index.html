@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yusuf Soft — Build what lasts.</title>
+  <meta name="description" content="Yusuf Soft brand operating system: strategy, editorial ink identity, locked character illustration system, design tokens, and product UI foundations.">
+  <meta name="theme-color" content="#171717">
+  <link rel="icon" type="image/svg+xml" href="05_ASSETS/logo/yusuf-soft-favicon.svg">
+  <style>
+    /* Mirrors 04_DESIGN_TOKENS/tokens.css — texture + locked palette tokens */
+    :root {
+      --ys-yellow: #F5B900; --ys-yellow-hover: #DDA400;
+      --ys-black: #171717; --ys-ivory: #F7F5EF;
+      --ys-bg-canvas: var(--ys-ivory); --ys-bg-surface: #FFFFFF; --ys-bg-subtle: #EFECE3;
+      --ys-ink: var(--ys-black); --ys-ink-2: #52524E; --ys-line: #171717; --ys-line-soft: #D6D2C6;
+      --ys-grain-opacity: 0.03;
+      --ys-rule: 1px; --ys-ink-contour: 4px; --ys-ink-detail: 2.5px;
+      --ys-space-1: 4px; --ys-space-2: 8px; --ys-space-3: 12px; --ys-space-4: 16px;
+      --ys-space-5: 24px; --ys-space-6: 32px; --ys-space-8: 48px; --ys-space-10: 64px; --ys-space-12: 96px;
+      --ys-font-latin: "Space Grotesk", "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
+      --ys-font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+      --ys-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ys-fast: 120ms cubic-bezier(.2,0,0,1);
+      --ys-base: 200ms cubic-bezier(.2,0,0,1);
+    }
+    [data-theme="dark"] {
+      --ys-bg-canvas: var(--ys-black); --ys-bg-surface: #212121; --ys-bg-subtle: #2A2A2A;
+      --ys-ink: var(--ys-ivory); --ys-ink-2: #B8B5AC; --ys-line: #454542; --ys-line-soft: #353533;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--ys-bg-canvas); color: var(--ys-ink);
+      font-family: var(--ys-font-latin); font-size: 16px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    [dir="rtl"] body { font-family: var(--ys-font-arabic); font-size: 15.2px; }
+    /* Shared paper grain — same filter as 09_BRAND_BOOK.html and texture.grain tokens */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: var(--ys-grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--ys-yellow); outline-offset: 3px; }
+    .wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--ys-space-5); }
+    .mono { font-family: var(--ys-font-mono); font-size: 12px; letter-spacing: .06em; }
+    .eyebrow { font-family: var(--ys-font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ys-ink-2); }
+    .gold-dot { display: inline-block; width: 9px; height: 9px; background: var(--ys-yellow); border: 1px solid var(--ys-black); border-radius: 50%; margin-inline-end: 8px; vertical-align: middle; }
+
+    /* Navigation */
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: var(--ys-space-4); border-block-end: var(--ys-rule) solid var(--ys-line); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; letter-spacing: .05em; font-size: 15px; }
+    .brand img { width: 34px; height: 34px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: var(--ys-space-5); flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; font-size: 13px; font-weight: 600; padding-block: 8px; border-block-end: 2px solid transparent; }
+    .nav-links a[aria-current="page"] { border-block-end-color: var(--ys-yellow); }
+    .nav-tools { display: flex; gap: var(--ys-space-2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
+      padding-inline: 20px; border: var(--ys-rule) solid var(--ys-line); border-radius: 4px;
+      background: transparent; color: var(--ys-ink); font: inherit; font-size: 14px; font-weight: 600;
+      text-decoration: none; cursor: pointer; transition: background var(--ys-fast);
+    }
+    .btn:hover { background: var(--ys-bg-subtle); }
+    .btn--primary { background: var(--ys-yellow); color: var(--ys-black); }
+    .btn--primary:hover { background: var(--ys-yellow-hover); }
+    .btn--sm { min-height: 32px; padding-inline: 12px; font-size: 12px; }
+    .btn--lg { min-height: 48px; padding-inline: 24px; }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--ys-space-10); align-items: center; padding-block: var(--ys-space-12) var(--ys-space-10); position: relative; }
+    .hero h1 { font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 1.06; letter-spacing: -.03em; font-weight: 700; margin: var(--ys-space-4) 0 var(--ys-space-4); }
+    [dir="rtl"] .hero h1 { letter-spacing: 0; font-size: 0.95em; }
+    .hero .lead { font-size: 18px; line-height: 1.6; color: var(--ys-ink-2); max-width: 56ch; margin: 0 0 var(--ys-space-6); }
+    .hero-actions { display: flex; gap: var(--ys-space-3); flex-wrap: wrap; }
+    .hero-marks { display: flex; gap: 18px; align-items: center; margin-block-start: var(--ys-space-8); }
+    .hero-marks img { width: 40px; height: 40px; }
+    .hero-marks span { font-size: 12px; color: var(--ys-ink-2); }
+
+    /* Illustration paper plate */
+    .plate { position: relative; background: var(--ys-ivory); border: var(--ys-rule) solid #171717; border-radius: 8px; padding: 16px; }
+    .plate-frame { position: relative; border: var(--ys-rule) solid #171717; background: var(--ys-ivory); overflow: hidden; }
+    .plate-frame img { display: block; width: 100%; height: auto; }
+    .plate-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block-start: 12px; font-size: 11px; color: #52524E; }
+    .plate-stamp {
+      position: absolute; top: 28px; inset-inline-end: 28px; width: 46px; height: 46px;
+      border: var(--ys-rule) solid #171717; background: var(--ys-yellow); border-radius: 50%;
+      display: grid; place-items: center; font-family: var(--ys-font-mono); font-size: 10px; font-weight: 700; color: #171717;
+    }
+    .ink-arc { position: absolute; inset-inline-start: -34px; bottom: -22px; width: 110px; height: 110px; pointer-events: none; }
+
+    /* Sections */
+    section { padding-block: var(--ys-space-10); border-block-start: var(--ys-rule) solid var(--ys-line); }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ys-space-4); margin-block-end: var(--ys-space-4); }
+    h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); line-height: 1.18; letter-spacing: -.02em; margin: 0; font-weight: 700; }
+    [dir="rtl"] h2 { letter-spacing: 0; }
+    .section-head img { width: 56px; height: 56px; flex: none; }
+    .lead { color: var(--ys-ink-2); max-width: 70ch; margin: 0 0 var(--ys-space-6); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--ys-space-4); }
+    .card { background: var(--ys-bg-surface); border: var(--ys-rule) solid var(--ys-line); border-radius: 6px; padding: var(--ys-space-5); text-decoration: none; display: block; transition: box-shadow var(--ys-fast), transform var(--ys-fast); }
+    a.card:hover { box-shadow: 4px 4px 0 var(--ys-yellow); transform: translate(-1px, -1px); }
+    [dir="rtl"] a.card:hover { transform: translate(1px, -1px); }
+    .card h3 { font-size: 17px; margin: 0 0 8px; font-weight: 700; }
+    .card p { font-size: 14px; color: var(--ys-ink-2); margin: 0; }
+    .card .num { font-family: var(--ys-font-mono); font-size: 11px; color: var(--ys-ink-2); display: block; margin-block-end: 12px; }
+    .motif-card { text-align: center; }
+    .motif-card img { width: 84px; height: 84px; display: block; margin: 0 auto 12px; }
+    .motif-card strong { display: block; font-size: 13px; }
+
+    /* Scene prompt cards */
+    .scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--ys-space-4); }
+    .scene { background: var(--ys-bg-surface); border: var(--ys-rule) solid var(--ys-line); border-radius: 6px; padding: var(--ys-space-5); display: flex; flex-direction: column; gap: 10px; }
+    .scene-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .scene-id { font-family: var(--ys-font-mono); font-size: 11px; background: var(--ys-yellow); color: var(--ys-black); border: var(--ys-rule) solid #171717; padding: 2px 8px; font-weight: 700; }
+    .scene h3 { margin: 0; font-size: 17px; }
+    .scene p { margin: 0; font-size: 13px; color: var(--ys-ink-2); flex: 1; }
+    .scene-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-block-start: 6px; }
+    .lock-banner { display: flex; gap: var(--ys-space-4); align-items: center; border: var(--ys-rule) solid var(--ys-line); border-inline-start: 4px solid var(--ys-yellow); background: var(--ys-bg-surface); padding: var(--ys-space-5); margin-block-end: var(--ys-space-6); border-radius: 6px; }
+    .lock-banner img { width: 64px; height: 64px; flex: none; }
+    .lock-banner p { margin: 6px 0 0; font-size: 14px; color: var(--ys-ink-2); }
+
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ys-space-4); }
+    .swatch { border: var(--ys-rule) solid var(--ys-line); border-radius: 4px; overflow: hidden; background: var(--ys-bg-surface); }
+    .swatch-color { height: 84px; border-block-end: var(--ys-rule) solid var(--ys-line-soft); }
+    .swatch-meta { padding: 12px 16px; font-size: 13px; font-weight: 600; }
+    .swatch-meta code { display: block; font-family: var(--ys-font-mono); font-size: 11px; font-weight: 400; color: var(--ys-ink-2); }
+
+    footer { padding-block: var(--ys-space-6); border-block-start: var(--ys-rule) solid var(--ys-line); font-size: 12px; color: var(--ys-ink-2); }
+    footer p { margin: 6px 0; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-block: var(--ys-space-8); gap: var(--ys-space-6); }
+      .nav-links { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top"><img src="05_ASSETS/logo/yusuf-soft-symbol-light.svg" alt=""><span>YUSUF SOFT</span></a>
+        <div class="nav-links">
+          <a href="#language" aria-current="page">Drawing Language</a>
+          <a href="#character">The Architect</a>
+          <a href="#prompts">Prompts</a>
+          <a href="#system">Brand System</a>
+          <a href="09_BRAND_BOOK.html">Brand Book ↗</a>
+        </div>
+        <div class="nav-tools">
+          <button class="btn btn--sm" id="langToggle" type="button" aria-pressed="false">العربية</button>
+          <button class="btn btn--sm" id="themeToggle" type="button" aria-pressed="false">Dark</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div>
+          <p class="eyebrow"><span class="gold-dot" aria-hidden="true"></span>Yusuf Soft · Brand Operating System v1.0</p>
+          <h1 id="heroTitle">Build what lasts.</h1>
+          <p class="lead" id="heroLead">A global software company with one unmistakable signature: editorial hand-ink illustration, one disciplined yellow accent, and a locked character who carries the brand everywhere.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary btn--lg" href="09_BRAND_BOOK.html">Open Brand Book</a>
+            <a class="btn btn--lg" href="#prompts">Get the 6 prompts</a>
+          </div>
+          <div class="hero-marks" aria-hidden="true">
+            <img src="05_ASSETS/brand-marks/motif-lightbulb.svg" alt="">
+            <img src="05_ASSETS/brand-marks/motif-code.svg" alt="">
+            <img src="05_ASSETS/brand-marks/motif-rocket.svg" alt="">
+            <img src="05_ASSETS/brand-marks/motif-triangle.svg" alt="">
+            <img src="05_ASSETS/brand-marks/motif-arrow.svg" alt="">
+            <span id="heroMarksLabel">One ink language across every surface</span>
+          </div>
+        </div>
+        <div class="plate">
+          <div class="plate-frame">
+            <img src="05_ASSETS/illustration/reference/Creative Tech Workspace Portrait.png"
+                 alt="Master reference illustration of The Architect, the locked Yusuf Soft character in a matte black hoodie with fine golden-yellow piping.">
+            <div class="plate-stamp" aria-hidden="true">LOCK</div>
+            <svg class="ink-arc" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+              <path d="M8 102 C12 54 54 12 102 8" stroke="#171717" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 102 C26 62 62 26 102 22" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 6"/>
+              <circle cx="102" cy="8" r="4" fill="#F5B900" stroke="#171717" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="plate-cap mono">
+            <span><span class="gold-dot" aria-hidden="true"></span><span id="plateCap">THE ARCHITECT · MASTER REFERENCE</span></span>
+            <span>YS-ART-REF · #F5B900 / #171717 / #F7F5EF</span>
+          </div>
+        </div>
+      </div>
+
+      <section id="language" aria-labelledby="language-title">
+        <div class="section-head">
+          <h2 id="language-title">One drawing language, everywhere</h2>
+          <img src="05_ASSETS/brand-marks/motif-lightbulb.svg" alt="" aria-hidden="true">
+        </div>
+        <p class="lead" id="languageLead">The character's art direction is the brand's art direction: refined varying-weight charcoal ink, organic imperfect contours, flat color blocking, ≤3% printed paper grain, generous ivory negative space, and exactly one yellow signal. No gradients, no 3D, no gloss, no second accent.</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-color" style="background:#F5B900"></div><div class="swatch-meta">Warm Golden Yellow<code>#F5B900 · primary accent</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#171717"></div><div class="swatch-meta">Deep Charcoal Black<code>#171717 · dominant ink</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F7F5EF"></div><div class="swatch-meta">Soft Ivory White<code>#F7F5EF · paper ground</code></div></div>
+        </div>
+      </section>
+
+      <section id="character" aria-labelledby="character-title">
+        <div class="section-head">
+          <h2 id="character-title">The Architect — locked identity</h2>
+          <img src="05_ASSETS/brand-marks/motif-code.svg" alt="" aria-hidden="true">
+        </div>
+        <div class="lock-banner">
+          <img src="05_ASSETS/brand-marks/motif-rocket.svg" alt="" aria-hidden="true">
+          <div>
+            <strong id="lockTitle">Absolute lock: face, hair, hoodie, palette, ink</strong>
+            <p id="lockText">Only pose, expression, scene composition, and surrounding objects change. Always attach the ORIGINAL reference PNG and paste the verbatim master lock — never a generated derivative. New scenes are generated by you from these prompts; no generated character assets are published here yet.</p>
+            <div style="margin-block-start:14px;display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn btn--sm btn--primary" href="05_ASSETS/illustration/prompts/00-master-lock.md">Master lock ↗</a>
+              <a class="btn btn--sm" href="02_IDENTITY_SYSTEM/04-illustration-system.md">Full system ↗</a>
+              <button class="btn btn--sm" type="button" id="copyMaster">Copy master lock</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card motif-card"><img src="05_ASSETS/brand-marks/motif-lightbulb.svg" alt=""><strong>Ideas &amp; insight</strong></div>
+          <div class="card motif-card"><img src="05_ASSETS/brand-marks/motif-code.svg" alt=""><strong>Engineering &amp; docs</strong></div>
+          <div class="card motif-card"><img src="05_ASSETS/brand-marks/motif-rocket.svg" alt=""><strong>Launch &amp; release</strong></div>
+          <div class="card motif-card"><img src="05_ASSETS/brand-marks/motif-triangle.svg" alt=""><strong>Editorial rhythm</strong></div>
+          <div class="card motif-card"><img src="05_ASSETS/brand-marks/motif-arrow.svg" alt=""><strong>Direction</strong></div>
+        </div>
+      </section>
+
+      <section id="prompts" aria-labelledby="prompts-title">
+        <div class="section-head">
+          <h2 id="prompts-title">Six ready-to-paste scene prompts</h2>
+          <img src="05_ASSETS/brand-marks/motif-arrow.svg" alt="" aria-hidden="true">
+        </div>
+        <p class="lead" id="promptsLead">Each file contains the verbatim master lock, image-verified outfit details, and one complete scene. Attach <code>05_ASSETS/illustration/reference/Creative Tech Workspace Portrait.png</code> as the Master Reference and maximize Character / Image Guidance.</p>
+        <div class="scene-grid">
+          <article class="scene"><div class="scene-top"><span class="scene-id">YS-ART-001</span><span class="mono">4:3 · 16:9</span></div><h3>01 — The Architect</h3><p>Calm precision over a blueprint; portfolio, engineering culture, docs headers.</p><div class="scene-actions"><a class="btn btn--sm" href="05_ASSETS/illustration/prompts/scene-01-the-architect.md">Open .md ↗</a><button class="btn btn--sm copy-prompt" type="button" data-src="05_ASSETS/illustration/prompts/scene-01-the-architect.md">Copy</button></div></article>
+          <article class="scene"><div class="scene-top"><span class="scene-id">YS-ART-002</span><span class="mono">3:4 · 4:5</span></div><h3>02 — The Node Solver</h3><p>Tangling a system into one clean yellow path; architecture and problem-solving.</p><div class="scene-actions"><a class="btn btn--sm" href="05_ASSETS/illustration/prompts/scene-02-the-node-solver.md">Open .md ↗</a><button class="btn btn--sm copy-prompt" type="button" data-src="05_ASSETS/illustration/prompts/scene-02-the-node-solver.md">Copy</button></div></article>
+          <article class="scene"><div class="scene-top"><span class="scene-id">YS-ART-003</span><span class="mono">4:3</span></div><h3>03 — The Print Reviewer</h3><p>Editorial craft and review; case studies, print, brand book spreads.</p><div class="scene-actions"><a class="btn btn--sm" href="05_ASSETS/illustration/prompts/scene-03-the-print-reviewer.md">Open .md ↗</a><button class="btn btn--sm copy-prompt" type="button" data-src="05_ASSETS/illustration/prompts/scene-03-the-print-reviewer.md">Copy</button></div></article>
+          <article class="scene"><div class="scene-top"><span class="scene-id">YS-ART-004</span><span class="mono">16:9 · 3:2</span></div><h3>04 — The Window Pause</h3><p>Quiet confidence; about, thought leadership, wide hero with headline space.</p><div class="scene-actions"><a class="btn btn--sm" href="05_ASSETS/illustration/prompts/scene-04-the-window-pause.md">Open .md ↗</a><button class="btn btn--sm copy-prompt" type="button" data-src="05_ASSETS/illustration/prompts/scene-04-the-window-pause.md">Copy</button></div></article>
+          <article class="scene"><div class="scene-top"><span class="scene-id">YS-ART-005</span><span class="mono">4:3 · 16:9</span></div><h3>05 — The Builder</h3><p>Placing the yellow block at the top; launches, releases, product pages.</p><div class="scene-actions"><a class="btn btn--sm" href="05_ASSETS/illustration/prompts/scene-05-the-builder.md">Open .md ↗</a><button class="btn btn--sm copy-prompt" type="button" data-src="05_ASSETS/illustration/prompts/scene-05-the-builder.md">Copy</button></div></article>
+          <article class="scene"><div class="scene-top"><span class="scene-id">YS-ART-006</span><span class="mono">16:9 · 3:2</span></div><h3>06 — The Signal Operator</h3><p>Level authority at the console; primary homepage hero and flagship launches.</p><div class="scene-actions"><a class="btn btn--sm" href="05_ASSETS/illustration/prompts/scene-06-the-signal-operator.md">Open .md ↗</a><button class="btn btn--sm copy-prompt" type="button" data-src="05_ASSETS/illustration/prompts/scene-06-the-signal-operator.md">Copy</button></div></article>
+        </div>
+      </section>
+
+      <section id="system" aria-labelledby="system-title">
+        <div class="section-head">
+          <h2 id="system-title">Explore the brand operating system</h2>
+          <img src="05_ASSETS/brand-marks/motif-triangle.svg" alt="" aria-hidden="true">
+        </div>
+        <div class="grid">
+          <a class="card" href="09_BRAND_BOOK.html"><span class="num">01 · VISUAL</span><h3>Brand Book</h3><p>Complete visual identity in one offline HTML volume.</p></a>
+          <a class="card" href="06_PRODUCT_UI_FOUNDATIONS/03-starter-page.html"><span class="num">02 · PRODUCT</span><h3>UI Starter Page</h3><p>Live tokens, buttons, fields, dark surface, RTL parity.</p></a>
+          <a class="card" href="00_README.md"><span class="num">03 · INDEX</span><h3>Master README</h3><p>Folder map, locked constants, honest status.</p></a>
+          <a class="card" href="01_BRAND_STRATEGY/01-brand-platform.md"><span class="num">04 · STRATEGY</span><h3>Brand Platform</h3><p>Purpose, positioning, values, architecture, benchmarks.</p></a>
+          <a class="card" href="03_TONE_OF_VOICE/01-voice-and-tone.md"><span class="num">05 · VOICE</span><h3>Voice &amp; Tone</h3><p>English-first global voice with Arabic parity.</p></a>
+          <a class="card" href="04_DESIGN_TOKENS/tokens.json"><span class="num">06 · TOKENS</span><h3>W3C Design Tokens</h3><p>Single source of truth: color, type, ink, grain, motion.</p></a>
+          <a class="card" href="05_ASSETS/README.md"><span class="num">07 · ASSETS</span><h3>Asset Manifest</h3><p>Logos, motifs, templates, exact dimensions and rules.</p></a>
+          <a class="card" href="08_GOVERNANCE/03-brand-checklist.md"><span class="num">08 · GOVERNANCE</span><h3>QA Checklist</h3><p>Pre-launch pass/fail gate for identity, a11y, RTL, legal.</p></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>© 2026 Yusuf Soft</strong> · <span id="footerTag">Build what lasts.</span> · <span id="footerAr" class="ar">يوسف سوفت · أبني ما يدوم.</span></p>
+      <p id="footerNote">Status: brand system and locked prompts published; no generated character artwork is included. Domain DNS appears free but formal trademark clearance and registrar confirmation are pending.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var langBtn = document.getElementById('langToggle');
+      themeBtn.addEventListener('click', function () {
+        var dark = root.getAttribute('data-theme') !== 'dark';
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        themeBtn.setAttribute('aria-pressed', String(dark));
+        themeBtn.textContent = dark ? 'Light' : 'Dark';
+      });
+      langBtn.addEventListener('click', function () {
+        var rtl = root.getAttribute('dir') !== 'rtl';
+        root.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+        root.setAttribute('lang', rtl ? 'ar' : 'en');
+        langBtn.setAttribute('aria-pressed', String(rtl));
+        langBtn.textContent = rtl ? 'English' : 'العربية';
+        document.getElementById('heroTitle').textContent = rtl ? 'ابنِ ما يدوم.' : 'Build what lasts.';
+        document.getElementById('heroLead').textContent = rtl
+          ? 'شركة برمجيات عالمية بتوقيع واحد لا يُخطئ: رسم تحريري بالحبر اليدوي، لون أصفر واحد منضبط، وشخصية ثابتة تحمل البراند في كل مكان.'
+          : 'A global software company with one unmistakable signature: editorial hand-ink illustration, one disciplined yellow accent, and a locked character who carries the brand everywhere.';
+        document.getElementById('heroMarksLabel').textContent = rtl ? 'لغة حبر واحدة على كل الأسطح' : 'One ink language across every surface';
+        document.getElementById('plateCap').textContent = rtl ? 'المعماري · المرجع الرئيسي الثابت' : 'THE ARCHITECT · MASTER REFERENCE';
+        document.getElementById('languageLead').textContent = rtl
+          ? 'اتجاه الرسم للشخصية هو اتجاه البراند كله: خطوط حبر حادة بسماكة متغيرة، كفافات يدوية غير كاملة، ألوان مسطحة، ملمس ورق لا يتجاوز ٣٪، مساحة بيضاء رحبة، وإشارة صفراء واحدة فقط. بدون تدرجات أو ثلاثي الأبعاد أو لمعان.'
+          : 'The character\'s art direction is the brand\'s art direction: refined varying-weight charcoal ink, organic imperfect contours, flat color blocking, ≤3% printed paper grain, generous ivory negative space, and exactly one yellow signal. No gradients, no 3D, no gloss, no second accent.';
+        document.getElementById('lockTitle').textContent = rtl ? 'قفل مطلق: الوجه، الشعر، الهودي، الألوان، والحبر' : 'Absolute lock: face, hair, hoodie, palette, ink';
+        document.getElementById('lockText').textContent = rtl
+          ? 'يتغير فقط الوضعية والتعبير وتكوين المشهد والأشياء المحيطة. أرفق دائمًا الصورة المرجعية الأصلية PNG والصق القفل الثابت حرفيًا، ولا تستخدم صورة مولّدة كمرجع. المشاهد الجديدة تولّدها أنت من هذه البرومبتس؛ لا توجد صور شخصية مولّدة منشورة هنا بعد.'
+          : 'Only pose, expression, scene composition, and surrounding objects change. Always attach the ORIGINAL reference PNG and paste the verbatim master lock — never a generated derivative. New scenes are generated by you from these prompts; no generated character assets are published here yet.';
+        document.getElementById('promptsLead').textContent = rtl
+          ? 'كل ملف فيه القفل الثابت حرفيًا + تفاصيل اللبس المؤكدة من الصورة + مشهد واحد كامل. أرفق الصورة المرجعية الأصلية وارفع قوة الشخصية / توجيه الصورة لأقصى درجة.'
+          : 'Each file contains the verbatim master lock, image-verified outfit details, and one complete scene. Attach the ORIGINAL reference PNG as Master Reference and maximize Character / Image Guidance.';
+        document.getElementById('footerTag').textContent = rtl ? 'ابنِ ما يدوم.' : 'Build what lasts.';
+        document.getElementById('footerNote').textContent = rtl
+          ? 'الحالة: نظام البراند والبرومبتس الثابتة منشورة؛ لا توجد رسوم شخصية مولّدة بعد. النطاق خالٍ مبدئيًا من سجلات DNS، لكن فحص العلامة التجارية وتأكيد التسجيل الرسمي لسه قيد الإتمام.'
+          : 'Status: brand system and locked prompts published; no generated character artwork is included. Domain DNS appears free but formal trademark clearance and registrar confirmation are pending.';
+      });
+      async function copyFrom(path, btn) {
+        var original = btn.textContent;
+        try {
+          var res = await fetch(path);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var text = await res.text();
+          var start = text.indexOf('```text');
+          if (start !== -1) {
+            var end = text.indexOf('```', start + 7);
+            if (end !== -1) text = text.slice(start + 7, end).trim();
+          }
+          await navigator.clipboard.writeText(text);
+          btn.textContent = 'Copied ✓';
+        } catch (e) {
+          btn.textContent = 'Open .md ↗';
+          window.open(path, '_blank');
+          return;
+        }
+        setTimeout(function () { btn.textContent = original; }, 1800);
+      }
+      document.getElementById('copyMaster').addEventListener('click', function () { copyFrom('05_ASSETS/illustration/prompts/00-master-lock.md', this); });
+      document.querySelectorAll('.copy-prompt').forEach(function (btn) {
+        btn.addEventListener('click', function () { copyFrom(btn.getAttribute('data-src'), btn); });
+      });
+    })();
+  </script>
+</body>
+</html>

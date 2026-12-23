@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="ys-motif-tri-t ys-motif-tri-d">
+  <title id="ys-motif-triangle-t">Yusuf Soft triangle motif</title>
+  <desc id="ys-motif-triangle-d">Two asymmetric flat triangles, one Warm Golden Yellow with a refined charcoal ink contour and one solid charcoal, plus a single hand-ink motion stroke. Derived from 'The Architect' illustration; locked colors, do not recolor.</desc>
+  <path d="M16 96 Q32 60 48 28 Q60 62 74 96 Z" fill="#F5B900" stroke="#171717" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M76 32 L112 44 L88 78 Z" fill="#171717" stroke="#171717" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18 110 Q56 102 98 112" fill="none" stroke="#171717" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

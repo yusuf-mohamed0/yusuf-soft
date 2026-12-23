@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yusuf Soft — Brand Book, Edition 1.0</title>
+<meta name="description" content="The visual identity system for Yusuf Soft — Build what lasts. English-first global software brand with full Arabic parity.">
+<meta name="theme-color" content="#171717">
+<style>
+:root{
+  --gold:#F5B900; --charcoal:#171717; --ivory:#F7F5EF;
+  --gold-100:#FDF3D1; --gold-200:#FBE4A0; --gold-300:#F8CF55;
+  --gold-600:#C99400; --gold-700:#9C7400; --gold-800:#8A6700;
+  --gray-100:#EDEAE2; --gray-200:#D9D5CB; --gray-300:#B9B4AA;
+  --gray-400:#9A968E; --gray-500:#6E6B66; --gray-600:#5E5B56;
+  --gray-800:#3D3C39; --gray-900:#262624;
+  --skin-highlight:#E0BD9E; --skin-base:#CFA47F; --skin-shade:#A87B58; --skin-deep:#7D573C;
+  --dark-canvas:#20201E; --dark-raised:#2A2A28;
+  --canvas:var(--ivory); --surface:var(--gray-100); --inverse:var(--charcoal);
+  --ink:var(--charcoal); --ink-2:var(--gray-600); --ink-accent:var(--gold-800);
+  --accent:var(--gold); --accent-subtle:var(--gold-100);
+  --line:var(--gray-200); --line-strong:var(--gray-500); --focus:var(--gold-800);
+  --font-display:'Space Grotesk','IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --font-body:'IBM Plex Sans','Space Grotesk','Segoe UI',system-ui,sans-serif;
+  --font-ar:'IBM Plex Sans Arabic','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px; --s8:64px; --s10:80px; --s12:96px; --s16:128px;
+  --ease-ink:cubic-bezier(.2,0,0,1); --ease-std:cubic-bezier(.4,0,.2,1);
+  --t-fast:200ms; --t-base:320ms; --t-slow:640ms;
+  --sidebar:248px;
+}
+[data-theme="dark"]{
+  --canvas:var(--dark-canvas); --surface:var(--dark-raised); --inverse:var(--ivory);
+  --ink:var(--ivory); --ink-2:var(--gray-400); --ink-accent:var(--gold);
+  --accent-subtle:var(--gray-900); --line:var(--gray-800); --line-strong:var(--gray-400); --focus:var(--gold);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background var(--t-base) var(--ease-std),color var(--t-base) var(--ease-std)}
+body::before{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration-color:var(--gold);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+::selection{background:var(--gold);color:var(--charcoal)}
+:lang(ar),[dir="rtl"]{font-family:var(--font-ar);letter-spacing:0!important}
+
+/* Navigation */
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--charcoal);color:var(--ivory);display:flex;flex-direction:column;padding:32px 24px;z-index:50;border-right:1px solid var(--gray-800)}
+.brand-mini{display:flex;align-items:center;gap:12px;padding-bottom:24px;border-bottom:1px solid var(--gray-800)}
+.brand-mini img{width:40px;height:40px}
+.brand-mini strong{font-family:var(--font-display);font-size:15px;letter-spacing:.06em;display:block;line-height:1.2}
+.brand-mini span{font-size:11px;color:var(--gray-400);letter-spacing:.08em;text-transform:uppercase}
+.nav-list{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;flex:1}
+.nav-list a{display:flex;align-items:baseline;gap:12px;padding:9px 10px;font-size:13px;font-weight:500;color:var(--gray-400);text-decoration:none;border-left:2px solid transparent;transition:color var(--t-fast) var(--ease-std),border-color var(--t-fast) var(--ease-std),background var(--t-fast) var(--ease-std)}
+.nav-list a span{font-family:var(--font-mono);font-size:11px;color:var(--gold);opacity:.8}
+.nav-list a:hover,.nav-list a.active{color:var(--ivory);border-left-color:var(--gold);background:rgba(247,245,239,.04)}
+.sidebar-foot{border-top:1px solid var(--gray-800);padding-top:20px;display:grid;gap:12px}
+.theme-btn{appearance:none;border:1px solid var(--gray-800);background:transparent;color:var(--ivory);padding:10px 12px;font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:border-color var(--t-fast) var(--ease-std),background var(--t-fast) var(--ease-std)}
+.theme-btn:hover{border-color:var(--gold);background:rgba(245,185,0,.08)}
+.theme-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block}
+.sidebar-meta{font-size:11px;color:var(--gray-400);line-height:1.6}
+.mobile-bar{display:none}
+
+/* Layout */
+main{margin-left:var(--sidebar)}
+section{padding:var(--s12) var(--s10);border-bottom:1px solid var(--line);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-accent);margin:0 0 var(--s4)}
+.eyebrow::before{content:"";width:32px;height:3px;background:var(--gold);flex:none}
+.sec-head{display:grid;grid-template-columns:7fr 5fr;gap:var(--s8);align-items:end;margin-bottom:var(--s10)}
+.sec-num{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);letter-spacing:.1em;display:block;margin-bottom:var(--s2)}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;letter-spacing:-.025em;line-height:1.14}
+h2{font-size:clamp(2.25rem,4vw,3.5rem);font-weight:700}
+h3{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
+h4{font-size:1.125rem;font-weight:600;letter-spacing:-.005em}
+.lead{font-size:1.125rem;line-height:1.778;color:var(--ink-2);max-width:62ch;margin:0}
+.ar{font-family:var(--font-ar);font-size:.95em;letter-spacing:0;line-height:inherit}
+.mono{font-family:var(--font-mono);font-size:.875em}
+.label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.rule{height:1px;background:var(--line);border:0;margin:var(--s8) 0}
+.gold-rule{height:4px;width:88px;background:var(--gold);border:0;margin:var(--s4) 0}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6)}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.grid-7-5{display:grid;grid-template-columns:7fr 5fr;gap:var(--s8)}
+.grid-5-7{display:grid;grid-template-columns:5fr 7fr;gap:var(--s8)}
+.card{background:var(--surface);border:1px solid var(--line);padding:var(--s5)}
+.card.ink-shadow{box-shadow:4px 4px 0 var(--ink)}
+.card.accent-top{border-top:4px solid var(--gold)}
+.card h4{margin-bottom:var(--s2)}
+.card p{margin:0;color:var(--ink-2)}
+.card p+p{margin-top:var(--s2)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;background:var(--gold);color:var(--charcoal);margin-bottom:var(--s3)}
+.tag.outline{background:transparent;color:var(--ink-accent);border:1px solid var(--gold-800)}
+[data-theme="dark"] .tag.outline{border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);background:var(--surface)}
+tbody tr:hover{background:var(--accent-subtle)}
+.table-scroll{overflow-x:auto;border:1px solid var(--line)}
+.badge{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;padding:3px 8px;border:1px solid var(--line-strong);white-space:nowrap}
+.badge.good{background:var(--gold);border-color:var(--gold);color:var(--charcoal);font-weight:700}
+.badge.fail{background:var(--charcoal);border-color:var(--charcoal);color:var(--ivory)}
+cite{font-style:normal;color:var(--ink-2);font-size:13px;word-break:break-all}
+a.ref{font-family:var(--font-mono);font-size:12px;color:var(--ink-accent)}
+
+/* Hero */
+.hero{min-height:calc(100vh - 0px);background:var(--charcoal);color:var(--ivory);padding:var(--s12) var(--s10);display:flex;align-items:center;overflow:hidden;border-bottom:0}
+.hero .wrap{position:relative;z-index:2}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);margin-bottom:var(--s12);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-400)}
+.hero-top strong{color:var(--gold);font-weight:600}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--s8);align-items:center}
+.hero h1{font-size:clamp(3.5rem,7.8vw,7.5rem);font-weight:700;line-height:.98;letter-spacing:-.045em;margin-bottom:var(--s5)}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero-ar{font-family:var(--font-ar);font-size:clamp(1.75rem,3vw,2.85rem);color:var(--ivory);letter-spacing:0;margin:0 0 var(--s6);line-height:1.3}
+.hero-sub{font-size:1.25rem;color:var(--gray-200);max-width:44ch;margin:0 0 var(--s8)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;min-height:48px;font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none;border:1px solid var(--gold);transition:transform var(--t-fast) var(--ease-ink),background var(--t-fast) var(--ease-std),color var(--t-fast) var(--ease-std)}
+.btn-primary{background:var(--gold);color:var(--charcoal)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--gold-300)}
+.btn-ghost{color:var(--ivory);background:transparent}
+.btn-ghost:hover{background:rgba(247,245,239,.08)}
+.hero-disc{position:relative;width:min(100%,420px);aspect-ratio:1;margin-left:auto}
+.hero-disc .disc{position:absolute;inset:8% 0 0 8%;border-radius:50%;background:var(--gold)}
+.hero-disc .disc-inner{position:absolute;inset:18% 10% 0 18%;border-radius:50%;border:2px solid var(--charcoal);opacity:.25}
+.hero-disc .mark{position:absolute;inset:0;display:grid;place-items:center}
+.hero-disc svg{width:66%;height:66%;filter:drop-shadow(4px 4px 0 rgba(23,23,23,.18))}
+.hero-foot{margin-top:var(--s12);padding-top:var(--s3);border-top:1px solid var(--gray-800);display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);font-size:12px;color:var(--gray-400)}
+.hero-foot strong{display:block;color:var(--ivory);font-size:13px;margin-top:4px}
+
+/* Logo showcase */
+.plate{padding:var(--s8);display:grid;place-items:center;min-height:216px;border:1px solid var(--line);position:relative}
+.plate.light{background:var(--ivory)}
+.plate.dark{background:var(--charcoal)}
+.plate .cap{position:absolute;left:16px;top:14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.plate.light .cap{color:var(--gray-600)}
+.plate.dark .cap{color:var(--gray-400)}
+.plate img{max-height:96px;width:auto}
+.plate.small img{max-height:64px}
+.clearspace{border:1px dashed var(--gold-800);padding:48px;background:var(--ivory);display:grid;place-items:center;position:relative}
+.clearspace img{width:220px;height:auto}
+.clearspace .cs-label{position:absolute;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--gold-800);background:var(--gold-100);padding:2px 8px}
+.clearspace .top{top:10px;left:50%;transform:translateX(-50%)}
+.clearspace .bottom{bottom:10px;left:50%;transform:translateX(-50%)}
+.clearspace .left{left:10px;top:50%;transform:translateY(-50%)}
+.clearspace .right{right:10px;top:50%;transform:translateY(-50%)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.do-box{border:1px solid var(--line);padding:var(--s5);background:var(--surface)}
+.do-box.do{border-top:4px solid var(--gold)}
+.do-box.dont{border-top:4px solid var(--charcoal)}
+[data-theme="dark"] .do-box.dont{border-top-color:var(--ivory)}
+.do-box h4{margin-bottom:var(--s3)}
+.do-box ul{margin:0;padding-left:20px;color:var(--ink-2);font-size:14px}
+.do-box li+li{margin-top:8px}
+.tree{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.tree li{counter-increment:step;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.tree li::before{content:counter(step,decimal-leading-zero);font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--ink-accent);padding-top:2px}
+.tree strong{display:block;margin-bottom:4px}
+
+/* Color */
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.swatch{border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.swatch .chip{height:132px;display:flex;align-items:flex-end;justify-content:space-between;padding:16px;font-family:var(--font-mono);font-size:12px;font-weight:600}
+.swatch .meta{padding:16px}
+.swatch .meta strong{display:block;font-family:var(--font-display);font-size:15px;margin-bottom:8px}
+.swatch .meta div{font-family:var(--font-mono);font-size:11px;color:var(--ink-2);line-height:1.7}
+.copy-btn{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:11px;padding:4px 8px;cursor:pointer}
+.forbidden{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:20px;background:var(--charcoal);color:var(--ivory)}
+.forbidden .x{width:28px;height:28px;border:2px solid var(--gold);display:inline-grid;place-items:center;font-family:var(--font-mono);font-weight:700;color:var(--gold)}
+
+/* Typography */
+.type-hero{font-family:var(--font-display);font-size:clamp(3rem,6vw,5.25rem);font-weight:700;line-height:1.08;letter-spacing:-.035em;margin:0 0 var(--s3)}
+.type-hero.ar{font-family:var(--font-ar);font-size:clamp(2.85rem,5.7vw,4.9875rem);letter-spacing:0;line-height:1.17}
+.spec-row{display:grid;grid-template-columns:140px 1fr;gap:var(--s4);align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.spec-row .spec-meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-2);line-height:1.6}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);padding:var(--s6);border:1px solid var(--line);background:var(--surface)}
+.bilingual .ar-block{border-inline-start:3px solid var(--gold);padding-inline-start:24px;text-align:right}
+
+/* Illustration */
+.illus-frame{background:var(--ivory);border:1px solid var(--charcoal);padding:var(--s4);box-shadow:8px 8px 0 var(--gold)}
+.illus-frame img{width:100%;height:auto}
+.illus-note{background:var(--charcoal);color:var(--ivory);padding:var(--s5);border-left:4px solid var(--gold)}
+.illus-note h3{color:var(--gold);margin-bottom:var(--s2)}
+.illus-note p{color:var(--gray-200);margin:0}
+
+/* Iconography */
+.motif-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s3)}
+.motif-card{border:1px solid var(--line);background:var(--ivory);padding:var(--s3);text-align:center;color:var(--charcoal)}
+.motif-card img{width:96px;height:96px;margin:0 auto var(--s2)}
+.motif-card strong{display:block;font-family:var(--font-display);font-size:13px}
+.motif-card span{font-size:11px;color:var(--gray-600)}
+
+/* Code */
+pre{margin:0;padding:var(--s4);background:var(--charcoal);color:var(--ivory);font-family:var(--font-mono);font-size:12.5px;line-height:1.7;overflow-x:auto;border-left:4px solid var(--gold)}
+code{font-family:var(--font-mono)}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity var(--t-slow) var(--ease-ink),transform var(--t-slow) var(--ease-ink);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+
+/* Footer */
+footer{background:var(--charcoal);color:var(--ivory);padding:var(--s10);border-top:4px solid var(--gold)}
+.footer-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--s8);align-items:end}
+.footer-grid img{width:280px;max-width:100%;height:auto;margin-bottom:var(--s4)}
+.footer-grid .ar{color:var(--gold)}
+
+@media (max-width:1100px){
+  :root{--sidebar:0px}
+  .sidebar{position:static;width:100%;flex-direction:row;align-items:center;justify-content:space-between;padding:16px 24px;border-right:0;border-bottom:1px solid var(--gray-800)}
+  .brand-mini{padding:0;border:0}
+  .nav-list,.sidebar-foot{display:none}
+  .nav-list.open{display:flex;position:absolute;top:100%;left:0;right:0;background:var(--charcoal);padding:16px 24px;border-bottom:1px solid var(--gold);z-index:60}
+  .mobile-bar{display:flex;gap:8px;align-items:center}
+  .mobile-bar button{appearance:none;background:transparent;border:1px solid var(--gray-800);color:var(--ivory);padding:9px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+  main{margin-left:0}
+  section,.hero{padding:var(--s10) var(--s5)}
+  .sec-head,.grid-7-5,.grid-5-7,.hero-grid,.footer-grid{grid-template-columns:1fr;gap:var(--s5)}
+  .grid-3,.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-disc{margin:var(--s6) auto 0}
+  .hero-foot{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  .grid-2,.grid-3,.swatches,.dos,.bilingual{grid-template-columns:1fr}
+  .motif-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec-row{grid-template-columns:1fr;gap:8px}
+  .hero-foot{grid-template-columns:1fr 1fr}
+  .clearspace{padding:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" aria-label="Brand book navigation">
+  <div class="brand-mini">
+    <img src="05_ASSETS/logo/yusuf-soft-favicon.svg" alt="Yusuf Soft icon" width="40" height="40">
+    <div><strong>Yusuf Soft</strong><span>Brand Book · 1.0</span></div>
+  </div>
+  <ul class="nav-list" id="navList">
+    <li><a href="#hero"><span>00</span> Cover</a></li>
+    <li><a href="#strategy"><span>01</span> Strategy</a></li>
+    <li><a href="#logo"><span>02</span> Logo system</a></li>
+    <li><a href="#color"><span>03</span> Color</a></li>
+    <li><a href="#typography"><span>04</span> Typography</a></li>
+    <li><a href="#illustration"><span>05</span> Illustration</a></li>
+    <li><a href="#iconography"><span>06</span> Iconography</a></li>
+    <li><a href="#voice"><span>07</span> Voice</a></li>
+    <li><a href="#tokens"><span>08</span> Tokens</a></li>
+    <li><a href="#governance"><span>09</span> Governance</a></li>
+  </ul>
+  <div class="sidebar-foot">
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false"><span id="themeLabel">Dark mode</span><span class="theme-dot" aria-hidden="true"></span></button>
+    <div class="sidebar-meta">Build what lasts.<br><span class="ar" dir="rtl" lang="ar">أبني ما يدوم.</span><br>Offline-capable · No external assets</div>
+  </div>
+</aside>
+
+<div class="mobile-bar" role="navigation" aria-label="Mobile controls">
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">Menu</button>
+  <button id="themeBtnMobile" type="button" aria-pressed="false">Theme</button>
+</div>
+
+<main>
+<!-- COVER -->
+<section class="hero" id="hero" aria-label="Cover">
+  <div class="wrap">
+    <div class="hero-top"><span>Yusuf Soft · Visual Identity System</span><strong>Edition 1.0</strong></div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--gold)">English-first · Full Arabic parity</p>
+        <h1>Build what<br><em>lasts.</em></h1>
+        <p class="hero-ar" dir="rtl" lang="ar">أبني ما يدوم.</p>
+        <p class="hero-sub">Software with a signature. A Branded House identity built on refined black ink, flat warm golden yellow, and generous ivory space.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#strategy">Explore the system <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#logo">See the logo</a>
+        </div>
+      </div>
+      <div class="hero-disc" aria-hidden="true">
+        <div class="disc"></div><div class="disc-inner"></div>
+        <div class="mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="presentation">
+            <path fill="#171717" d="M10 9 C12 7 15 7.5 17 10 L32 30 L47 10 C49 7.5 52 7 54 9 C56 11 55.5 14 53.5 16.5 L36.5 37.5 L36.5 53 C36.5 56 34.5 58 32 58 C29.5 58 27.5 56 27.5 53 L27.5 37.5 L10.5 16.5 C8.5 14 8 11 10 9 Z"/>
+            <circle cx="51" cy="49" r="7.5" fill="#F7F5EF"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div>Primary accent<strong>#F5B900 Warm Golden Yellow</strong></div>
+      <div>Dominant ink<strong>#171717 Deep Charcoal Black</strong></div>
+      <div>Paper ground<strong>#F7F5EF Soft Ivory White</strong></div>
+      <div>Architecture<strong>Branded House · Yusuf Soft</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 STRATEGY -->
+<section id="strategy">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="eyebrow">01 · Strategy</p>
+        <span class="sec-num">FOUNDATIONS / CANONICAL CONSTANTS</span>
+        <h2>A signature built to last.</h2>
+      </div>
+      <p class="lead">Every word, mark, and surface follows one set of locked constants. English leads globally; Arabic carries full parity in meaning, hierarchy, and motion.</p>
+    </div>
+    <div class="grid-7-5 reveal">
+      <div class="card accent-top ink-shadow">
+        <span class="tag">Canonical spelling</span>
+        <h3>Yusuf Soft · <span class="ar" dir="rtl" lang="ar">يوسف سوفت</span></h3>
+        <p>Title case with a single space in all copy. All-caps <strong>YUSUF SOFT</strong> appears only inside the primary logotype lockup. Never <code>YusufSoft</code>, <code>Yousef Soft</code>, or <code>Yusuf soft</code>.</p>
+        <hr class="rule">
+        <p><strong>Primary tagline:</strong> Build what lasts. · <span class="ar" dir="rtl" lang="ar">أبني ما يدوم.</span><br>
+        <strong>Secondary:</strong> Software with a signature.</p>
+      </div>
+      <div class="card">
+        <span class="tag outline">Branded House</span>
+        <h3>One umbrella, many lines</h3>
+        <p>Yusuf Soft is the parent brand for multiple product lines. Product names in examples are always labeled <em>(illustrative example)</em> and never alter the parent lockup.</p>
+        <p style="margin-top:16px"><strong>Example structure:</strong> Yusuf Soft — <em>Atlas</em> (illustrative example) · Yusuf Soft — <em>Studio</em> (illustrative example).</p>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="grid-3 reveal">
+      <div class="card"><h4>01 · Ink before decoration</h4><p>Refined charcoal contours with varying line weight carry structure. Yellow is a deliberate signature, never wallpaper.</p></div>
+      <div class="card"><h4>02 · Flat color, real texture</h4><p>Flat color blocking with subtle paper grain and printed texture. No photorealism, 3D, anime, gloss, or gradients.</p></div>
+      <div class="card"><h4>03 · Space as confidence</h4><p>Generous negative space and balanced asymmetry. One dominant focal point per composition, at least 40% empty canvas in hero layouts.</p></div>
+    </div>
+    <hr class="rule">
+    <div class="reveal">
+      <p class="label" style="margin-bottom:16px">Benchmarks reflected in this system</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Benchmark</th><th>What shaped these rules</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Linear Brand Guidelines</td><td>Naming discipline, wordmark vs logomark vs icon, breathing room, monochrome preference</td><td><a class="ref" href="https://linear.app/brand">linear.app/brand</a></td></tr>
+          <tr><td>Vercel Geist Brands</td><td>Asset matrix by artwork × destination background × format; choose by destination, preserve proportions and colors</td><td><a class="ref" href="https://vercel.com/geist/brands">vercel.com/geist/brands</a></td></tr>
+          <tr><td>Supabase Brand</td><td>Which-file-to-use decision tree, HEX/RGB/HSL/OKLCH tables, explicit name spelling rule</td><td><a class="ref" href="https://supabase.com/brand">supabase.com/brand</a></td></tr>
+          <tr><td>Mailchimp Brand Assets</td><td>Hero color + accent, mascot always paired with wordmark, Do/Don't framing</td><td><a class="ref" href="https://mailchimp.com/about/brand-assets/">mailchimp.com/about/brand-assets/</a></td></tr>
+          <tr><td>IBM Design Language</td><td>Foundations, three-tier iconography, illustration styles, layout, motion, accessibility</td><td><a class="ref" href="https://www.ibm.com/design/language/">ibm.com/design/language/</a></td></tr>
+          <tr><td>IBM Type Scale</td><td>Arabic 95% point size with unchanged line-height</td><td><a class="ref" href="https://www.ibm.com/design/language/typography/type-scale/">ibm.com/design/language/typography/type-scale/</a></td></tr>
+          <tr><td>Google Developer Style Guide</td><td>Conversational, respectful voice for a global audience; plain language</td><td><a class="ref" href="https://developers.google.com/style">developers.google.com/style</a></td></tr>
+          <tr><td>W3C DTCG 2025.10</td><td>Token format: <code>$value</code>, <code>$type</code>, groups, aliases</td><td><a class="ref" href="https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/">w3.org/community/reports/design-tokens/</a></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LOGO -->
+<section id="logo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">02 · Logo system</p><span class="sec-num">THREE LOCKUPS / ONE RULE</span><h2>Mark, wordmark, chip.</h2></div>
+      <p class="lead">A hand-inked Y anchored by a golden signature dot borrowed from the laptop in "The Architect." Choose the file by the destination's background — never by your editor theme.</p>
+    </div>
+    <div class="grid-2 reveal" style="gap:var(--s4)">
+      <div class="plate light"><span class="cap">Primary lockup · light background</span><img src="05_ASSETS/logo/yusuf-soft-lockup-light.svg" alt="Yusuf Soft primary lockup in charcoal and yellow for light backgrounds"></div>
+      <div class="plate dark"><span class="cap">Primary lockup · dark background</span><img src="05_ASSETS/logo/yusuf-soft-lockup-dark.svg" alt="Yusuf Soft primary lockup in ivory and yellow for dark backgrounds"></div>
+    </div>
+    <div class="grid-3 reveal" style="margin-top:var(--s4)">
+      <div class="plate light small"><span class="cap">Symbol · light</span><img src="05_ASSETS/logo/yusuf-soft-symbol-light.svg" alt="Yusuf Soft symbol for light backgrounds"></div>
+      <div class="plate dark small"><span class="cap">Icon / chip</span><img src="05_ASSETS/logo/yusuf-soft-favicon.svg" alt="Yusuf Soft favicon chip on charcoal tile"></div>
+      <div class="plate light small"><span class="cap">Monochrome black</span><img src="05_ASSETS/logo/yusuf-soft-monochrome-black.svg" alt="One-color black Yusuf Soft lockup"></div>
+    </div>
+    <hr class="rule">
+    <div class="grid-7-5 reveal">
+      <div>
+        <h3 style="margin-bottom:var(--s4)">Clear space = 0.5x on every side</h3>
+        <p class="lead" style="margin-bottom:var(--s4)">Let <strong>x = 64 units</strong>, the height of the symbol in its 64 × 64 master. Full lockup and symbol require <strong>32 master units</strong> of empty space on all four sides; the chip requires 16 units outside the rounded tile. Measure from the outermost ink, not the SVG edge.</p>
+        <div class="clearspace" role="img" aria-label="Clear space diagram showing 0.5x empty margin around the Yusuf Soft lockup">
+          <span class="cs-label top">0.5x</span><span class="cs-label bottom">0.5x</span><span class="cs-label left">0.5x</span><span class="cs-label right">0.5x</span>
+          <img src="05_ASSETS/logo/yusuf-soft-lockup-light.svg" alt="Yusuf Soft lockup centered inside its clear-space zone">
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:var(--s4)">Minimum sizes</h3>
+        <div class="table-scroll"><table><thead><tr><th>Lockup</th><th>Digital</th><th>Print</th></tr></thead><tbody>
+          <tr><td>Full lockup</td><td>184 × 40 px</td><td>40 mm wide</td></tr>
+          <tr><td>Symbol only</td><td>24 × 24 px</td><td>8 × 8 mm</td></tr>
+          <tr><td>Icon / chip</td><td>16 × 16 px</td><td>6 × 6 mm</td></tr>
+          <tr><td>One-color lockup</td><td>184 × 40 px</td><td>40 mm wide</td></tr>
+        </tbody></table></div>
+        <p style="font-size:13px;color:var(--ink-2)">Master viewBox: lockup <code>440 × 96</code>; symbol and chip <code>64 × 64</code>. All SVG masters have transparent backgrounds except the chip.</p>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="grid-2 reveal">
+      <div><h3 style="margin-bottom:var(--s3)">Which file to use</h3><ol class="tree">
+        <li><div><strong>Rounded-square slot?</strong> Use <code>yusuf-soft-favicon.svg</code>.</div></li>
+        <li><div><strong>One ink only?</strong> Black monochrome on light; white monochrome on dark.</div></li>
+        <li><div><strong>Room for the wordmark (≥184 px)?</strong> Light background → lockup-light; dark background → lockup-dark.</div></li>
+        <li><div><strong>Constrained space?</strong> Symbol-light or symbol-dark by destination background.</div></li>
+        <li><div><strong>"The Architect" present?</strong> Pair him with the full lockup at 1x separation.</div></li>
+      </ol></div>
+      <div class="dos">
+        <div class="do-box do"><h4>Do</h4><ul>
+          <li>Give the mark its full 0.5x clear space.</li>
+          <li>Choose the variant by destination luminance.</li>
+          <li>Prefer the full lockup whenever it fits.</li>
+          <li>Use one-color black/white for single-ink print.</li>
+          <li>Scale proportionally from the master SVG.</li>
+        </ul></div>
+        <div class="do-box dont"><h4>Don't</h4><ul>
+          <li>Crowd the mark with text, rules, or icons.</li>
+          <li>Pick a variant by your editor theme.</li>
+          <li>Stretch, rotate, outline, or add a gradient.</li>
+          <li>Place the charcoal chip on a charcoal field.</li>
+          <li>Use the mascot as a logo replacement.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOR -->
+<section id="color">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">03 · Color</p><span class="sec-num">LOCKED PALETTE / WCAG 2.2</span><h2>Charcoal dominates. Gold signs.</h2></div>
+      <p class="lead">Three locked anchors, tonal steps of the same yellow, restrained warm grays, and muted natural skin tones from the illustration. No blue, purple, red, neon, or multicolor gradients.</p>
+    </div>
+    <div class="swatches reveal" id="swatches"></div>
+    <hr class="rule">
+    <div class="grid-2 reveal">
+      <div>
+        <h3 style="margin-bottom:var(--s4)">Dark mode mapping</h3>
+        <div class="plate dark" style="min-height:140px;justify-items:start;gap:12px;padding:32px">
+          <span class="cap">[data-theme="dark"]</span>
+          <p style="margin:0;font-family:var(--font-display);font-size:24px;color:#F7F5EF">Background <span class="mono" style="color:#F5B900">#171717</span></p>
+          <p style="margin:0;font-family:var(--font-display);font-size:24px;color:#F7F5EF">Foreground <span class="mono" style="color:#F5B900">#F7F5EF</span></p>
+          <p style="margin:0;font-family:var(--font-display);font-size:24px;color:#F7F5EF">Accent <span class="mono" style="color:#F5B900">#F5B900</span></p>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:16px">Canvas companion <code>#20201E</code>, raised card <code>#2A2A28</code>, inverse plate <code>#F7F5EF</code>. Yellow stays under 12% of the dark canvas.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:var(--s4)">Forbidden colors</h3>
+        <div class="forbidden">
+          <span class="x">×</span><strong>No blue</strong> <span class="x">×</span><strong>No purple</strong>
+          <span class="x">×</span><strong>No red</strong> <span class="x">×</span><strong>No neon</strong>
+          <span class="x">×</span><strong>No multicolor gradients</strong>
+        </div>
+        <p style="font-size:13px;color:var(--ink-2);margin-top:16px">Status is encoded with ink, gold plates, neutral grays, and an explicit icon + word — never a red or green hue. Pure <code>#000000</code> and <code>#FFFFFF</code> are never substituted for <code>#171717</code> and <code>#F7F5EF</code>.</p>
+      </div>
+    </div>
+    <hr class="rule">
+    <div class="reveal">
+      <h3 style="margin-bottom:var(--s3)">WCAG 2.2 contrast — computed key pairs</h3>
+      <div class="table-scroll"><table><thead><tr><th>Foreground on background</th><th>Ratio</th><th>Grade</th><th>Approved use</th></tr></thead><tbody>
+        <tr><td><code>#171717</code> on <code>#F7F5EF</code></td><td class="mono">16.44:1</td><td><span class="badge good">AAA</span></td><td>Default light-mode text</td></tr>
+        <tr><td><code>#F7F5EF</code> on <code>#171717</code></td><td class="mono">16.44:1</td><td><span class="badge good">AAA</span></td><td>Default dark-mode text, reverse type</td></tr>
+        <tr><td><code>#171717</code> on <code>#F5B900</code></td><td class="mono">10.09:1</td><td><span class="badge good">AAA</span></td><td>Text on yellow CTA / signature plate</td></tr>
+        <tr><td><code>#F5B900</code> on <code>#171717</code></td><td class="mono">10.09:1</td><td><span class="badge good">AAA</span></td><td>Accent text, icons, focus on charcoal</td></tr>
+        <tr><td><code>#F5B900</code> on <code>#20201E</code></td><td class="mono">9.19:1</td><td><span class="badge good">AAA</span></td><td>Accent on dark canvas</td></tr>
+        <tr><td><code>#5E5B56</code> on <code>#F7F5EF</code></td><td class="mono">6.20:1</td><td><span class="badge good">AA</span></td><td>Secondary light-mode text</td></tr>
+        <tr><td><code>#8A6700</code> on <code>#F7F5EF</code></td><td class="mono">4.79:1</td><td><span class="badge good">AA</span></td><td>Gold text on ivory</td></tr>
+        <tr><td><code>#9A968E</code> on <code>#20201E</code></td><td class="mono">5.54:1</td><td><span class="badge good">AA</span></td><td>Secondary dark-mode text</td></tr>
+        <tr><td><code>#F5B900</code> on <code>#F7F5EF</code></td><td class="mono">1.63:1</td><td><span class="badge fail">FAIL</span></td><td>Never text, icon, or thin stroke on ivory</td></tr>
+        <tr><td><code>#F7F5EF</code> on <code>#F5B900</code></td><td class="mono">1.63:1</td><td><span class="badge fail">FAIL</span></td><td>Never ivory text on gold</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TYPOGRAPHY -->
+<section id="typography">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">04 · Typography</p><span class="sec-num">LATIN + ARABIC / 8PT GRID</span><h2>Two scripts, one rhythm.</h2></div>
+      <p class="lead">Space Grotesk for display, IBM Plex Sans for body, IBM Plex Sans Arabic for Arabic, IBM Plex Mono for code. All four are free open source under SIL OFL 1.1. Arabic uses 95% of the Latin point size with the same absolute line-height (IBM Design Language).</p>
+    </div>
+    <div class="bilingual reveal" style="margin-bottom:var(--s8)">
+      <div><span class="label">Latin · display-xl · 72 / 80 px</span><p class="type-hero">Build what lasts.</p><p style="margin:0;color:var(--ink-2)">Software with a signature.</p></div>
+      <div class="ar-block" dir="rtl" lang="ar"><span class="label">العربية · 95% · 68.4 / 80 px</span><p class="type-hero ar">أبني ما يدوم.</p><p style="margin:0;color:var(--ink-2)">يوسف سوفت</p></div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-bottom:var(--s3)">Modular type scale — Latin &amp; adjusted Arabic</h3>
+      <div class="table-scroll"><table><thead><tr><th>Step</th><th>Latin (rem / px / lh / ls)</th><th>Arabic 95% (rem / px / lh)</th><th>Use</th></tr></thead><tbody id="typeRows"></tbody></table></div>
+    </div>
+    <hr class="rule">
+    <div class="grid-3 reveal">
+      <div class="card"><h4>Stack &amp; licenses</h4><p>Display <code>Space Grotesk</code> · Body <code>IBM Plex Sans</code> · Arabic <code>IBM Plex Sans Arabic</code> · Code <code>IBM Plex Mono</code>. All SIL OFL 1.1; no paid licenses claimed.</p></div>
+      <div class="card"><h4>Bilingual rules</h4><p>Stack scripts as separate blocks; set <code>dir="rtl" lang="ar"</code>; zero Arabic letter-spacing; mirror layout and arrows but never the logo or mascot.</p></div>
+      <div class="card"><h4>Webfont loading</h4><p>Self-host WOFF2, subset with <code>unicode-range</code>, preload only one critical face, <code>font-display: swap</code>, and metric-matched fallbacks. Total first-load ≤ 180 KB.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ILLUSTRATION -->
+<section id="illustration">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">05 · Illustration</p><span class="sec-num">LOCKED BRANDED ASSET</span><h2>Meet "The Architect."</h2></div>
+      <p class="lead">Contemporary premium editorial vector illustration mixed with sophisticated hand-drawn ink artwork: refined contours of varying weight, organic imperfect edges, flat blocking, subtle paper grain, generous negative space, balanced asymmetry.</p>
+    </div>
+    <div class="grid-7-5 reveal" style="align-items:start">
+      <div class="illus-frame">
+        <img src="05_ASSETS/illustration/reference/Creative Tech Workspace Portrait.png" alt="The Architect: a seated character in a black hoodie with thin yellow piping, very short cropped black hair, elongated oval face and subtle mustache, surrounded by a yellow lightbulb, tilted code window, rocket, triangles and ink motion strokes">
+      </div>
+      <div style="display:grid;gap:var(--s4)">
+        <div class="illus-note"><h3>Locked branded asset</h3><p>Black hoodie with thin <code>#F5B900</code> piping, black trousers, very short cropped black hair, elongated oval face, subtle mustache/stubble. Source file: <code>05_ASSETS/illustration/reference/Creative Tech Workspace Portrait.png</code> (1312 × 1199 px). Never alter the source file; new scenes are generated from it with the locked prompt system (identity, outfit, art direction and palette never change).</p></div>
+        <div class="card"><h4>Pairing &amp; safe space</h4><p>Always paired with the Yusuf Soft wordmark when used as a brand signature, following the Mailchimp wordmark-pairing principle. Keep <strong>1x</strong> (64 symbol units) between the illustration and the lockup, plus 0.5x outer margin. Never crop or distort the source artwork, and never use him as a logo. New scene poses come only from the approved prompt system in <code>05_ASSETS/illustration/prompts/</code>.</p></div>
+        <div class="card"><h4>Light / dark usage</h4><p>Use the portrait on Soft Ivory White <code>#F7F5EF</code> or pure white paper ground. On dark layouts, place it inside an ivory paper plate with a 1 px charcoal frame — do not invert, darken, or tint the source artwork. Never composite into photographs.</p></div>
+        <div class="card"><h4>Motif vocabulary</h4><p>The lightbulb, tilted <code>&lt;/&gt;</code> browser window, rocket, yellow/black triangles, and hand-ink motion strokes become the standalone editorial motif library in <code>05_ASSETS/brand-marks/</code>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ICONOGRAPHY -->
+<section id="iconography">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">06 · Iconography</p><span class="sec-num">IBM THREE-TIER TAXONOMY</span><h2>Functional, expressive, distinct.</h2></div>
+      <p class="lead">UI icons, app icons, and editorial pictograms each serve a different size and purpose. Never mix tiers in one row: a 24 px UI icon must not become a hero graphic, and a 128 px motif must not shrink into a toolbar.</p>
+    </div>
+    <div class="reveal">
+      <div class="table-scroll"><table><thead><tr><th>Tier</th><th>Master / live area</th><th>Stroke</th><th>Corner radius</th><th>Yellow accent</th></tr></thead><tbody>
+        <tr><td><strong>UI icons</strong></td><td>24 × 24 px / 20 × 20 px (2 px keyline)</td><td>1.75 px, round caps</td><td>2 px outer, 1 px inner</td><td>Flat plate behind charcoal ink only; never a thin yellow stroke on ivory (1.63:1)</td></tr>
+        <tr><td><strong>App icons</strong></td><td>64 × 64 px / 48 × 48 px (8 px inset)</td><td>3 px at 64 master</td><td>12 px tile (18.75%)</td><td>Golden signature dot on charcoal tile with ivory Y</td></tr>
+        <tr><td><strong>Editorial motifs</strong></td><td>128 × 128 px / 112 × 112 px (8 px margin)</td><td>Variable 2.5 / 3 / 4.5 px hand ink</td><td>Organic, hand-drawn</td><td>Flat color blocking on glass, nose cone, fins, triangles; ≤ 3% grain</td></tr>
+      </tbody></table></div>
+    </div>
+    <hr class="rule">
+    <h3 style="margin-bottom:var(--s4)" class="reveal">Editorial motif library</h3>
+    <div class="motif-grid reveal">
+      <div class="motif-card"><img src="05_ASSETS/brand-marks/motif-lightbulb.svg" alt="Hand-ink yellow lightbulb motif"><strong>Lightbulb</strong><span>Ideas &amp; insight</span></div>
+      <div class="motif-card"><img src="05_ASSETS/brand-marks/motif-code.svg" alt="Tilted code window motif"><strong>Code</strong><span>Engineering &amp; docs</span></div>
+      <div class="motif-card"><img src="05_ASSETS/brand-marks/motif-rocket.svg" alt="Hand-ink rocket motif"><strong>Rocket</strong><span>Launch &amp; release</span></div>
+      <div class="motif-card"><img src="05_ASSETS/brand-marks/motif-triangle.svg" alt="Yellow and black triangle motif"><strong>Triangle</strong><span>Editorial rhythm</span></div>
+      <div class="motif-card"><img src="05_ASSETS/brand-marks/motif-arrow.svg" alt="Hand-ink arrow motif"><strong>Arrow</strong><span>Direction · mirror in RTL</span></div>
+    </div>
+    <div class="dos reveal" style="margin-top:var(--s6)">
+      <div class="do-box do"><h4>Do</h4><ul><li>Keep a 2 px keyline on 24 px icons and 8 px inset on app icons.</li><li>Give motifs ≥ 64 px clear space and at most two per module.</li><li>Provide `aria-label` or visible text for every functional icon.</li><li>Mirror directional arrows in RTL; never mirror the Y or mascot.</li></ul></div>
+      <div class="do-box dont"><h4>Don't</h4><ul><li>Use `#F5B900` as a thin stroke or text on ivory.</li><li>Apply gradients, glow, drop shadows, or opacity fades.</li><li>Recolor motifs to blue, red, green, or skin tones.</li><li>Animate motifs with spin or bounce.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 VOICE -->
+<section id="voice">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">07 · Voice</p><span class="sec-num">ENGLISH-FIRST · GLOBAL AUDIENCE</span><h2>Clear, warm, unshowy.</h2></div>
+      <p class="lead">Grounded in the Google Developer Style Guide: conversational, friendly, respectful, and easy to translate. Sound like a knowledgeable colleague, not a slogan machine.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="card accent-top"><h4>Direct, not decorative</h4><p>Say what the software does and why it lasts. Skip buzzwords, hype, exclamation points, and "revolutionary" claims.</p></div>
+      <div class="card accent-top"><h4>Global by default</h4><p>Use plain words, consistent terms, and short sentences. Avoid idioms, sports metaphors, and pop-culture references that do not translate.</p></div>
+      <div class="card accent-top"><h4>Arabic parity</h4><p>Every English message has an equally clear Arabic counterpart with the same meaning, tone, and hierarchy. Never an English-only claim.</p></div>
+    </div>
+    <hr class="rule">
+    <div class="reveal">
+      <h3 style="margin-bottom:var(--s3)">Say this / not that</h3>
+      <div class="table-scroll"><table><thead><tr><th>Use</th><th>Avoid</th><th>Why</th></tr></thead><tbody>
+        <tr><td>Build what lasts.</td><td>Revolutionize your synergy!</td><td>Concrete, durable, translatable</td></tr>
+        <tr><td>Software with a signature.</td><td>The most disruptive platform on Earth.</td><td>Confident without an unverifiable superlative</td></tr>
+        <tr><td>To view the document, click Open.</td><td>Please kindly click the button below.</td><td>Direct instructions, no filler politeness</td></tr>
+        <tr><td>Atlas (illustrative example)</td><td>Atlas, our award-winning flagship suite</td><td>No invented product facts or awards</td></tr>
+        <tr><td><span class="ar" dir="rtl" lang="ar">أبني ما يدوم.</span></td><td>Arabic text pasted into an English line without direction</td><td>Preserves script integrity and 95% scale</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 TOKENS -->
+<section id="tokens">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">08 · Design tokens</p><span class="sec-num">W3C DTCG FORMAT MODULE 2025.10</span><h2>One source of truth.</h2></div>
+      <p class="lead"><code>04_DESIGN_TOKENS/tokens.json</code> is authoritative; <code>tokens.css</code> is generated from it. 209 tokens across color, typography, space, radius, border, shadow, motion, breakpoint, and layout — all using <code>$value</code>, <code>$type</code>, groups, and <code>{...}</code> aliases.</p>
+    </div>
+    <div class="grid-2 reveal">
+      <div>
+        <p class="label" style="margin-bottom:12px">tokens.json — excerpt</p>
+        <pre>{
+  "color": {
+    "brand": {
+      "gold": { "$value": "#F5B900", "$type": "color" }
+    },
+    "neutral": {
+      "charcoal": { "$value": "#171717", "$type": "color" },
+      "ivory": { "$value": "#F7F5EF", "$type": "color" }
+    }
+  },
+  "semantic": {
+    "color": {
+      "light": {
+        "text-primary": { "$value": "{color.neutral.charcoal}", "$type": "color" },
+        "text-accent": { "$value": "{color.brand.gold-800}", "$type": "color" }
+      },
+      "dark": {
+        "text-primary": { "$value": "{color.neutral.ivory}", "$type": "color" },
+        "text-accent": { "$value": "{color.brand.gold}", "$type": "color" }
+      }
+    }
+  }
+}</pre>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:12px">tokens.css — usage</p>
+        <pre>.card {
+  background: var(--ys-color-surface-raised);
+  color: var(--ys-color-text-primary);
+  border: var(--ys-border-default);
+  border-radius: var(--ys-radius-md);
+  padding: var(--ys-space-24);
+  font-size: var(--ys-typography-font-size-body-md);
+  line-height: var(--ys-typography-line-height-body-md);
+}
+:focus-visible { outline: var(--ys-focus-ring); outline-offset: 2px; }
+
+/* Theme: &lt;html data-theme="dark"&gt; */</pre>
+        <div class="card" style="margin-top:var(--s3)"><h4>Sync targets</h4><p><strong>Figma:</strong> Tokens Studio / DTCG importer with light &amp; dark variable modes · <strong>Web:</strong> ship <code>tokens.css</code> or compile with Style Dictionary / Terrazzo · <strong>iOS:</strong> asset catalog appearances, rem→pt at root 16 · <strong>Android:</strong> Compose / XML values &amp; values-night, rem→sp/dp at root 16.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 GOVERNANCE -->
+<section id="governance">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">09 · Governance</p><span class="sec-num">STEWARDSHIP / VERSION 1.0.0</span><h2>Protect the signature.</h2></div>
+      <p class="lead">Locked anchors, locked mascot, locked SVG artwork. Changes follow semantic versioning with a recorded contrast and platform impact check.</p>
+    </div>
+    <div class="grid-2 reveal">
+      <div class="card accent-top"><h4>Asset integrity</h4><p>Do not recolor, alter, trace, animate, or combine the logo files, "The Architect," or the editorial motifs. Do not introduce blue, purple, red, neon, or multicolor gradients anywhere in the system.</p><p>Choose logo variants by destination background luminance; preserve proportions and colors; keep minimum sizes and clear space.</p></div>
+      <div class="card accent-top"><h4>Change control</h4><p>Edit <code>tokens.json</code> first, regenerate <code>tokens.css</code>, re-run contrast and alias validation, then update affected assets in one commit. MAJOR for breaking renames or locked-anchor changes; MINOR for additive tokens; PATCH for descriptions.</p><p>Product names in examples must be labeled <em>(illustrative example)</em>.</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:var(--s4);border-left:4px solid var(--gold)">
+      <h4>Legal &amp; scope notice</h4>
+      <p>This brand book defines visual and editorial decisions only. <strong>No trademark, copyright registration, domain ownership, or trademark clearance is asserted or implied</strong> for "Yusuf Soft," "يوسف سوفت," the logo, or "The Architect." Independent legal clearance and domain registration are separate steps outside this document. Typefaces are free open source under SIL OFL 1.1; IBM Plex® is a trademark of IBM Corporation.</p>
+    </div>
+    <hr class="rule">
+    <div class="reveal">
+      <p class="label">Primary documentation set</p>
+      <p style="font-size:14px;color:var(--ink-2)"><code>02_IDENTITY_SYSTEM/01-logo-system.md</code> · <code>02-color-system.md</code> · <code>03-typography.md</code> · <code>05-iconography.md</code> · <code>06-layout-grid-motion.md</code> · <code>07-photography-and-data-viz.md</code> · <code>04_DESIGN_TOKENS/tokens.json</code> · <code>tokens.css</code> · <code>README.md</code> · <code>05_ASSETS/README.md</code></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <img src="05_ASSETS/logo/yusuf-soft-lockup-dark.svg" alt="YUSUF SOFT primary lockup for dark backgrounds">
+      <p style="margin:0;font-family:var(--font-display);font-size:20px;color:var(--ivory)">Build what lasts.</p>
+      <p class="ar" dir="rtl" lang="ar" style="margin:4px 0 0;color:var(--gold);font-size:19px">أبني ما يدوم.</p>
+    </div>
+    <div style="text-align:right">
+      <p class="mono" style="margin:0 0 8px;color:var(--gray-400);font-size:12px">YUSUF SOFT · BRAND BOOK · EDITION 1.0.0</p>
+      <p style="margin:0;color:var(--gray-400);font-size:12px">Offline-capable · No external CDN or font dependencies · All artwork locked</p>
+    </div>
+  </div>
+</footer>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setTheme(t){
+    root.setAttribute('data-theme',t);
+    var dark=t==='dark';
+    ['themeBtn','themeBtnMobile'].forEach(function(id){
+      var b=document.getElementById(id); if(b){b.setAttribute('aria-pressed',String(dark));}
+    });
+    var lbl=document.getElementById('themeLabel'); if(lbl){lbl.textContent=dark?'Light mode':'Dark mode';}
+    try{localStorage.setItem('ys-brandbook-theme',t);}catch(e){}
+  }
+  try{var saved=localStorage.getItem('ys-brandbook-theme'); if(saved==='dark'||saved==='light')setTheme(saved);}catch(e){}
+  ['themeBtn','themeBtnMobile'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b)b.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+  });
+  var menu=document.getElementById('menuBtn'), nav=document.getElementById('navList');
+  if(menu&&nav)menu.addEventListener('click',function(){
+    var open=nav.classList.toggle('open'); menu.setAttribute('aria-expanded',String(open));
+  });
+  if(nav)nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');if(menu)menu.setAttribute('aria-expanded','false');});});
+
+  var swatches=[
+    ["Warm Golden Yellow","#F5B900","rgb(245 185 0)","hsl(45.3 100% 48.0%)","oklch(81.8% 0.168 84.9)","Locked primary accent"],
+    ["Deep Charcoal Black","#171717","rgb(23 23 23)","hsl(0 0% 9.0%)","oklch(20.5% 0 0)","Locked dominant ink"],
+    ["Soft Ivory White","#F7F5EF","rgb(247 245 239)","hsl(45.0 33.3% 95.3%)","oklch(97.0% 0.008 91.5)","Locked background"],
+    ["Gold 100","#FDF3D1","rgb(253 243 209)","hsl(46.4 91.7% 90.6%)","oklch(96.3% 0.046 93.5)","Soft highlight wash"],
+    ["Gold 200","#FBE4A0","rgb(251 228 160)","hsl(44.8 91.9% 80.6%)","oklch(92.2% 0.089 91.6)","Callout surface"],
+    ["Gold 300","#F8CF55","rgb(248 207 85)","hsl(44.9 92.1% 65.3%)","oklch(86.8% 0.145 90.3)","Hover accent tint"],
+    ["Gold 600","#C99400","rgb(201 148 0)","hsl(44.2 100% 39.4%)","oklch(69.9% 0.144 82.9)","Accent border on dark"],
+    ["Gold 700","#9C7400","rgb(156 116 0)","hsl(44.6 100% 30.6%)","oklch(58.3% 0.120 84.4)","Large-text gold on light"],
+    ["Gold 800","#8A6700","rgb(138 103 0)","hsl(44.8 100% 27.1%)","oklch(53.5% 0.110 85.1)","AA gold text on ivory"],
+    ["Gray 100","#EDEAE2","rgb(237 234 226)","hsl(43.6 23.4% 90.8%)","oklch(93.7% 0.011 89.7)","Elevated light surface"],
+    ["Gray 200","#D9D5CB","rgb(217 213 203)","hsl(42.9 15.6% 82.4%)","oklch(87.3% 0.014 88.7)","Hairline / divider"],
+    ["Gray 400","#9A968E","rgb(154 150 142)","hsl(40.0 5.6% 58.0%)","oklch(67.4% 0.012 84.6)","Secondary ink on dark"],
+    ["Gray 600","#5E5B56","rgb(94 91 86)","hsl(37.5 4.4% 35.3%)","oklch(47.2% 0.009 80.7)","Secondary text on light"],
+    ["Gray 800","#3D3C39","rgb(61 60 57)","hsl(45.0 3.4% 23.1%)","oklch(35.6% 0.005 91.5)","Dark hairline"],
+    ["Skin highlight","#E0BD9E","rgb(224 189 158)","hsl(28.2 51.6% 74.9%)","oklch(82.1% 0.058 63.4)","Illustration only"],
+    ["Skin base","#CFA47F","rgb(207 164 127)","hsl(27.8 45.5% 65.5%)","oklch(74.9% 0.071 62.1)","Illustration only"],
+    ["Skin shade","#A87B58","rgb(168 123 88)","hsl(26.2 31.5% 50.2%)","oklch(61.9% 0.075 58.7)","Illustration only"],
+    ["Skin deep","#7D573C","rgb(125 87 60)","hsl(24.9 35.1% 36.3%)","oklch(49.1% 0.064 56.0)","Illustration only"]
+  ];
+  var sw=document.getElementById('swatches');
+  if(sw)swatches.forEach(function(s,i){
+    var dark = (s[1]==='#171717'||s[1]==='#3D3C39'||s[1]==='#7D573C');
+    var el=document.createElement('div'); el.className='swatch reveal'; el.style.setProperty('--d',Math.min(i,4)*60+'ms');
+    el.innerHTML='<div class="chip" style="background:'+s[1]+';color:'+(dark?'#F7F5EF':'#171717')+'"><span>'+s[1]+'</span><button class="copy-btn" type="button" data-hex="'+s[1]+'" aria-label="Copy '+s[1]+'">Copy</button></div>'+
+      '<div class="meta"><strong>'+s[0]+'</strong><div>'+s[2]+'<br>'+s[3]+'<br>'+s[4]+'<br>'+s[5]+'</div></div>';
+    sw.appendChild(el);
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.copy-btn'); if(!b)return;
+    var hex=b.getAttribute('data-hex');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(hex).catch(function(){});}
+    b.textContent='Copied'; setTimeout(function(){b.textContent='Copy';},1200);
+  });
+
+  var typeRows=[
+    ["display-xl","4.5rem / 72 / 80 / −0.030em","4.275rem / 68.4 / 80","Hero statement"],
+    ["display-lg","3.5rem / 56 / 64 / −0.025em","3.325rem / 53.2 / 64","Campaign headline"],
+    ["display-md","2.5rem / 40 / 48 / −0.020em","2.375rem / 38.0 / 48","Section opener"],
+    ["heading-xl","2rem / 32 / 40 / −0.015em","1.900rem / 30.4 / 40","Page title"],
+    ["heading-lg","1.5rem / 24 / 32 / −0.010em","1.425rem / 22.8 / 32","Card title"],
+    ["heading-md","1.25rem / 20 / 32 / −0.005em","1.1875rem / 19.0 / 32","Lead paragraph"],
+    ["heading-sm","1.125rem / 18 / 24 / 0","1.06875rem / 17.1 / 24","Subheading"],
+    ["body-lg","1.125rem / 18 / 32 / 0","1.06875rem / 17.1 / 32","Editorial lead"],
+    ["body-md","1rem / 16 / 24 / 0","0.950rem / 15.2 / 24","Default body"],
+    ["body-sm","0.875rem / 14 / 24 / +0.005em","0.83125rem / 13.3 / 24","Dense UI"],
+    ["label-lg","0.875rem / 14 / 24 / +0.060em","0.83125rem / 13.3 / 24","Uppercase label"],
+    ["caption","0.75rem / 12 / 16 / +0.020em","0.7125rem / 11.4 / 16","Footnote / legal"]
+  ];
+  var tr=document.getElementById('typeRows');
+  if(tr)typeRows.forEach(function(r){var x=document.createElement('tr');x.innerHTML='<td class="mono">'+r[0]+'</td><td class="mono">'+r[1]+'</td><td class="mono">'+r[2]+'</td><td>'+r[3]+'</td>';tr.appendChild(x);});
+
+  var io;
+  if('IntersectionObserver' in window){
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -32px 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    var links=Array.prototype.slice.call(document.querySelectorAll('.nav-list a'));
+    var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+    var navIo=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){var id='#'+en.target.id;links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}
+      });
+    },{threshold:.35});
+    secs.forEach(function(s){navIo.observe(s);});
+  }else{
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+</body>
+</html>

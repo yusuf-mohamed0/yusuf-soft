@@ -1,0 +1,22 @@
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+__pycache__/
+.cache/
+
+# Generated illustrations are reviewed before promotion; keep folders via .gitkeep,
+# ignore unreviewed draft binaries while retaining the approved asset ledger.
+05_ASSETS/illustration/drafts/*
+!05_ASSETS/illustration/drafts/.gitkeep
