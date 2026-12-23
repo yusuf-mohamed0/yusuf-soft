@@ -22,6 +22,7 @@ This folder is the single source of truth for the Yusuf Soft brand: strategy, vi
 | A writer / content lead | `03_TONE_OF_VOICE/*` |
 | A partner / agency | `08_GOVERNANCE/01-usage-policy.md`, `05_ASSETS/README.md` |
 | Launching anything | `08_GOVERNANCE/03-brand-checklist.md` |
+| Resuming work / full decision history | **`08_GOVERNANCE/BRAND_OPERATIONS_LOG.md`** (dated, append-only chronicle of every decision, error, verification, and next step) |
 
 Open `index.html` for the published immersive landing site (same as GitHub Pages), or `09_BRAND_BOOK.html` for the visual Brand Book. Both work offline with no external dependencies.
 
@@ -89,6 +90,7 @@ Yusuf Soft/
 
 ## Maintenance
 
+0. **Start every session here:** read `08_GOVERNANCE/BRAND_OPERATIONS_LOG.md` (Sections 2, 5, 7, 8, 9) and append a dated entry for every decision or action taken.
 1. Design tokens in `04_DESIGN_TOKENS/tokens.json` are the source of truth; regenerate `tokens.css` and sync Figma/code from it.
 2. Every new character generation uses the ORIGINAL reference image and verbatim master lock from `05_ASSETS/illustration/prompts/00-master-lock.md`.
 3. Record every asset approval, brand rule change, and version bump in `08_GOVERNANCE/CHANGELOG.md`.

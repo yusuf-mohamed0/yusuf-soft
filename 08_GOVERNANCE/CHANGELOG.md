@@ -15,9 +15,13 @@ Canonical constants as of this version: `Yusuf Soft` / `يوسف سوفت`; `Bui
 ### Changed
 - **`00_README.md`** — version 1.2.0, website experience section, spec path, and updated folder map.
 
+### Added (governance)
+- **`08_GOVERNANCE/BRAND_OPERATIONS_LOG.md`** — append-only dated chronicle of every decision, rationale, file, verification, error/correction, craft standard, risk requiring owner approval, and ordered next steps; designated resume point for all future sessions.
+
 ### Verification
 - Static: extracted JS passes `node --check`; 45 relative references with 0 broken; locked palette only; balanced tags.
 - Browser over local HTTP: gate with sound, dark toggle, EN→AR/RTL, menu open/Escape, prompt copy confirmation, 17 images with 0 broken, 0 console errors.
+- Live GitHub Pages (`8e74330`, build `built`, 54.7s): `index.html` v1.2.0 with sound gate, spec, Brand Book, UI Starter, reference PNG, symbol SVG, `00-master-lock.md`, `tokens.json`, and `00_README.md` all 200.
 
 ### Notes
 - No generated character artwork is published; per the brand owner's instruction, only the locked master lock and 6 ready-to-paste scene prompts are delivered.
