@@ -36,7 +36,8 @@
 | 011 | 2026-12-23 | Publish v1.2.0 | Commit `8e74330` pushed to `main`; Pages rebuild triggered | Build status pending confirmation |
 | 012 | 2026-12-23 | Governance | Owner declares personal accountability for all brand decisions; this log created | Active |
 | 013 | 2026-12-23 | Publish verify | Pages build `built` for `8e74330` (54.7s); live v1.2.0 + spec verified 200; E-07 resolved | Verified live |
-| 014 | 2026-12-23 | Governance | Log linked from README & CHANGELOG and committed to `main` | Completed |
+| 014 | 2026-12-23 | Governance | Log linked from README & CHANGELOG and committed (`842531c`) | Completed |
+| 015 | 2026-12-23 | Publish verify | Pages built for `842531c` (44.2s); live log 200 with Entry 014 | Verified live |
 
 ---
 
@@ -130,7 +131,12 @@ Disjoint file ownership to avoid conflicts:
 - **E-07 resolved:** the earlier 404s were CDN/cache reads while the Pages build was still in progress, not a path exclusion. No file change was needed; recorded honestly to avoid a false "broken path" conclusion.
 
 ### 2026-12-23 — Entry 014 · Accountability log linked & committed
-- Added `08_GOVERNANCE/BRAND_OPERATIONS_LOG.md` (append-only chronicle, decision register, incident table, craft standard, risk register, next steps) and linked it from `00_README.md` and `08_GOVERNANCE/CHANGELOG.md`. Committed and pushed to `main`.
+- Added `08_GOVERNANCE/BRAND_OPERATIONS_LOG.md` (append-only chronicle, decision register, incident table, craft standard, risk register, next steps) and linked it from `00_README.md` and `08_GOVERNANCE/CHANGELOG.md`. Committed as `842531c docs(governance): add dated brand operations and accountability log` and pushed to `main`.
+
+### 2026-12-23 — Entry 015 · Live verification of log commit
+- GitHub Pages build for `842531c`: **`built`**, duration `44195ms` (44.2s), no error.
+- Live `https://yusuf-mohamed0.github.io/yusuf-soft/08_GOVERNANCE/BRAND_OPERATIONS_LOG.md?v=log01`: **200 / 30,466 bytes**, contains Entry 014. No path or build issues.
+- Note: this doc-only amendment records that verification and closes the publishing loop; no further verification recursion is required.
 
 ---
 
@@ -217,7 +223,7 @@ The system is disciplined and internally linked, but it is **still v1.2.0 of a y
 
 1. ~~Confirm Pages rebuild for `8e74330` and verify live v1.2.0~~ → **Done (Entry 013).**
 2. ~~Resolve E-07~~ → **Done: build-timing cache, 200 after build (Entry 013).**
-3. **Commit this log** (`docs(governance): add dated brand operations and accountability log`) and push to `main`; verify Pages rebuild again. *(In progress at Entry 014.)*
+3. ~~Commit this log and verify Pages rebuild~~ → **Done (Entries 014–015, commit `842531c`, Pages `built`).**
 4. **Owner visual review** of `https://yusuf-mohamed0.github.io/yusuf-soft/` (desktop + mobile, light/dark, EN/AR, sound on/off) — collect specific change requests before any further visual edits.
 5. **Owner generates character scenes** from the 7 prompt files; only after owner sign-off, register approved assets with IDs in `05_ASSETS/illustration/README.md` and add them to the site.
 6. **Owner decides R-01 / R-02** (trademark + domain) before any public commercial launch or custom domain.
@@ -229,4 +235,4 @@ The system is disciplined and internally linked, but it is **still v1.2.0 of a y
 
 I accept the stated responsibility for every decision and execution made inside this brand system within the scope of the owner's instructions: nothing copied, nothing fabricated, nothing claimed without verification, nothing published without being logged. Legal clearance and final aesthetic/judgment calls are explicitly reserved for the owner (Section 8). Future work continues from Section 9, not from memory.
 
-*Latest logged entry: 014 · 2026-12-23.*
+*Latest logged entry: 015 · 2026-12-23.*
