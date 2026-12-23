@@ -1,6 +1,6 @@
 # YUSUF SOFT — Brand Operating System
 
-> **Version:** 1.1.0 · **Date:** 2026-12-23
+> **Version:** 1.2.0 · **Date:** 2026-12-23
 > **Live site (GitHub Pages):** `https://yusuf-mohamed0.github.io/yusuf-soft/` · **Source:** `https://github.com/yusuf-mohamed0/yusuf-soft`
 > **Canonical name:** `Yusuf Soft` (title case) · Logotype lockup may use `YUSUF SOFT` · Arabic `يوسف سوفت`
 > **Primary tagline:** `Build what lasts.` · Arabic `أبني ما يدوم.` · Secondary `Software with a signature.`
@@ -14,6 +14,7 @@ This folder is the single source of truth for the Yusuf Soft brand: strategy, vi
 
 | Start here if you are… | Read |
 |---|---|
+| Visiting the live experience | `https://yusuf-mohamed0.github.io/yusuf-soft/` · design spec `docs/superpowers/specs/2026-12-23-immersive-website-design.md` |
 | A founder / executive | `01_BRAND_STRATEGY/01-brand-platform.md`, `02-brand-architecture.md` |
 | A designer | `02_IDENTITY_SYSTEM/*`, `04_DESIGN_TOKENS/tokens.json`, `09_BRAND_BOOK.html` |
 | Generating character art | `02_IDENTITY_SYSTEM/04-illustration-system.md`, `05_ASSETS/illustration/prompts/00-master-lock.md` |
@@ -22,7 +23,11 @@ This folder is the single source of truth for the Yusuf Soft brand: strategy, vi
 | A partner / agency | `08_GOVERNANCE/01-usage-policy.md`, `05_ASSETS/README.md` |
 | Launching anything | `08_GOVERNANCE/03-brand-checklist.md` |
 
-Open `index.html` for the published landing site (same as GitHub Pages), or `09_BRAND_BOOK.html` for the visual Brand Book. Both work offline with no external dependencies.
+Open `index.html` for the published immersive landing site (same as GitHub Pages), or `09_BRAND_BOOK.html` for the visual Brand Book. Both work offline with no external dependencies.
+
+### Website experience (v1.2.0)
+
+The landing site is a chapter-based, cinematic experience built **100% originally** in Yusuf Soft's locked ink/paper/yellow language — no third-party code, imagery, fonts, or audio. It opens with an explicit sound-choice gate (`Enter with sound` / `Enter without sound`), then offers a numbered full-screen menu, a chapter rail, and a persistent bottom HUD with an equalizer sound toggle, EN/AR switch, and dark mode. Sound is synthesized in-browser with Web Audio (a quiet ambient drone and ink tick, no audio files). Full behavioral spec: `docs/superpowers/specs/2026-12-23-immersive-website-design.md`.
 
 ---
 
@@ -30,7 +35,7 @@ Open `index.html` for the published landing site (same as GitHub Pages), or `09_
 
 ```text
 Yusuf Soft/
-├── index.html                         # GitHub Pages landing site (prompts + brand overview)
+├── index.html                         # GitHub Pages immersive chapter site (sound gate, menu, HUD, prompts, brand)
 ├── 00_README.md                       # This index
 ├── 01_BRAND_STRATEGY/                 # Platform, architecture, personality, global benchmarks
 ├── 02_IDENTITY_SYSTEM/                # Logo, color, typography, illustration lock, icons, grid/motion, photography & data viz
@@ -48,7 +53,8 @@ Yusuf Soft/
 ├── 06_PRODUCT_UI_FOUNDATIONS/         # UI principles, component specs, offline starter page
 ├── 07_APPLICATIONS/                   # Web/product, marketing/social, deck/docs, merch/print
 ├── 08_GOVERNANCE/                     # Usage policy, approval workflow, QA checklist, changelog
-└── 09_BRAND_BOOK.html                 # Single-file visual brand book
+├── 09_BRAND_BOOK.html                 # Single-file visual brand book
+└── docs/superpowers/specs/            # 2026-12-23-immersive-website-design.md (v1.2.0 website spec)
 ```
 
 ---

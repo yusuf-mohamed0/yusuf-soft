@@ -6,6 +6,25 @@ Canonical constants as of this version: `Yusuf Soft` / `يوسف سوفت`; `Bui
 
 ---
 
+## [1.2.0] — 2026-12-23
+
+### Added
+- **`docs/superpowers/specs/2026-12-23-immersive-website-design.md`** — reviewed architectural spec for the chapter-based immersive website, including the sound-choice gate, numbered full-screen menu, chapter rail, persistent HUD, original Web Audio design, bilingual RTL parity, accessibility and reduced-motion rules, and verification plan.
+- **`index.html` v1.2.0 immersive experience** — behavioral inspiration only (no copied code, imagery, fonts, or audio): staggered `Y U S U F` gate with `Enter with sound` / `Enter without sound`, numbered full-screen menu (`•••`), chapter rail, persistent bottom HUD with equalizer sound toggle, chapter progress, EN/AR switch, dark theme, and `©2026`. Original Web Audio ambient drone (gain 0.035) and ink-tick (gain 0.025); `ys.sound`/`ys.theme`/`ys.lang` in `localStorage`, `ys.entered` in `sessionStorage`; `prefers-reduced-motion`, focus trap, and Escape handling. All v1.1.0 content preserved (master-reference plate, 5 ink motifs, swatches, lock banner, 6 scene cards with `.md` copy buttons, 8 brand-system cards, honest status footer). Zero external dependencies, relative links only, same shared paper grain and locked palette.
+
+### Changed
+- **`00_README.md`** — version 1.2.0, website experience section, spec path, and updated folder map.
+
+### Verification
+- Static: extracted JS passes `node --check`; 45 relative references with 0 broken; locked palette only; balanced tags.
+- Browser over local HTTP: gate with sound, dark toggle, EN→AR/RTL, menu open/Escape, prompt copy confirmation, 17 images with 0 broken, 0 console errors.
+
+### Notes
+- No generated character artwork is published; per the brand owner's instruction, only the locked master lock and 6 ready-to-paste scene prompts are delivered.
+- Trademark clearance and formal registrar confirmation remain pending.
+
+---
+
 ## [1.1.0] — 2026-12-23
 
 ### Added

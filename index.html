@@ -23,6 +23,8 @@
       --ys-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --ys-fast: 120ms cubic-bezier(.2,0,0,1);
       --ys-base: 200ms cubic-bezier(.2,0,0,1);
+      --ys-deliberate: 320ms cubic-bezier(.2,0,0,1);
+      --ys-hud: 52px;
     }
     [data-theme="dark"] {
       --ys-bg-canvas: var(--ys-black); --ys-bg-surface: #212121; --ys-bg-subtle: #2A2A2A;
@@ -31,14 +33,16 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; background: var(--ys-bg-canvas); color: var(--ys-ink);
+      margin: 0; padding-block-end: var(--ys-hud);
+      background: var(--ys-bg-canvas); color: var(--ys-ink);
       font-family: var(--ys-font-latin); font-size: 16px; line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
     [dir="rtl"] body { font-family: var(--ys-font-arabic); font-size: 15.2px; }
+    body.ys-locked { overflow: hidden; }
     /* Shared paper grain — same filter as 09_BRAND_BOOK.html and texture.grain tokens */
     body::before {
-      content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none; opacity: var(--ys-grain-opacity);
+      content: ""; position: fixed; inset: 0; z-index: 1500; pointer-events: none; opacity: var(--ys-grain-opacity);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     }
     a { color: inherit; }
@@ -48,14 +52,29 @@
     .eyebrow { font-family: var(--ys-font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ys-ink-2); }
     .gold-dot { display: inline-block; width: 9px; height: 9px; background: var(--ys-yellow); border: 1px solid var(--ys-black); border-radius: 50%; margin-inline-end: 8px; vertical-align: middle; }
 
+    /* 00 — Entry Gate */
+    #gate { display: none; position: fixed; inset: 0; z-index: 1200; background: var(--ys-ivory); color: var(--ys-black); place-items: center; padding: var(--ys-space-5); }
+    .ys-js #gate:not(.is-done) { display: grid; }
+    .gate-inner { width: min(720px, 100%); text-align: center; position: relative; }
+    .gate-letters { display: flex; justify-content: center; gap: clamp(10px, 3vw, 34px); font-family: var(--ys-font-latin); font-size: clamp(3.5rem, 11vw, 7.5rem); font-weight: 700; line-height: 1; letter-spacing: -.05em; margin: 0; }
+    .gate-letter { display: inline-block; opacity: 0; transform: translateY(14px); animation: gateIn var(--ys-deliberate) cubic-bezier(.2,0,0,1) both; animation-delay: calc(var(--i) * 70ms); }
+    @keyframes gateIn { to { opacity: 1; transform: translateY(0); } }
+    .gate-rule { width: 64px; height: 2px; background: var(--ys-black); margin: var(--ys-space-5) auto; position: relative; }
+    .gate-rule::after { content: ""; position: absolute; inset-inline-start: calc(50% - 5px); top: -4px; width: 10px; height: 10px; background: var(--ys-yellow); border: 1px solid var(--ys-black); border-radius: 50%; }
+    .gate-tag { font-family: var(--ys-font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #52524E; margin: 0 0 var(--ys-space-3); }
+    .gate-sub { font-size: 15px; color: #52524E; max-width: 46ch; margin: 0 auto var(--ys-space-6); }
+    .gate-actions { display: flex; gap: var(--ys-space-3); justify-content: center; flex-wrap: wrap; }
+    .gate-actions .btn { min-height: 46px; border-color: var(--ys-black); color: var(--ys-black); }
+    .gate-foot { margin-block-start: var(--ys-space-6); font-family: var(--ys-font-mono); font-size: 10px; letter-spacing: .08em; color: #52524E; }
+
     /* Navigation */
-    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: var(--ys-space-4); border-block-end: var(--ys-rule) solid var(--ys-line); }
+    .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: var(--ys-space-4); border-block-end: var(--ys-rule) solid var(--ys-line); position: sticky; top: 0; z-index: 800; background: var(--ys-bg-canvas); }
     .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; letter-spacing: .05em; font-size: 15px; }
     .brand img { width: 34px; height: 34px; display: block; }
     .nav-links { display: flex; align-items: center; gap: var(--ys-space-5); flex-wrap: wrap; }
     .nav-links a { text-decoration: none; font-size: 13px; font-weight: 600; padding-block: 8px; border-block-end: 2px solid transparent; }
-    .nav-links a[aria-current="page"] { border-block-end-color: var(--ys-yellow); }
-    .nav-tools { display: flex; gap: var(--ys-space-2); }
+    .nav-links a[aria-current="true"] { border-block-end-color: var(--ys-yellow); }
+    .nav-tools { display: flex; gap: var(--ys-space-2); align-items: center; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
       padding-inline: 20px; border: var(--ys-rule) solid var(--ys-line); border-radius: 4px;
@@ -67,6 +86,47 @@
     .btn--primary:hover { background: var(--ys-yellow-hover); }
     .btn--sm { min-height: 32px; padding-inline: 12px; font-size: 12px; }
     .btn--lg { min-height: 48px; padding-inline: 24px; }
+    .btn--icon { min-width: 36px; padding-inline: 10px; font-family: var(--ys-font-mono); letter-spacing: .08em; }
+
+    /* Numbered full-screen menu */
+    #menu { display: none; position: fixed; inset: 0; z-index: 1000; background: var(--ys-bg-canvas); color: var(--ys-ink); overflow-y: auto; }
+    #menu.is-open { display: grid; place-items: center; }
+    .menu-inner { width: min(720px, 100%); padding: var(--ys-space-10) var(--ys-space-5); }
+    .menu-head { display: flex; justify-content: space-between; align-items: center; gap: var(--ys-space-4); border-block-end: var(--ys-rule) solid var(--ys-line); padding-block-end: var(--ys-space-4); margin-block-end: var(--ys-space-5); }
+    .menu-list { list-style: none; margin: 0; padding: 0; }
+    .menu-list li { border-block-end: var(--ys-rule) solid var(--ys-line-soft); }
+    .menu-list a { display: flex; align-items: baseline; gap: var(--ys-space-4); text-decoration: none; padding-block: var(--ys-space-3); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; letter-spacing: -.02em; transition: color var(--ys-fast); }
+    .menu-list a:hover { color: var(--ys-yellow-hover); }
+    .menu-list .num { font-family: var(--ys-font-mono); font-size: 12px; color: var(--ys-ink-2); font-weight: 400; letter-spacing: .1em; }
+    .menu-extra { display: flex; gap: var(--ys-space-3); flex-wrap: wrap; margin-block-start: var(--ys-space-6); }
+    .menu-foot { margin-block-start: var(--ys-space-6); font-family: var(--ys-font-mono); font-size: 11px; color: var(--ys-ink-2); }
+
+    /* Chapter rail */
+    .rail { display: none; position: fixed; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); z-index: 700; flex-direction: column; gap: 12px; }
+    @media (min-width: 1320px) { .rail { display: flex; } }
+    .rail a { width: 26px; height: 26px; display: grid; place-items: center; text-decoration: none; font-family: var(--ys-font-mono); font-size: 10px; border: var(--ys-rule) solid var(--ys-line-soft); border-radius: 50%; color: var(--ys-ink-2); background: var(--ys-bg-canvas); transition: border-color var(--ys-fast), color var(--ys-fast); }
+    .rail a[aria-current="true"] { border-color: var(--ys-black); background: var(--ys-yellow); color: var(--ys-black); font-weight: 700; }
+
+    /* Bottom persistent HUD */
+    .hud { position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 900; height: var(--ys-hud); background: var(--ys-bg-canvas); border-block-start: var(--ys-rule) solid var(--ys-line); display: flex; align-items: center; }
+    .hud-inner { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--ys-space-5); display: flex; align-items: center; justify-content: space-between; gap: var(--ys-space-4); }
+    .hud-group { display: flex; align-items: center; gap: var(--ys-space-4); }
+    .hud-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 32px; padding: 4px 10px; border: var(--ys-rule) solid transparent; border-radius: 4px; background: transparent; color: var(--ys-ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .hud-btn:hover { border-color: var(--ys-line); background: var(--ys-bg-subtle); }
+    .hud-btn[disabled] { opacity: .5; cursor: not-allowed; }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; width: 16px; }
+    .eq i { display: block; width: 3px; background: var(--ys-black); border-radius: 1px; height: 4px; }
+    [data-theme="dark"] .eq i { background: var(--ys-ivory); }
+    .hud-btn.is-playing .eq i { animation: eqPulse 620ms ease-in-out infinite alternate; }
+    .hud-btn.is-playing .eq i:nth-child(2) { animation-delay: 160ms; }
+    .hud-btn.is-playing .eq i:nth-child(3) { animation-delay: 320ms; }
+    .hud-btn.is-playing .eq i { background: var(--ys-yellow); }
+    @keyframes eqPulse { from { height: 4px; } to { height: 14px; } }
+    .hud-chapter { font-family: var(--ys-font-mono); font-size: 11px; letter-spacing: .08em; display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .hud-progress { width: 72px; height: 2px; background: var(--ys-line-soft); position: relative; overflow: hidden; }
+    .hud-progress span { position: absolute; inset-block: 0; inset-inline-start: 0; width: 20%; background: var(--ys-yellow); transition: width var(--ys-base); }
+    .hud-copy { font-family: var(--ys-font-mono); font-size: 11px; color: var(--ys-ink-2); }
+    @media (max-width: 720px) { .hud-copy, .hud-progress { display: none; } }
 
     /* Hero */
     .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--ys-space-10); align-items: center; padding-block: var(--ys-space-12) var(--ys-space-10); position: relative; }
@@ -89,6 +149,8 @@
       display: grid; place-items: center; font-family: var(--ys-font-mono); font-size: 10px; font-weight: 700; color: #171717;
     }
     .ink-arc { position: absolute; inset-inline-start: -34px; bottom: -22px; width: 110px; height: 110px; pointer-events: none; }
+    .ink-arc .arc-main { stroke-dasharray: 145; stroke-dashoffset: 145; transition: stroke-dashoffset var(--ys-deliberate); }
+    .ys-entered .ink-arc .arc-main { stroke-dashoffset: 0; }
 
     /* Sections */
     section { padding-block: var(--ys-space-10); border-block-start: var(--ys-rule) solid var(--ys-line); }
@@ -134,17 +196,72 @@
       .nav-links { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; scroll-behavior: auto !important; }
+      .gate-letter { opacity: 1; transform: none; }
+      .ink-arc .arc-main { stroke-dashoffset: 0; }
     }
   </style>
 </head>
 <body>
+  <!-- 00 GATE — visual overlay only; all chapters remain in the DOM -->
+  <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-inner">
+      <p class="gate-tag" id="gateEyebrow">YUSUF SOFT · BRAND OPERATING SYSTEM</p>
+      <h2 class="gate-letters" id="gateTitle" aria-label="YUSUF SOFT">
+        <span class="gate-letter" style="--i:0" aria-hidden="true">Y</span>
+        <span class="gate-letter" style="--i:1" aria-hidden="true">U</span>
+        <span class="gate-letter" style="--i:2" aria-hidden="true">S</span>
+        <span class="gate-letter" style="--i:3" aria-hidden="true">U</span>
+        <span class="gate-letter" style="--i:4" aria-hidden="true">F</span>
+      </h2>
+      <div class="gate-rule" aria-hidden="true"></div>
+      <p class="gate-sub" id="gateSub">One ink language. One disciplined accent. A brand built to last.</p>
+      <div class="gate-actions">
+        <button class="btn btn--primary" type="button" id="gateWithSound">Enter with sound</button>
+        <button class="btn" type="button" id="gateSilent">Enter without sound</button>
+      </div>
+      <p class="gate-foot" id="gateFoot">SOUND IS SYNTHESIZED LOCALLY · NO TRACKING · NO EXTERNAL ASSETS</p>
+    </div>
+  </div>
+
+  <!-- Numbered full-screen menu -->
+  <div id="menu" role="dialog" aria-modal="true" aria-label="Chapter menu" aria-hidden="true">
+    <div class="menu-inner">
+      <div class="menu-head">
+        <span class="eyebrow"><span class="gold-dot" aria-hidden="true"></span><span id="menuEyebrow">CHAPTERS</span></span>
+        <button class="btn btn--sm btn--icon" type="button" id="menuClose" aria-label="Close menu">✕</button>
+      </div>
+      <ul class="menu-list">
+        <li><a href="#top" data-menu-link><span class="num">01</span><span id="menu01">Index</span></a></li>
+        <li><a href="#language" data-menu-link><span class="num">02</span><span id="menu02">Drawing Language</span></a></li>
+        <li><a href="#character" data-menu-link><span class="num">03</span><span id="menu03">The Architect</span></a></li>
+        <li><a href="#prompts" data-menu-link><span class="num">04</span><span id="menu04">Scene Prompts</span></a></li>
+        <li><a href="#system" data-menu-link><span class="num">05</span><span id="menu05">Brand System</span></a></li>
+      </ul>
+      <div class="menu-extra">
+        <a class="btn btn--sm" href="09_BRAND_BOOK.html">Brand Book ↗</a>
+        <a class="btn btn--sm" href="06_PRODUCT_UI_FOUNDATIONS/03-starter-page.html">UI Starter ↗</a>
+        <a class="btn btn--sm" href="00_README.md">README ↗</a>
+      </div>
+      <p class="menu-foot" id="menuFoot">YUSUF SOFT · BUILD WHAT LASTS. · © 2026</p>
+    </div>
+  </div>
+
+  <!-- Chapter rail -->
+  <nav class="rail" aria-label="Chapter rail">
+    <a href="#top" data-rail="top" aria-current="true" aria-label="01 Index">01</a>
+    <a href="#language" data-rail="language" aria-label="02 Drawing Language">02</a>
+    <a href="#character" data-rail="character" aria-label="03 The Architect">03</a>
+    <a href="#prompts" data-rail="prompts" aria-label="04 Scene Prompts">04</a>
+    <a href="#system" data-rail="system" aria-label="05 Brand System">05</a>
+  </nav>
+
   <div class="wrap">
     <header>
       <nav class="nav" aria-label="Primary">
         <a class="brand" href="#top"><img src="05_ASSETS/logo/yusuf-soft-symbol-light.svg" alt=""><span>YUSUF SOFT</span></a>
         <div class="nav-links">
-          <a href="#language" aria-current="page">Drawing Language</a>
+          <a href="#language" aria-current="true">Drawing Language</a>
           <a href="#character">The Architect</a>
           <a href="#prompts">Prompts</a>
           <a href="#system">Brand System</a>
@@ -153,14 +270,15 @@
         <div class="nav-tools">
           <button class="btn btn--sm" id="langToggle" type="button" aria-pressed="false">العربية</button>
           <button class="btn btn--sm" id="themeToggle" type="button" aria-pressed="false">Dark</button>
+          <button class="btn btn--sm btn--icon" id="menuOpen" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">•••</button>
         </div>
       </nav>
     </header>
 
-    <main id="top">
+    <main id="top" data-chapter="01" data-chapter-en="INDEX" data-chapter-ar="الفهرس">
       <div class="hero">
         <div>
-          <p class="eyebrow"><span class="gold-dot" aria-hidden="true"></span>Yusuf Soft · Brand Operating System v1.0</p>
+          <p class="eyebrow"><span class="gold-dot" aria-hidden="true"></span>Yusuf Soft · Brand Operating System v1.1.0</p>
           <h1 id="heroTitle">Build what lasts.</h1>
           <p class="lead" id="heroLead">A global software company with one unmistakable signature: editorial hand-ink illustration, one disciplined yellow accent, and a locked character who carries the brand everywhere.</p>
           <div class="hero-actions">
@@ -182,7 +300,7 @@
                  alt="Master reference illustration of The Architect, the locked Yusuf Soft character in a matte black hoodie with fine golden-yellow piping.">
             <div class="plate-stamp" aria-hidden="true">LOCK</div>
             <svg class="ink-arc" viewBox="0 0 110 110" fill="none" aria-hidden="true">
-              <path d="M8 102 C12 54 54 12 102 8" stroke="#171717" stroke-width="2" stroke-linecap="round"/>
+              <path class="arc-main" d="M8 102 C12 54 54 12 102 8" stroke="#171717" stroke-width="2" stroke-linecap="round"/>
               <path d="M22 102 C26 62 62 26 102 22" stroke="#171717" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 6"/>
               <circle cx="102" cy="8" r="4" fill="#F5B900" stroke="#171717" stroke-width="1.5"/>
             </svg>
@@ -194,7 +312,7 @@
         </div>
       </div>
 
-      <section id="language" aria-labelledby="language-title">
+      <section id="language" data-chapter="02" data-chapter-en="DRAWING LANGUAGE" data-chapter-ar="لغة الرسم" aria-labelledby="language-title">
         <div class="section-head">
           <h2 id="language-title">One drawing language, everywhere</h2>
           <img src="05_ASSETS/brand-marks/motif-lightbulb.svg" alt="" aria-hidden="true">
@@ -207,7 +325,7 @@
         </div>
       </section>
 
-      <section id="character" aria-labelledby="character-title">
+      <section id="character" data-chapter="03" data-chapter-en="THE ARCHITECT" data-chapter-ar="المعماري" aria-labelledby="character-title">
         <div class="section-head">
           <h2 id="character-title">The Architect — locked identity</h2>
           <img src="05_ASSETS/brand-marks/motif-code.svg" alt="" aria-hidden="true">
@@ -233,7 +351,7 @@
         </div>
       </section>
 
-      <section id="prompts" aria-labelledby="prompts-title">
+      <section id="prompts" data-chapter="04" data-chapter-en="SCENE PROMPTS" data-chapter-ar="برومبتس المشاهد" aria-labelledby="prompts-title">
         <div class="section-head">
           <h2 id="prompts-title">Six ready-to-paste scene prompts</h2>
           <img src="05_ASSETS/brand-marks/motif-arrow.svg" alt="" aria-hidden="true">
@@ -249,7 +367,7 @@
         </div>
       </section>
 
-      <section id="system" aria-labelledby="system-title">
+      <section id="system" data-chapter="05" data-chapter-en="BRAND SYSTEM" data-chapter-ar="نظام البراند" aria-labelledby="system-title">
         <div class="section-head">
           <h2 id="system-title">Explore the brand operating system</h2>
           <img src="05_ASSETS/brand-marks/motif-triangle.svg" alt="" aria-hidden="true">
@@ -273,46 +391,338 @@
     </footer>
   </div>
 
+  <!-- Persistent bottom HUD -->
+  <div class="hud" role="region" aria-label="Site controls">
+    <div class="hud-inner">
+      <div class="hud-group">
+        <button class="hud-btn" type="button" id="soundToggle" aria-pressed="false">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="soundLabel">Sound off</span>
+        </button>
+        <div class="hud-chapter"><span id="hudChapter">01 · INDEX</span><span class="hud-progress" aria-hidden="true"><span id="hudBar"></span></span></div>
+      </div>
+      <div class="hud-group">
+        <button class="hud-btn" type="button" id="hudLang" aria-pressed="false">العربية</button>
+        <span class="hud-copy">© 2026</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      'use strict';
       var root = document.documentElement;
+      root.classList.add('ys-js');
+
+      /* Safe storage wrappers */
+      function readStore(kind, key) {
+        try { return window[kind].getItem(key); } catch (e) { return null; }
+      }
+      function writeStore(kind, key, val) {
+        try { window[kind].setItem(key, val); } catch (e) { /* private mode */ }
+      }
+
+      /* ---- Original Web Audio engine (no external audio files) ---- */
+      var audio = { ctx: null, drone: null, master: null, on: false, supported: true };
+      function createAudio() {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        try {
+          var ctx = new AC();
+          var master = ctx.createGain();
+          master.gain.value = 0.0001;
+          master.connect(ctx.destination);
+          var filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 420;
+          filter.connect(master);
+          var g1 = ctx.createGain(); g1.gain.value = 0.6;
+          var g2 = ctx.createGain(); g2.gain.value = 0.4;
+          var o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = 110;
+          var o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = 165.4;
+          o1.connect(g1); g1.connect(filter);
+          o2.connect(g2); g2.connect(filter);
+          o1.start(); o2.start();
+          audio.ctx = ctx; audio.master = master; audio.drone = filter;
+          return true;
+        } catch (e) {
+          audio.supported = false;
+          return false;
+        }
+      }
+      function setSound(on) {
+        if (!audio.supported) return;
+        if (on && !audio.ctx && !createAudio()) return;
+        audio.on = !!on;
+        writeStore('localStorage', 'ys.sound', audio.on ? 'on' : 'off');
+        if (audio.ctx && audio.master) {
+          if (audio.on) {
+            if (audio.ctx.state === 'suspended') audio.ctx.resume();
+            audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+            audio.master.gain.setTargetAtTime(0.035, audio.ctx.currentTime, 0.25);
+          } else {
+            audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+            audio.master.gain.setTargetAtTime(0.0001, audio.ctx.currentTime, 0.12);
+          }
+        }
+        syncSoundUI();
+      }
+      function inkTick() {
+        if (!audio.on || !audio.ctx || audio.ctx.state !== 'running') return;
+        try {
+          var t = audio.ctx.currentTime;
+          var osc = audio.ctx.createOscillator();
+          var gain = audio.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, t);
+          osc.frequency.exponentialRampToValueAtTime(440, t + 0.09);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.025, t + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+          osc.connect(gain); gain.connect(audio.ctx.destination);
+          osc.start(t); osc.stop(t + 0.1);
+        } catch (e) { /* non-critical */ }
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && audio.ctx && audio.ctx.state === 'running') audio.ctx.suspend();
+        else if (!document.hidden && audio.on && audio.ctx && audio.ctx.state === 'suspended') audio.ctx.resume();
+      });
+      window.addEventListener('pagehide', function () {
+        if (audio.ctx) { try { audio.ctx.close(); } catch (e) {} }
+      });
+
+      /* ---- 00 Gate ---- */
+      var gate = document.getElementById('gate');
+      var soundBtn = document.getElementById('soundToggle');
+      var gateDone = readStore('sessionStorage', 'ys.entered') === '1';
+
+      function enterGate(withSound) {
+        gate.classList.add('is-done');
+        gate.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('ys-locked');
+        root.classList.add('ys-entered');
+        writeStore('sessionStorage', 'ys.entered', '1');
+        if (withSound) setSound(true);
+        else setSound(false);
+        var target = document.getElementById('top');
+        if (target && target.getAttribute('tabindex') === null) target.setAttribute('tabindex', '-1');
+        if (target) target.focus({ preventScroll: true });
+      }
+      if (gateDone) {
+        gate.classList.add('is-done');
+        gate.setAttribute('aria-hidden', 'true');
+        root.classList.add('ys-entered');
+      } else {
+        document.body.classList.add('ys-locked');
+        gate.setAttribute('aria-hidden', 'false');
+      }
+      document.getElementById('gateWithSound').addEventListener('click', function () { enterGate(true); });
+      document.getElementById('gateSilent').addEventListener('click', function () { enterGate(false); });
+
+      /* ---- Sound UI ---- */
+      var soundLabel = document.getElementById('soundLabel');
+      function syncSoundUI() {
+        soundBtn.classList.toggle('is-playing', audio.on);
+        soundBtn.setAttribute('aria-pressed', String(audio.on));
+        soundBtn.setAttribute('aria-label', t('soundOn') + ' / ' + t('soundOff'));
+        soundLabel.textContent = audio.on ? t('soundOn') : t('soundOff');
+        if (!audio.supported) {
+          soundBtn.disabled = true;
+          soundBtn.setAttribute('aria-label', t('soundUnavailable'));
+          soundLabel.textContent = t('soundUnavailable');
+        }
+      }
+      soundBtn.addEventListener('click', function () { setSound(!audio.on); });
+      if (!audio.supported) syncSoundUI();
+
+      /* ---- Bilingual EN / AR ---- */
+      var DICT = {
+        en: {
+          gateEyebrow: 'YUSUF SOFT · BRAND OPERATING SYSTEM',
+          gateSub: 'One ink language. One disciplined accent. A brand built to last.',
+          gateFoot: 'SOUND IS SYNTHESIZED LOCALLY · NO TRACKING · NO EXTERNAL ASSETS',
+          gateSound: 'Enter with sound', gateSilent: 'Enter without sound',
+          menuEyebrow: 'CHAPTERS', menu01: 'Index', menu02: 'Drawing Language', menu03: 'The Architect',
+          menu04: 'Scene Prompts', menu05: 'Brand System',
+          soundOn: 'Sound on', soundOff: 'Sound off', soundUnavailable: 'Audio unavailable',
+          heroTitle: 'Build what lasts.',
+          heroLead: 'A global software company with one unmistakable signature: editorial hand-ink illustration, one disciplined yellow accent, and a locked character who carries the brand everywhere.',
+          heroMarksLabel: 'One ink language across every surface',
+          plateCap: 'THE ARCHITECT · MASTER REFERENCE',
+          languageLead: 'The character\'s art direction is the brand\'s art direction: refined varying-weight charcoal ink, organic imperfect contours, flat color blocking, ≤3% printed paper grain, generous ivory negative space, and exactly one yellow signal. No gradients, no 3D, no gloss, no second accent.',
+          lockTitle: 'Absolute lock: face, hair, hoodie, palette, ink',
+          lockText: 'Only pose, expression, scene composition, and surrounding objects change. Always attach the ORIGINAL reference PNG and paste the verbatim master lock — never a generated derivative. New scenes are generated by you from these prompts; no generated character assets are published here yet.',
+          promptsLead: 'Each file contains the verbatim master lock, image-verified outfit details, and one complete scene. Attach the ORIGINAL reference PNG as Master Reference and maximize Character / Image Guidance.',
+          footerTag: 'Build what lasts.',
+          footerNote: 'Status: brand system and locked prompts published; no generated character artwork is included. Domain DNS appears free but formal trademark clearance and registrar confirmation are pending.',
+          langBtn: 'العربية', themeDark: 'Dark', themeLight: 'Light',
+          openBook: 'Open Brand Book', getPrompts: 'Get the 6 prompts', copyMaster: 'Copy master lock',
+          chapterOf: 'CHAPTER', copied: 'Copied ✓', copyBtn: 'Copy', openMd: 'Open .md ↗'
+        },
+        ar: {
+          gateEyebrow: 'يوسف سوفت · نظام الهوية الكامل',
+          gateSub: 'لغة حبر واحدة. لون أصفر واحد منضبط. براند بُني ليدوم.',
+          gateFoot: 'الصوت مُولّد محليًا · بدون تتبّع · بدون أصول خارجية',
+          gateSound: 'ادخل بالصوت', gateSilent: 'ادخل بدون صوت',
+          menuEyebrow: 'الفصول', menu01: 'الفهرس', menu02: 'لغة الرسم', menu03: 'المعماري',
+          menu04: 'برومبتس المشاهد', menu05: 'نظام البراند',
+          soundOn: 'الصوت يعمل', soundOff: 'الصوت مكتوم', soundUnavailable: 'الصوت غير متاح',
+          heroTitle: 'ابنِ ما يدوم.',
+          heroLead: 'شركة برمجيات عالمية بتوقيع واحد لا يُخطئ: رسم تحريري بالحبر اليدوي، لون أصفر واحد منضبط، وشخصية ثابتة تحمل البراند في كل مكان.',
+          heroMarksLabel: 'لغة حبر واحدة على كل الأسطح',
+          plateCap: 'المعماري · المرجع الرئيسي الثابت',
+          languageLead: 'اتجاه الرسم للشخصية هو اتجاه البراند كله: خطوط حبر حادة بسماكة متغيرة، كفافات يدوية غير كاملة، ألوان مسطحة، ملمس ورق لا يتجاوز ٣٪، مساحة بيضاء رحبة، وإشارة صفراء واحدة فقط. بدون تدرجات أو ثلاثي الأبعاد أو لمعان.',
+          lockTitle: 'قفل مطلق: الوجه، الشعر، الهودي، الألوان، والحبر',
+          lockText: 'يتغير فقط الوضعية والتعبير وتكوين المشهد والأشياء المحيطة. أرفق دائمًا الصورة المرجعية الأصلية PNG والصق القفل الثابت حرفيًا، ولا تستخدم صورة مولّدة كمرجع. المشاهد الجديدة تولّدها أنت من هذه البرومبتس؛ لا توجد صور شخصية مولّدة منشورة هنا بعد.',
+          promptsLead: 'كل ملف فيه القفل الثابت حرفيًا + تفاصيل اللبس المؤكدة من الصورة + مشهد واحد كامل. أرفق الصورة المرجعية الأصلية وارفع قوة الشخصية / توجيه الصورة لأقصى درجة.',
+          footerTag: 'ابنِ ما يدوم.',
+          footerNote: 'الحالة: نظام البراند والبرومبتس الثابتة منشورة؛ لا توجد رسوم شخصية مولّدة بعد. النطاق خالٍ مبدئيًا من سجلات DNS، لكن فحص العلامة التجارية وتأكيد التسجيل الرسمي لسه قيد الإتمام.',
+          langBtn: 'English', themeDark: 'داكن', themeLight: 'فاتح',
+          openBook: 'افتح كتاب البراند', getPrompts: 'الـ ٦ برومبتس', copyMaster: 'انسخ القفل الثابت',
+          chapterOf: 'الفصل', copied: 'تم النسخ ✓', copyBtn: 'نسخ', openMd: 'افتح .md ↗'
+        }
+      };
+      var lang = readStore('localStorage', 'ys.lang') === 'ar' ? 'ar' : 'en';
+      function t(key) { return (DICT[lang] && DICT[lang][key]) || DICT.en[key] || key; }
       var themeBtn = document.getElementById('themeToggle');
       var langBtn = document.getElementById('langToggle');
-      themeBtn.addEventListener('click', function () {
-        var dark = root.getAttribute('data-theme') !== 'dark';
-        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      var hudLangBtn = document.getElementById('hudLang');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        var dark = theme === 'dark';
         themeBtn.setAttribute('aria-pressed', String(dark));
-        themeBtn.textContent = dark ? 'Light' : 'Dark';
+        themeBtn.textContent = dark ? t('themeLight') : t('themeDark');
+        writeStore('localStorage', 'ys.theme', theme);
+      }
+      function applyLang(next) {
+        lang = next;
+        root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        root.setAttribute('lang', lang);
+        writeStore('localStorage', 'ys.lang', lang);
+        var rtl = lang === 'ar';
+        [langBtn, hudLangBtn].forEach(function (b) {
+          b.setAttribute('aria-pressed', String(rtl));
+          b.textContent = rtl ? 'English' : 'العربية';
+        });
+        var ids = ['gateEyebrow','gateSub','gateFoot','menuEyebrow','menu01','menu02','menu03','menu04','menu05',
+          'heroTitle','heroLead','heroMarksLabel','plateCap','languageLead','lockTitle','lockText','promptsLead','footerTag','footerNote'];
+        ids.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = t(id);
+        });
+        document.getElementById('gateWithSound').textContent = t('gateSound');
+        document.getElementById('gateSilent').textContent = t('gateSilent');
+        document.getElementById('copyMaster').textContent = t('copyMaster');
+        document.querySelectorAll('.hero-actions .btn, .menu-extra .btn').forEach(function (el) {
+          if (el.getAttribute('href') === '09_BRAND_BOOK.html') el.textContent = t('openBook');
+          if (el.getAttribute('href') === '#prompts') el.textContent = t('getPrompts');
+        });
+        document.querySelectorAll('.copy-prompt').forEach(function (b) { b.textContent = t('copyBtn'); });
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        syncSoundUI();
+        updateChapterUI(currentChapter);
+      }
+      themeBtn.addEventListener('click', function () {
+        applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
       });
-      langBtn.addEventListener('click', function () {
-        var rtl = root.getAttribute('dir') !== 'rtl';
-        root.setAttribute('dir', rtl ? 'rtl' : 'ltr');
-        root.setAttribute('lang', rtl ? 'ar' : 'en');
-        langBtn.setAttribute('aria-pressed', String(rtl));
-        langBtn.textContent = rtl ? 'English' : 'العربية';
-        document.getElementById('heroTitle').textContent = rtl ? 'ابنِ ما يدوم.' : 'Build what lasts.';
-        document.getElementById('heroLead').textContent = rtl
-          ? 'شركة برمجيات عالمية بتوقيع واحد لا يُخطئ: رسم تحريري بالحبر اليدوي، لون أصفر واحد منضبط، وشخصية ثابتة تحمل البراند في كل مكان.'
-          : 'A global software company with one unmistakable signature: editorial hand-ink illustration, one disciplined yellow accent, and a locked character who carries the brand everywhere.';
-        document.getElementById('heroMarksLabel').textContent = rtl ? 'لغة حبر واحدة على كل الأسطح' : 'One ink language across every surface';
-        document.getElementById('plateCap').textContent = rtl ? 'المعماري · المرجع الرئيسي الثابت' : 'THE ARCHITECT · MASTER REFERENCE';
-        document.getElementById('languageLead').textContent = rtl
-          ? 'اتجاه الرسم للشخصية هو اتجاه البراند كله: خطوط حبر حادة بسماكة متغيرة، كفافات يدوية غير كاملة، ألوان مسطحة، ملمس ورق لا يتجاوز ٣٪، مساحة بيضاء رحبة، وإشارة صفراء واحدة فقط. بدون تدرجات أو ثلاثي الأبعاد أو لمعان.'
-          : 'The character\'s art direction is the brand\'s art direction: refined varying-weight charcoal ink, organic imperfect contours, flat color blocking, ≤3% printed paper grain, generous ivory negative space, and exactly one yellow signal. No gradients, no 3D, no gloss, no second accent.';
-        document.getElementById('lockTitle').textContent = rtl ? 'قفل مطلق: الوجه، الشعر، الهودي، الألوان، والحبر' : 'Absolute lock: face, hair, hoodie, palette, ink';
-        document.getElementById('lockText').textContent = rtl
-          ? 'يتغير فقط الوضعية والتعبير وتكوين المشهد والأشياء المحيطة. أرفق دائمًا الصورة المرجعية الأصلية PNG والصق القفل الثابت حرفيًا، ولا تستخدم صورة مولّدة كمرجع. المشاهد الجديدة تولّدها أنت من هذه البرومبتس؛ لا توجد صور شخصية مولّدة منشورة هنا بعد.'
-          : 'Only pose, expression, scene composition, and surrounding objects change. Always attach the ORIGINAL reference PNG and paste the verbatim master lock — never a generated derivative. New scenes are generated by you from these prompts; no generated character assets are published here yet.';
-        document.getElementById('promptsLead').textContent = rtl
-          ? 'كل ملف فيه القفل الثابت حرفيًا + تفاصيل اللبس المؤكدة من الصورة + مشهد واحد كامل. أرفق الصورة المرجعية الأصلية وارفع قوة الشخصية / توجيه الصورة لأقصى درجة.'
-          : 'Each file contains the verbatim master lock, image-verified outfit details, and one complete scene. Attach the ORIGINAL reference PNG as Master Reference and maximize Character / Image Guidance.';
-        document.getElementById('footerTag').textContent = rtl ? 'ابنِ ما يدوم.' : 'Build what lasts.';
-        document.getElementById('footerNote').textContent = rtl
-          ? 'الحالة: نظام البراند والبرومبتس الثابتة منشورة؛ لا توجد رسوم شخصية مولّدة بعد. النطاق خالٍ مبدئيًا من سجلات DNS، لكن فحص العلامة التجارية وتأكيد التسجيل الرسمي لسه قيد الإتمام.'
-          : 'Status: brand system and locked prompts published; no generated character artwork is included. Domain DNS appears free but formal trademark clearance and registrar confirmation are pending.';
+      function toggleLang() { applyLang(lang === 'ar' ? 'en' : 'ar'); }
+      langBtn.addEventListener('click', toggleLang);
+      hudLangBtn.addEventListener('click', toggleLang);
+
+      /* ---- 00 Gate button labels on first paint ---- */
+      document.getElementById('gateWithSound').textContent = t('gateSound');
+      document.getElementById('gateSilent').textContent = t('gateSilent');
+      applyTheme(readStore('localStorage', 'ys.theme') === 'dark' ? 'dark' : 'light');
+      if (lang === 'ar') applyLang('ar');
+
+      /* ---- Full-screen numbered menu ---- */
+      var menu = document.getElementById('menu');
+      var menuOpenBtn = document.getElementById('menuOpen');
+      var menuCloseBtn = document.getElementById('menuClose');
+      var lastFocused = null;
+      function openMenu() {
+        lastFocused = document.activeElement;
+        menu.classList.add('is-open');
+        menu.setAttribute('aria-hidden', 'false');
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('ys-locked');
+        menuCloseBtn.focus();
+      }
+      function closeMenu() {
+        menu.classList.remove('is-open');
+        menu.setAttribute('aria-hidden', 'true');
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        if (!gateDone) document.body.classList.add('ys-locked');
+        else document.body.classList.remove('ys-locked');
+        if (lastFocused && lastFocused.focus) lastFocused.focus();
+      }
+      menuOpenBtn.addEventListener('click', openMenu);
+      menuCloseBtn.addEventListener('click', closeMenu);
+      menu.addEventListener('click', function (e) { if (e.target === menu) closeMenu(); });
+      document.querySelectorAll('[data-menu-link]').forEach(function (a) {
+        a.addEventListener('click', function () { closeMenu(); inkTick(); });
       });
+      document.addEventListener('keydown', function (e) {
+        if (menu.classList.contains('is-open')) {
+          if (e.key === 'Escape') { closeMenu(); return; }
+          if (e.key === 'Tab') {
+            var focusables = menu.querySelectorAll('a[href], button:not([disabled])');
+            if (!focusables.length) return;
+            var first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        } else if (!gate.classList.contains('is-done') && e.key === 'Escape') {
+          enterGate(false);
+        }
+      });
+
+      /* ---- Chapter tracking & HUD ---- */
+      var chapterEls = Array.prototype.slice.call(document.querySelectorAll('[data-chapter]'));
+      var railLinks = Array.prototype.slice.call(document.querySelectorAll('[data-rail]'));
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var hudChapter = document.getElementById('hudChapter');
+      var hudBar = document.getElementById('hudBar');
+      var currentChapter = '01';
+      function updateChapterUI(id) {
+        var el = chapterEls.filter(function (c) { return c.getAttribute('data-chapter') === id; })[0];
+        if (!el) return;
+        currentChapter = id;
+        hudChapter.textContent = id + ' · ' + (lang === 'ar' ? el.getAttribute('data-chapter-ar') : el.getAttribute('data-chapter-en'));
+        hudBar.style.width = (parseInt(id, 10) / chapterEls.length * 100) + '%';
+        railLinks.forEach(function (a) {
+          if (a.getAttribute('data-rail') === el.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+        navLinks.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + el.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      }
+      updateChapterUI('01');
+      if ('IntersectionObserver' in window) {
+        var lastSeen = '01';
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var id = entry.target.getAttribute('data-chapter');
+            if (id !== lastSeen) {
+              lastSeen = id;
+              updateChapterUI(id);
+              inkTick();
+            }
+          });
+        }, { rootMargin: '-35% 0px -50% 0px' });
+        chapterEls.forEach(function (el) { io.observe(el); });
+      }
+      railLinks.forEach(function (a) { a.addEventListener('click', inkTick); });
+      navLinks.forEach(function (a) { a.addEventListener('click', inkTick); });
+
+      /* ---- Copy prompt buttons (local .md fetch only) ---- */
       async function copyFrom(path, btn) {
-        var original = btn.textContent;
+        var original = btn.getAttribute('data-original') || btn.textContent;
+        btn.setAttribute('data-original', original);
         try {
           var res = await fetch(path);
           if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -323,13 +733,14 @@
             if (end !== -1) text = text.slice(start + 7, end).trim();
           }
           await navigator.clipboard.writeText(text);
-          btn.textContent = 'Copied ✓';
+          btn.textContent = t('copied');
+          inkTick();
         } catch (e) {
-          btn.textContent = 'Open .md ↗';
+          btn.textContent = t('openMd');
           window.open(path, '_blank');
           return;
         }
-        setTimeout(function () { btn.textContent = original; }, 1800);
+        setTimeout(function () { btn.textContent = btn.getAttribute('data-original'); }, 1800);
       }
       document.getElementById('copyMaster').addEventListener('click', function () { copyFrom('05_ASSETS/illustration/prompts/00-master-lock.md', this); });
       document.querySelectorAll('.copy-prompt').forEach(function (btn) {
