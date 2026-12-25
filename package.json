@@ -1,0 +1,20 @@
+{
+  "name": "yusuf-soft",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "social": "node src/social.mjs",
+    "start": "node src/serve.mjs",
+    "test": "node src/test.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/alexandria": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "three": "^0.188.0"
+  }
+}

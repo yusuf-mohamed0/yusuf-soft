@@ -1,0 +1,16 @@
+{
+ "understand": {"file": "understand-31.png", "keep": 1, "holes": [[454, 672]]},
+ "plan": {"file": "plan-32-retouched.png", "keep": 1},
+ "build": {"file": "build-33-retouched.png", "keep": 1, "holes": [[481, 707]]},
+ "check": {"file": "check-34.png", "keep": 1, "holes": [[359, 429]]},
+ "handover": {"file": "handover-35.png", "keep": 1},
+ "hello": {"file": "hello-36.png", "keep": 1, "holes": [[760, 685]]},
+ "stand": {"file": "stand-37.png", "keep": 1},
+ "websites": {"file": "websites-38.png", "keep": 1},
+ "automation": {"file": "automation-39-retouched.png", "keep": 1, "holes": [[710, 252], [301, 263], [870, 681], [928, 716], [119, 720], [873, 772], [173, 778], [762, 785], [119, 835], [878, 865]]},
+ "ai": {"file": "ai-54.png"},
+ "systems": {"file": "systems-41.png", "keep": 1, "holes": [[495, 576], [332, 593], [369, 772], [531, 905], [809, 921]]},
+ "lost": {"file": "lost-42.png", "keep": 1, "holes": [[635, 213]]},
+ "coffee": {"file": "coffee-43.png", "keep": 1},
+ "walk": {"file": "walk-44.png", "keep": 1, "holes": [[411, 820]]}
+}

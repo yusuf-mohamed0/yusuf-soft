@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 96" width="440" height="96" role="img" aria-labelledby="ys-lock-light-t ys-lock-light-d">
-  <title id="ys-lock-light-t">YUSUF SOFT — primary logotype lockup for light backgrounds</title>
-  <desc id="ys-lock-light-d">Yusuf Soft primary lockup: hand-inked charcoal Y symbol with a Warm Golden Yellow circular accent, paired with the uppercase YUSUF SOFT wordmark in charcoal. Transparent background; choose by destination background, not editor theme.</desc>
-  <g transform="translate(8 16)">
-    <path fill="#171717" d="M10 9 C12 7 15 7.5 17 10 L32 30 L47 10 C49 7.5 52 7 54 9 C56 11 55.5 14 53.5 16.5 L36.5 37.5 L36.5 53 C36.5 56 34.5 58 32 58 C29.5 58 27.5 56 27.5 53 L27.5 37.5 L10.5 16.5 C8.5 14 8 11 10 9 Z"/>
-    <circle cx="51" cy="49" r="7.5" fill="#F5B900"/>
-  </g>
-  <text x="96" y="64" fill="#171717" font-family="'Space Grotesk', 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif" font-size="46" font-weight="700" letter-spacing="3.2">YUSUF SOFT</text>
-</svg>

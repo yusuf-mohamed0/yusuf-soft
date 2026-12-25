@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>ستوديو يوسف سوفت</title><link rel="icon" href="../../brand/logo/favicon.svg"><link rel="stylesheet" href="studio.css"></head>
+<body>
+<div class="ui"><header class="bar"><img src="../../brand/logo/lockup-ar-on-yellow.svg" alt="يوسف سوفت"><span></span>
+<button class="b k" id="paste">أضف طلب عميل</button><button class="b" id="blank">مشروع فارغ</button><button class="b" id="settings">بيانات الشركة</button><button class="b" id="export">احفظ نسخة</button><button class="b" id="import">استرجع نسخة</button><input type="file" id="file" accept=".json" hidden></header>
+<p class="msg" id="msg" role="status"></p>
+<div class="app"><aside><div id="money"></div><div class="list" id="list"></div></aside><main class="panel" id="main"></main></div></div>
+<div id="doc"></div>
+<dialog id="dlg"><h2>الصق ملخّص العميل</h2><p class="muted">الصق الرسالة كاملة كما وصلتك من صفحة «ابدأ مشروعًا». يقرأ الستوديو الرمز المرجعي الموجود في آخرها.</p><textarea id="code" aria-label="نص الملخّص"></textarea><div class="row"><button class="b k" id="add">أضف المشروع</button><button class="b" id="cancel">إلغاء</button></div><p class="msg bad" id="dmsg" style="padding:0"></p></dialog>
+<script src="core.js"></script><script src="app.js"></script></body></html>
