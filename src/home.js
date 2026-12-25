@@ -30,7 +30,7 @@ const lift = () => {   // does everything fit between the top bar and the road? 
   all('.on .st .obj').forEach(o => { if (!o.offsetParent) return; let h = 0; [...o.children].forEach(c => { if (!c.matches('.toy,.j-more,h2') && getComputedStyle(c).position !== 'absolute') { c.style.zoom = ''; h = o.parentElement.matches('[data-for~=any]') && small ? h + c.offsetHeight + parseFloat(getComputedStyle(c).marginBottom) : Math.max(h, c.offsetHeight + 12); } }); if (o.matches('.wall')) h = Math.max(...[...o.querySelectorAll('.five>li,.four')].map(c => c.offsetHeight)) + 30; const room = o.matches('.wall') ? o.clientHeight : air, z = Math.min(1, room / h); if (z < 1) [...o.children].forEach(c => { if (!c.matches('.toy,.j-more')) c.style.zoom = z; }); if (z < .62) ok = false; }); return ok;
 };
 function size() {
-  if (calm) return; const was = on ? here() : null; W.classList.add('on'); on = true; small = innerWidth <= 960 || innerWidth <= innerHeight; wide = sky.clientWidth;
+  if (calm) return; W.dataset.ok = 1; const was = on ? here() : null; W.classList.add('on'); on = true; small = innerWidth <= 960 || innerWidth <= innerHeight; wide = sky.clientWidth;
   if (!lift()) { W.classList.remove('on'); on = false; W.style.height = ''; line.style.transform = ''; all('.obj>*').forEach(c => { c.style.zoom = ''; }); return; }
   at = st.map(s => s.offsetLeft); len = Math.max(0, line.scrollWidth - wide); W.style.height = len + innerHeight + 'px'; top = W.getBoundingClientRect().top + scrollY;
   if (was && scrollY > top + 4 && scrollY < top + W.offsetHeight) scrollTo(0, top + Math.min(len, at[was[0]] + was[1])); draw(0);
