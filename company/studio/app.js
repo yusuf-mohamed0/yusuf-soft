@@ -38,6 +38,7 @@
 <h3>خطة الدفع</h3><table><tbody>${p.plan.map((x, i) => `<tr><td><input aria-label="موعد الدفعة" data-p="plan.${i}.d" value="${esc(x.d)}" ${lock ? 'disabled' : ''}></td><td class="n"><input aria-label="النسبة" data-p="plan.${i}.pct" value="${esc(x.pct)}" ${lock ? 'disabled' : ''}></td><td class="s"><button class="b x" data-del="plan.${i}" aria-label="احذف الدفعة" ${lock ? 'disabled' : ''}>×</button></td></tr>`).join('')}</tbody></table><div class="row"><button class="b" data-new="plan" ${lock ? 'disabled' : ''}>أضف دفعة</button><span id="pct" class="msg bad" style="padding:0"></span></div>
 <h3>تغييرات متفق عليها</h3><table><tbody>${p.changes.map((x, i) => { const l = p.invoices.some(v => v.key === 'c' + i); return `<tr><td><input aria-label="وصف التغيير" data-p="changes.${i}.d" value="${esc(x.d)}" ${l ? 'disabled' : ''}></td><td class="n"><input aria-label="سعر التغيير" data-p="changes.${i}.price" value="${esc(x.price)}" ${l ? 'disabled' : ''}></td><td class="s"><button class="b x" data-del="changes.${i}" aria-label="احذف التغيير" ${p.invoices.some(v => v.key[0] === 'c') ? 'disabled' : ''}>×</button></td></tr>`; }).join('')}</tbody></table><div class="row"><button class="b" data-new="changes">أضف تغييرًا</button></div>
 <h3>المستندات</h3><div class="row"><button class="b k" data-doc="proposal">عرض السعر</button><button class="b k" data-doc="agreement">الاتفاق</button><button class="b k" data-doc="handover">قائمة التسليم</button></div>
+<h3>بعد الاتفاق</h3><p class="muted">كتيّب ترحيب باسم العميل فيه كل ما يحتاجه، مع الإيميل الذي يحمله. الاثنان بالإنجليزية.</p><div class="row"><button class="b k" data-pack>كتيّب الترحيب</button></div>
 <h3>الفواتير</h3><table><tbody id="pays"></tbody></table>
 <div class="row" style="margin-top:36px"><button class="b x" data-drop ${p.invoices.length ? 'disabled' : ''}>احذف المشروع</button>${p.invoices.length ? '<span class="muted">لا يُحذف مشروع صدرت له فواتير.</span>' : ''}</div>`;
     sums(p);
@@ -68,6 +69,17 @@
     $('#print').onclick = () => print(); $('#back').onclick = () => { document.body.classList.remove('docs'); document.title = 'ستوديو يوسف سوفت'; draw(); };
   }
 
+  // The welcome booklet and its email. Order for sending: save the PDF, copy the email, open a new message, paste, attach.
+  function pack(p) {
+    const L = Pack.letter(p, db.settings), to = p.client.contact.match(/[^\s@,]+@[^\s@,]+\.[^\s@,]+/)?.[0] || '', book = () => { $('#view').innerHTML = Pack.booklet(p, db.settings); document.fonts.ready.then(() => Pack.fit($('#view'))); };
+    $('#doc').innerHTML = `<div class="docbar" dir="rtl"><button class="b k" id="print">1. احفظ الكتيّب PDF</button><button class="b k" id="copy">2. انسخ الإيميل</button><a class="b" id="mail" href="mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(L.subject)}">3. افتح رسالة جديدة</a><button class="b" id="see">شاهد الإيميل</button><button class="b" id="back">ارجع للمشروع</button><span id="done" role="status"></span></div><div id="view"></div>`;
+    document.body.classList.add('docs'); document.title = L.file; scrollTo(0, 0); book(); const done = t => { $('#done').textContent = t; };
+    $('#print').onclick = () => { if ($('#view iframe')) { book(); $('#see').textContent = 'شاهد الإيميل'; } document.fonts.ready.then(() => print()); };
+    $('#copy').onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([L.html], { type: 'text/html' }), 'text/plain': new Blob([L.text], { type: 'text/plain' }) })]); done('نُسخ الإيميل. افتح رسالة جديدة والصقه فيها وأرفق الكتيّب.'); } catch { done('المتصفح منع النسخ. افتح «شاهد الإيميل» وانسخه من هناك.'); } };
+    $('#see').onclick = () => { if ($('#view iframe')) { book(); $('#see').textContent = 'شاهد الإيميل'; return; } const f = document.createElement('iframe'); f.className = 'mailv'; f.title = 'إيميل الترحيب'; f.setAttribute('sandbox', ''); f.srcdoc = L.html; $('#view').replaceChildren(f); $('#see').textContent = 'شاهد الكتيّب'; };
+    $('#back').onclick = () => { document.body.classList.remove('docs'); document.title = 'ستوديو يوسف سوفت'; draw(); };
+  }
+
   // ---------- events ----------
   $('#main').addEventListener('input', e => {
     const path = e.target.dataset.p?.split('.'); if (!path) return; let o = P(); if (path[0] === 's') { o = db.settings; path.shift(); }
@@ -78,6 +90,7 @@
     if (d.new) { p[d.new].push(d.new === 'items' ? { d: '', qty: '1', price: '' } : d.new === 'plan' ? { d: '', pct: '' } : { d: '', price: '' }); save(); draw(); }
     if (d.del) { const [a, i] = d.del.split('.'); p[a].splice(+i, 1); save(); draw(); }
     if (d.doc) { const bad = C.problems(p); if (bad.length) { say(bad.join(' '), 1); scrollTo(0, 0); return; } doc(d.doc, p); }
+    if ('pack' in d) { const bad = C.problems(p); if (bad.length) { say(bad.join(' '), 1); scrollTo(0, 0); return; } pack(p); }
     if (d.issue) { const bad = C.problems(p); if (bad.length) { say(bad.join(' '), 1); scrollTo(0, 0); return; } const v = C.issue(p, d.issue, db.settings); if (!v) { say('اكتب سعرًا أكبر من صفر قبل إصدار الفاتورة.', 1); scrollTo(0, 0); return; } save(); draw(); say(`صدرت الفاتورة ${v.no}.`); }
     if (d.inv) doc('invoice', p, p.invoices.find(v => v.key === d.inv));
     if (d.paid) { const v = p.invoices.find(x => x.key === d.paid); v.paid = v.paid ? '' : C.today(); save(); draw(); }

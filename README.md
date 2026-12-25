@@ -7,7 +7,7 @@ The website, brand and working tools of Yusuf Soft, a software studio in Cairo.
 | `docs/` | The finished website, in English only (old `/ar/` addresses open the English page). Generated, so do not edit it by hand. |
 | `src/` | Everything the website is made from. Projects are in `src/clients.mjs`, other words in `src/content.mjs`, `src/pages.mjs` and `src/build.mjs`. |
 | `brand/` | Logo files, the original portrait, share images, business card and the [brand guide](brand/GUIDE.md). |
-| `company/` | The studio, a browser tool for proposals, agreements, invoices and handover checklists. The company handbook is kept privately, outside this repository. |
+| `company/` | The studio, a browser tool for proposals, agreements, invoices, handover checklists and the welcome pack. The company handbook is kept privately, outside this repository. |
 
 ## Commands
 
@@ -57,13 +57,16 @@ Every number on the price page is in `src/prices.mjs`. They are ranges, and the 
 
 ### Pointer, presses and copying
 
-`src/touch.js` draws the pointer's dot, gives each kind of button its own animation and stops pictures and text from being copied by hand. No website can fully prevent copying: whatever a browser shows can be saved by someone who knows how.
+`src/touch.js` draws the pointer's dot, presses a button in very slightly and stops pictures and text from being copied by hand. No website can fully prevent copying: whatever a browser shows can be saved by someone who knows how.
 
 ## How the pieces connect
 
 1. A visitor gets a price or answers the questions on **Start a project**, and sends or copies the result. Nothing is sent automatically.
 2. The brief ends with a reference code. Paste the whole message into the studio and it becomes a project.
 3. The studio turns the project into a proposal, an agreement, numbered invoices and a handover checklist, in Arabic or English.
+4. When the client signs, **كتيّب الترحيب** makes their welcome pack: a twenty-page booklet and the designed email that carries it (`company/studio/pack.js`, `pack.css`). Save the PDF, copy the email, paste it into a new message and attach the booklet. Its terms repeat the agreement in `app.js`, so change both together.
+
+Every designed email is made by `src/mail.js`. The build copies it into `backend/booking/Code.gs`.
 
 Studio data stays in the browser it was typed into. Use **احفظ نسخة** to back it up, and keep that file out of this public repository.
 
