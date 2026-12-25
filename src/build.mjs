@@ -1,5 +1,5 @@
 // npm run build   writes the whole website to docs/ (the folder GitHub Pages serves)
-import { buildSync, transformSync } from 'esbuild'; import fs from 'node:fs'; import path from 'node:path';
+import { buildSync, transformSync } from 'esbuild'; import { createHash } from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path';
 import { MUSIC, keepForm, site, nav, services, steps } from './content.mjs'; import { quotePage } from './quote.mjs'; import { HEAD, graph, texts, answersPage } from './seo.mjs'; import { FEATURES } from './features.mjs'; import { clients, AGENCY } from './clients.mjs';
 import { hard, street, directory, inside, tryPage, DEMO, FAQ, Q } from './pages.mjs'; import { servicesPage, approachPage, aboutPage, checkPage, ICONS } from './acts.mjs'; import { pic as draws } from './street.mjs';
 import { homePage } from './home.mjs'; import { callPage } from './call.mjs';
@@ -10,7 +10,9 @@ const CAST = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'cast/cas
 let L = 0, page = '';
 const t = (en, ar) => { const v = Array.isArray(en) ? en : [en, ar]; if (!v[0] || !v[1]) throw Error('Missing translation: ' + v); return esc(v[L]); };
 const up = () => '../'.repeat(page.split('/').length - 1 + L);             // page: '' | 'work/' | 'work/x/'
-const asset = p => (page === '404' ? site.url : up()) + 'assets/' + p;
+// Code files carry a stamp of their content, so a phone that kept an old copy asks for the new one.
+const STAMP = createHash('sha1').update(fs.readdirSync(import.meta.dirname).filter(f => /\.(js|css|mjs)$/.test(f)).sort().map(f => fs.readFileSync(path.join(import.meta.dirname, f))).join('')).digest('hex').slice(0, 8);
+const asset = p => (page === '404' ? site.url : up()) + 'assets/' + p + (/\.(js|css)$/.test(p) ? '?v=' + STAMP : '');
 const to = p => (page === '404' ? site.url + (L ? 'ar/' : '') : '../'.repeat(page.split('/').length - 1)) + p || './';
 const other = () => page === '404' ? site.url + (L ? '' : 'ar/') : L ? up() + page || './' : up() + 'ar/' + page;
 const abs = (p, l) => site.url + (l ? 'ar/' : '') + p;
@@ -62,9 +64,8 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <main id="main">${body}</main>
 <aside class="dock" aria-label="${t('Talk to us', 'تواصل معنا')}">${page === 'quote/' ? '' : `<a class="dk-q" href="${to('quote/')}"><img src="${asset('scene/paperq.webp')}" alt="" width="46" height="58"><span>${t('Get a price', 'اعرف السعر')}</span></a>`}${chat()}</aside>
 <footer class="foot"><div class="f-street" aria-hidden="true"><div class="f-sky"></div><img class="f-tree" src="${asset('scene/tree.webp')}" alt="" loading="lazy"><img class="f-lamp" src="${asset('scene/lamp.webp')}" alt="" loading="lazy"><img class="f-cat" src="${asset('scene/cat.webp')}" alt="" loading="lazy"><button class="f-tuk" type="button" tabindex="-1" data-tuk><img src="${asset('scene/tuk.webp')}" alt="" loading="lazy"></button></div>
-<div class="f-in"><div class="wrap"><div class="f-say"><h2>Talk to the person who builds it.</h2><a class="f-big" href="${waLink()}" target="_blank" rel="noopener"><small>WhatsApp</small><bdi dir="ltr">+20 10 39191542</bdi></a><a class="f-big f-mail" href="mailto:${site.email}"><small>Email</small>${site.email}</a></div>
-<nav aria-label="Footer"><div><h3>See</h3>${nav.map(([h, n]) => `<a href="${to(h)}">${t(n)}</a>`).join('')}</div><div><h3>Start</h3><a href="${to('quote/')}">Get a price</a><a href="${to('call/')}">Book a call</a><a href="${to('start/')}">Start a project</a><a href="${to('check/')}">Check your site</a><a href="${to('answers/')}">Answers</a><a href="${to('privacy/')}">Privacy</a></div><div><h3>Find us</h3><a href="${site.signal}" target="_blank" rel="noopener">Signal</a><a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${site.github}" target="_blank" rel="noopener">GitHub</a></div></nav>
-<div class="f-end"><img src="${asset('lockup-en-reversed.svg')}" alt="Yusuf Soft" height="44" loading="lazy"><p>A software studio in Cairo<span data-cairo></span></p>${MUSIC ? `<button class="f-snd" type="button" data-snd aria-pressed="false">Music and sounds: <b>off</b></button>` : ''}</div></div></div></footer>
+<div class="f-in"><div class="wrap"><div class="f-say"><a class="f-logo" href="${to('')}"><img src="${asset('lockup-en-reversed.svg')}" alt="Yusuf Soft home" height="56" loading="lazy"></a><p>A software studio in Cairo<span data-cairo></span></p><p class="f-ct"><a href="${waLink()}" target="_blank" rel="noopener"><bdi dir="ltr">+20 10 39191542</bdi></a><a href="mailto:${site.email}">${site.email}</a></p>${MUSIC ? `<button class="f-snd" type="button" data-snd aria-pressed="false">Music and sounds: <b>off</b></button>` : ''}</div>
+<nav aria-label="Footer"><div><h3>See</h3>${nav.map(([h, n]) => `<a href="${to(h)}">${t(n)}</a>`).join('')}</div><div><h3>Start</h3><a href="${to('quote/')}">Get a price</a><a href="${to('call/')}">Book a call</a><a href="${to('start/')}">Start a project</a><a href="${to('check/')}">Check your site</a><a href="${to('answers/')}">Answers</a><a href="${to('privacy/')}">Privacy</a></div><div><h3>Find us</h3><a href="${site.signal}" target="_blank" rel="noopener">Signal</a><a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${site.github}" target="_blank" rel="noopener">GitHub</a></div></nav></div></div></footer>
 <script src="${asset('site.js')}" defer></script><script src="${asset('bag.js')}" defer></script><script src="${asset('touch.js')}" defer></script><script src="${asset('enter.js')}" defer></script><script src="${asset('sound.js')}" defer></script>${js.map(j => `<script src="${asset(j)}" defer></script>`).join('')}
 </body></html>`;
 }

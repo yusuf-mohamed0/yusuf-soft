@@ -52,7 +52,7 @@ ${features(h, c) || ideas(h, c)}
 ${visit(h, c)}
 ${yours(h, c)}
 ${facts(h, c)}
-<nav class="nextdoor" aria-label="${'Next project'}" ><div class="wrap"><div><p class="nd">${'Next project'}</p><p class="big">${t(nx.name)}: ${t(nx.what).toLowerCase().replace("cnc", "CNC")}</p><div class="acts"><a class="btn ink nx-go" href="${to('work/' + nx.id + '/')}">Go inside</a><a class="link" href="${to('work/')}">${'All projects'}</a></div></div><div class="bld static" aria-hidden="true" style="${vars(h, nx.id)}">${art(h, nx.id, 'art')}${sign(t(nx.name))}${glass(h, nx)}${door}</div></div></nav></article>`;
+<nav class="nextdoor" aria-label="${'Next project'}" ><div class="wrap"><div><p class="nd">${'Next project'}</p><p class="big">${t(nx.name)}: ${t(nx.what).toLowerCase().replace("cnc", "CNC")}</p><div class="acts"><a class="btn ink nx-go" href="${to('work/' + nx.id + '/')}">Go inside</a><a class="link" href="${to('work/')}">${'All projects'}</a></div></div><div class="bld static" aria-hidden="true" style="${vars(h, nx.id)}"><a class="nx-go" tabindex="-1" href="${to('work/' + nx.id + '/')}">${art(h, nx.id, 'art')}${sign(t(nx.name))}${glass(h, nx)}${door}</a></div></div></nav></article>`;
 }
 
 // ---------- services: each one is a thing you can use ----------
