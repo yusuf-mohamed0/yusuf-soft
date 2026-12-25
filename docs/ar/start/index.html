@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#FDBE14">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../assets/app-icon.png">
 <link rel="preload" href="../../assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css">
+<style>@view-transition{navigation:auto}</style><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/more.css">
 
 
 </head>
@@ -19,11 +19,11 @@
 <header class="top"><div class="wrap">
 <a class="logo" href="../"><img src="../../assets/lockup-ar-color.svg" alt="يوسف سوفت، الصفحة الرئيسية" height="34"></a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-open="القائمة" data-close="إغلاق">القائمة</button>
-<nav id="nav" aria-label="الرئيسية"><a href="../work/">أعمالنا</a><a href="../services/">خدماتنا</a><a href="../approach/">كيف نعمل</a><a href="../about/">من نحن</a><a class="lang" lang="en" hreflang="en" href="../../start/">English</a><a class="btn small" href="../start/" aria-current="page">ابدأ مشروعًا</a></nav>
+<nav id="nav" aria-label="الرئيسية"><a href="../work/">شارع أعمالنا</a><a href="../services/">خدماتنا</a><a href="../try/">جرّب موقعك</a><a href="../approach/">كيف نعمل</a><a href="../about/">من نحن</a><a class="lang" lang="en" hreflang="en" href="../../start/">English</a><a class="btn small" href="../start/" aria-current="page">ابدأ مشروعًا</a></nav>
 </div></header>
 <main id="main"><section class="head with"><div class="wrap"><h1>اكتب ملخّص مشروعك</h1><p>يستغرق نحو ثلاث دقائق. يتكوّن الملخّص بجوار إجاباتك، ولا يُرسل شيء حتى ترسله أنت.</p><img class="cast who" src="../../assets/cast/hello.webp" alt="" width="1198" height="1451" fetchpriority="high" decoding="async"></div></section>
 <div class="wrap brief"><form id="brief" novalidate data-email="" data-wa="" data-lang="ar">
-<fieldset id="need" class="field"><legend>ماذا تحتاج؟</legend><p class="hint">اختر كل ما ينطبق.</p><div class="picks"><label><input type="checkbox" name="need" value="websites" data-label="المواقع والحجز"><span>المواقع والحجز</span></label><label><input type="checkbox" name="need" value="automation" data-label="الأتمتة والتقارير"><span>الأتمتة والتقارير</span></label><label><input type="checkbox" name="need" value="ai" data-label="أدوات الذكاء الاصطناعي"><span>أدوات الذكاء الاصطناعي</span></label><label><input type="checkbox" name="need" value="systems" data-label="أنظمة الأعمال"><span>أنظمة الأعمال</span></label><label><input type="checkbox" name="need" value="unsure" data-label="لست متأكدًا بعد"><span>لست متأكدًا بعد</span></label></div><p class="err" id="need-e" hidden></p></fieldset>
+<fieldset id="need" class="field"><legend>ماذا تحتاج؟</legend><p class="hint">اختر كل ما ينطبق.</p><div class="picks"><label><input type="checkbox" name="need" value="stores" data-label="المتاجر الإلكترونية"><span>المتاجر الإلكترونية</span></label><label><input type="checkbox" name="need" value="websites" data-label="مواقع الشركات"><span>مواقع الشركات</span></label><label><input type="checkbox" name="need" value="booking" data-label="الحجز والدورات"><span>الحجز والدورات</span></label><label><input type="checkbox" name="need" value="systems" data-label="الأنظمة والأتمتة"><span>الأنظمة والأتمتة</span></label><label><input type="checkbox" name="need" value="care" data-label="المتابعة والظهور في البحث"><span>المتابعة والظهور في البحث</span></label><label><input type="checkbox" name="need" value="unsure" data-label="لست متأكدًا بعد"><span>لست متأكدًا بعد</span></label></div><p class="err" id="need-e" hidden></p></fieldset>
 <div class="field"><label for="problem">ما الذي لا يعمل اليوم؟</label><p class="hint" id="problem-h">تكفي بضع جمل بسيطة.</p><textarea id="problem" rows="5" maxlength="1500" aria-describedby="problem-h problem-e"></textarea><p class="err" id="problem-e" hidden></p></div>
 <div class="field"><label for="success">كيف ستعرف أنه نجح؟ (اختياري)</label><textarea id="success" rows="3" maxlength="800"></textarea><p class="err" id="success-e" hidden></p></div>
 <div class="pair"><div class="field"><label for="langs">اللغات</label><select id="langs"><option value="both">العربية والإنجليزية</option><option value="en">الإنجليزية</option><option value="ar">العربية</option><option value="other">لغات أخرى</option></select><p class="err" id="langs-e" hidden></p></div>
@@ -34,6 +34,6 @@
 </form>
 <aside class="sheet" aria-label="ملخّص مشروعك"><h2>ملخّص المشروع</h2><pre id="out" tabindex="0" aria-label="نص الملخّص"></pre><button class="btn ink" type="button" id="copy">انسخ الملخّص</button><p id="said" role="status"></p><div id="send" hidden><p>أرسله إلينا الآن:</p><div class="acts"></div></div><noscript><p>تحتاج هذه الصفحة إلى JavaScript لكتابة الملخّص. يمكنك مراسلتنا على LinkedIn.</p><a href="https://www.linkedin.com/in/yusuf-mohamed0">LinkedIn</a></noscript></aside></div></main>
 <footer class="foot"><div class="wrap"><img src="../../assets/lockup-ar-reversed.svg" alt="يوسف سوفت" height="44" loading="lazy"><p>استوديو برمجيات في القاهرة يعمل بالعربية والإنجليزية.</p>
-<nav aria-label="التذييل"><a href="../work/">أعمالنا</a><a href="../services/">خدماتنا</a><a href="../approach/">كيف نعمل</a><a href="../about/">من نحن</a><a href="../start/">ابدأ مشروعًا</a><a href="../privacy/">الخصوصية</a><a href="https://www.linkedin.com/in/yusuf-mohamed0">LinkedIn</a><a href="https://github.com/yusuf-mohamed0">GitHub</a></nav></div></footer>
+<nav aria-label="التذييل"><a href="../work/">شارع أعمالنا</a><a href="../services/">خدماتنا</a><a href="../try/">جرّب موقعك</a><a href="../approach/">كيف نعمل</a><a href="../about/">من نحن</a><a href="../start/">ابدأ مشروعًا</a><a href="../check/">افحص موقعك</a><a href="../privacy/">الخصوصية</a><a href="https://www.linkedin.com/in/yusuf-mohamed0">LinkedIn</a><a href="https://github.com/yusuf-mohamed0">GitHub</a></nav></div></footer>
 <script src="../../assets/site.js" defer></script>
 </body></html>

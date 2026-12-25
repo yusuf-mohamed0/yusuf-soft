@@ -45,6 +45,7 @@
     return Object.keys(bad).find(k => bad[k]);
   };
   const draw = () => { out.textContent = text() || T.empty; said.textContent = ''; send.hidden = true; if (tried) check(); };
+  try { const n = JSON.parse(sessionStorage.getItem('ys-note')); if (n) { (n.need || []).forEach(k => { const c = form.querySelector(`[name=need][value="${CSS.escape(k)}"]`); if (c) c.checked = true; }); $('#problem').value = String(n.text || '').slice(0, 1500); $('#company').value = String(n.company || '').slice(0, 80); sessionStorage.removeItem('ys-note'); } } catch { /* nothing carried over */ }
   form.addEventListener('input', draw); form.addEventListener('submit', e => e.preventDefault()); draw();
   $('#copy').addEventListener('click', async () => {
     tried = true; const bad = check();

@@ -1,6 +1,6 @@
 // Pure rules: reading briefs, money, invoices. No screen code, so src/test.mjs can check it directly.
 (root => {
-  const NEED = { websites: ['Website and booking', 'موقع وحجز'], automation: ['Automation and reporting', 'أتمتة وتقارير'], ai: ['AI tool', 'أداة ذكاء اصطناعي'], systems: ['Business system', 'نظام أعمال'], unsure: ['To be defined', 'يُحدَّد لاحقًا'] };
+  const NEED = { stores: ['Online store', 'متجر إلكتروني'], websites: ['Company website', 'موقع شركة'], booking: ['Booking and courses', 'حجز ودورات'], care: ['Care and search', 'متابعة وتحسين بحث'], automation: ['Automation and reporting', 'أتمتة وتقارير'], ai: ['AI tool', 'أداة ذكاء اصطناعي'], systems: ['Business system', 'نظام أعمال'], unsure: ['To be defined', 'يُحدَّد لاحقًا'] };
   const WHEN = { flexible: ['Flexible', 'مرن'], '1m': ['Within a month', 'خلال شهر'], '3m': ['Within three months', 'خلال ثلاثة أشهر'], later: ['Later than three months', 'بعد ثلاثة أشهر'] };
   const digits = s => String(s ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/[٬,\s]/g, '');
   const num = s => { const n = Number(digits(s)); return Number.isFinite(n) && n >= 0 ? n : 0; };

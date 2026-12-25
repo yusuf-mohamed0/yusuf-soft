@@ -175,7 +175,7 @@ async function start() {
   bars = joint().map((b, i) => { const s = new Shape(); b.pts.forEach(([x, y], j) => j ? s.lineTo(x, y) : s.moveTo(x, y)); const g = new ExtrudeGeometry(s, { depth: .2, bevelEnabled: false }); g.translate(0, .02, -.1); const m = new Mesh(g, i === 1 ? [flat(SUN), flat(0xC98F00)] : [flat(WHITE), flat(0xB9B4AC)]); m.castShadow = true; node('bar' + i).add(m); return { m, v: b.v }; });
   renderer.setPixelRatio(ratio); size(); measure(); new ResizeObserver(() => { size(); measure(); }).observe(d.body); addEventListener('resize', () => { size(); measure(); });
   const live = () => { root.classList.add('gl-ready'); last = performance.now(); requestAnimationFrame(frame); }; renderer.compile(scene, camera); live();
-  for (const n of new Set(Object.values(WHO))) { const c = CAST[n], m = solid(c.shapes.map(toShape), 1, [new MeshBasicMaterial({ map: await tex(`${base}cast/${n}.webp`) }), flat(INK)]); m.scale.set(c.a, 1, .03); const g = node(n); g.add(m); }   // the later drawings load after the opening is on screen
+  for (const n of new Set(stages.map(s => WHO[s.kind]).filter(Boolean))) { const c = CAST[n], m = solid(c.shapes.map(toShape), 1, [new MeshBasicMaterial({ map: await tex(`${base}cast/${n}.webp`) }), flat(INK)]); m.scale.set(c.a, 1, .03); const g = node(n); g.add(m); }   // the later drawings load after the opening is on screen
   canvas.addEventListener('webglcontextlost', () => root.classList.remove('gl', 'gl-ready'));
 }
 start().catch(() => root.classList.remove('gl', 'gl-ready'));
