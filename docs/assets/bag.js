@@ -1,6 +1,6 @@
 // The bag: ideas the visitor collects along the street. Kept on their own device until they send a brief.
 (() => {
-  const d = document, ar = d.documentElement.lang === 'ar', num = n => n.toLocaleString(ar ? 'ar-EG' : 'en'), T = ar ? ['حقيبتك', 'أفكار أعجبتك', 'إزالة', 'ابدأ مشروعًا بهذه الأفكار', 'إغلاق', 'أفكار أعجبتني في شارعكم:', 'من'] : ['Your bag', 'Ideas you liked', 'Remove', 'Start a project with these', 'Close', 'Ideas I liked on your street:', 'from'];
+  const d = document, ar = d.documentElement.lang === 'ar', num = n => n.toLocaleString(ar ? 'ar-EG' : 'en'), T = ar ? ['حقيبتك', 'أفكار أعجبتك', 'إزالة', 'ابدأ مشروعًا بهذه الأفكار', 'إغلاق', 'أفكار أعجبتني في شارعكم:', 'من'] : ['Your list', 'Things you want', 'Remove', 'Ask for these', 'Close', 'Things I want, from your projects:', 'from'];
   const read = k => { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } }, write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage is off */ } };
   let bag = read('ys-bag').filter(x => x && typeof x.i === 'string' && typeof x.x === 'string').slice(0, 40); const cards = [...d.querySelectorAll('[data-idea]')], el = (t, c, s) => { const e = d.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; };
   const here = d.body.dataset.start, chip = el('button', 'bagchip'); chip.type = 'button'; const box = el('dialog', 'bagbox'); box.setAttribute('aria-label', T[0]); d.body.append(chip, box);

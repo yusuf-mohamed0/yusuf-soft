@@ -6,10 +6,6 @@
   btn.addEventListener('click', () => menu(!nav.classList.contains('open')));
   d.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); btn.focus(); } });
 
-  const world = $('#world');
-  if (world && root.classList.contains('gl')) { const s = d.createElement('script'); s.src = world.dataset.src; s.onerror = () => root.classList.remove('gl'); d.head.append(s); }
-  if (world) addEventListener('scroll', () => root.classList.toggle('moved', scrollY > innerHeight * .6), { passive: true });
-
   const H = d.querySelectorAll('[data-hard]'); H.forEach(b => b.addEventListener('click', () => { H.forEach(x => x.setAttribute('aria-pressed', x === b)); $('.ha p').textContent = b.dataset.a; const y = $('.yes'); y.classList.remove('hit'); void y.offsetWidth; y.classList.add('hit'); }));
 
   const sc = () => d.body.classList.toggle('sc', scrollY > 160); addEventListener('scroll', sc, { passive: true }); sc();

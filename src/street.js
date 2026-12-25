@@ -3,7 +3,7 @@ import { inkOn, render, fresh, alive, fit, pack, TYPES } from './maker.js';
 const d = document, st = d.querySelector('.street'), rtl = d.documentElement.dir === 'rtl' ? -1 : 1, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (st) {
   const track = st.querySelector('.track'), view = st.querySelector('.view'), blds = [...st.querySelectorAll('.bld')], chips = [...st.querySelectorAll('[data-go]')], me = st.querySelector('.me'), line = st.querySelector('.line'), go = st.querySelector('.golink'), far = st.querySelector('.far'), sun = st.querySelector('.orb');
-  const SKY = [[0, [236, 235, 232]], [.3, [255, 255, 255]], [.55, [255, 226, 143]], [.74, [253, 190, 20]], [.88, [92, 86, 80]], [1, [52, 48, 45]]];
+  const SKY = [[0, [236, 235, 232]], [.3, [255, 255, 255]], [.6, [244, 243, 241]], [.78, [214, 211, 205]], [.9, [92, 86, 80]], [1, [52, 48, 45]]];
   let W = 0, top = 0, mids = [], cur = -1, x = 0, tx = 0, dir = 1, gone = 0, on = false;
   const sky = p => { let i = 0; while (i < SKY.length - 2 && p > SKY[i + 1][0]) i++; const [a, A] = SKY[i], [b, B] = SKY[i + 1], t = (p - a) / (b - a); return `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * t))})`; };
   const size = () => { W = Math.max(0, track.scrollWidth - view.clientWidth); if (!still) st.style.height = W + innerHeight + 'px'; top = st.getBoundingClientRect().top + scrollY; mids = [...track.children].map(e => (rtl > 0 ? e.offsetLeft : track.clientWidth - e.offsetLeft - e.offsetWidth) + e.offsetWidth / 2); };
@@ -31,10 +31,6 @@ if (st) {
   chips.forEach(c => c.addEventListener('click', () => to([...track.children].findIndex(e => e.dataset.d === c.dataset.go))));
   addEventListener('keydown', e => { if (/^(INPUT|SELECT|TEXTAREA)$/.test(d.activeElement.tagName) || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return; const r = st.getBoundingClientRect(); if (r.top > innerHeight / 2 || r.bottom < innerHeight / 2) return; e.preventDefault(); to(Math.min(mids.length - 1, Math.max(0, cur + (e.key === 'ArrowRight' ? 1 : -1) * rtl))); });
   track.addEventListener('focusin', e => { view.scrollLeft = still ? view.scrollLeft : 0; const b = e.target.closest('.track > *'); if (b && e.target.matches(':focus-visible')) to([...track.children].indexOf(b)); });
-  // The door swings open before we go in, and the shop window becomes the screen inside.
-  const enter = (e, b) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; const g = b.querySelector('.glass'); if (g) g.style.viewTransitionName = 'glass'; if (still) return; e.preventDefault(); b.classList.add('open'); setTimeout(() => { location.href = b.querySelector('a').href; }, 380); };
-  blds.forEach(b => b.querySelector('a').addEventListener('click', e => enter(e, b))); go.addEventListener('click', e => enter(e, track.children[cur]));
-  addEventListener('pageshow', () => blds.forEach(b => { b.classList.remove('open'); const g = b.querySelector('.glass'); if (g) g.style.viewTransitionName = ''; }));
   // Toys: things on the pavement answer when you touch them.
   track.querySelectorAll('.toy').forEach(b => b.addEventListener('click', () => { const k = b.dataset.toy; line.textContent = b.dataset.say; if (k === 'lamp') { b.classList.toggle('on'); return; } b.classList.remove('play'); void b.offsetWidth; b.classList.add('play'); }));
   // Doors you have already opened carry a mark.
@@ -44,3 +40,6 @@ if (st) {
   const build = () => { const s = { ...fresh(), l: ar ? 1 : 0, n: f.n.value.trim().slice(0, 40), t: Object.hasOwn(TYPES, f.t.value) ? f.t.value : 'shop', c: f.c.value }; const up = !!s.n; plot.classList.toggle('built', up); if (!up) return; sign.innerHTML = '<span></span>'; sign.firstChild.textContent = s.n; sign.firstChild.style.setProperty('--n', Math.max(9, s.n.length)); sign.style.background = s.c; sign.style.color = inkOn(s.c); glass.innerHTML = render(s, plot.dataset.base); fr(); f.querySelector('a').href = f.querySelector('a').href.split('#')[0] + '#' + pack(s); };
   f.addEventListener('input', build); f.addEventListener('submit', e => { e.preventDefault(); if (f.n.value.trim()) location.href = f.querySelector('a').href; else f.n.focus(); }); build();
 }
+
+// All projects: show one kind at a time.
+const kinds = [...d.querySelectorAll('[data-kind]')]; kinds.forEach(b => b.addEventListener('click', () => { kinds.forEach(x => x.setAttribute('aria-pressed', x === b)); let i = 0; d.querySelectorAll('.many>li').forEach(l => { l.hidden = b.dataset.kind !== 'all' && l.dataset.k !== b.dataset.kind; if (!l.hidden && !still) l.animate([{ transform: 'translateY(30%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 360, delay: Math.min(i++, 12) * 35, fill: 'backwards', easing: 'cubic-bezier(.2,.9,.3,1)' }); }); }));

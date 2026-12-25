@@ -9,7 +9,7 @@ export const TYPES = {
   company: { n: ['A company or factory', 'شركة أو مصنع'], h: ['Parts that fit the first time.', 'قطع تركب من أول مرة.'], p: ['Send a drawing in the morning and get a price the same day.', 'أرسل الرسم صباحًا واستلم السعر في اليوم نفسه.'], cta: ['Ask for a price', 'اطلب سعرًا'], t: ['What we make', 'ما الذي نصنعه'], act: ['Ask', 'اسأل'], items: [['Machined parts', 'قطع مخروطة', 'From one piece', 'من قطعة واحدة'], ['Sheet metal', 'صاج', 'Up to 6 mm', 'حتى ٦ مم'], ['Maintenance', 'صيانة', 'On site', 'في موقعك']] },
   trip: { n: ['Travel or events', 'سفر أو فعاليات'], h: ['Out before the wind, back by sunset.', 'نخرج قبل الريح ونعود مع الغروب.'], p: ['Day boats, reef stops and lunch on deck.', 'رحلات بحرية يومية ووقفات عند الشعاب وغداء على المركب.'], cta: ['Pick a date', 'اختر موعدًا'], t: ['Next departures', 'الرحلات القادمة'], act: ['Book', 'احجز'], items: [['Reef day', 'يوم الشعاب', '6 places left', 'متبقٍ ٦ أماكن'], ['Sunset sail', 'إبحار الغروب', '4 places left', 'متبقٍ ٤ أماكن'], ['Island lunch', 'غداء على الجزيرة', '9 places left', 'متبقٍ ٩ أماكن']] },
 };
-export const COLORS = ['#FDBE14', '#C2452D', '#17594A', '#1F4FD8', '#6B2D5C', '#141212', '#E8A0A8'];
+export const COLORS = ['#17594A', '#C2452D', '#FDBE14', '#1F4FD8', '#6B2D5C', '#141212', '#E8A0A8'];
 export const fresh = () => ({ n: '', t: 'shop', c: COLORS[0], s: 0, l: 0, wa: 1, bk: 0, of: 1 });
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };

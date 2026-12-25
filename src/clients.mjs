@@ -10,8 +10,8 @@ export const AGENCY = { url: 'https://trafficdigitalsolutions.com/', by: ['Built
 const SHOP = ['Shopify', 'Shopify'], WP = ['WordPress', 'WordPress'], WOO = ['WordPress and WooCommerce', 'WordPress وWooCommerce'], ODOO = ['Odoo', 'Odoo'];
 
 export const districts = [
-  { id: 'market', name: ['The market', 'السوق'] }, { id: 'health', name: ['Health', 'الصحة'] }, { id: 'learning', name: ['Learning', 'التعليم'] },
-  { id: 'industry', name: ['Industry', 'الصناعة والأعمال'] }, { id: 'studios', name: ['Studios', 'الاستوديوهات'] }, { id: 'travel', name: ['Travel', 'السفر'] }, { id: 'night', name: ['Night workshop', 'ورشة الليل'] },
+  { id: 'market', name: ['Shops', 'السوق'] }, { id: 'health', name: ['Health', 'الصحة'] }, { id: 'learning', name: ['Learning', 'التعليم'] },
+  { id: 'industry', name: ['Industry', 'الصناعة والأعمال'] }, { id: 'studios', name: ['Studios', 'الاستوديوهات'] }, { id: 'travel', name: ['Travel', 'السفر'] }, { id: 'night', name: ['Our own tools', 'ورشة الليل'] },
 ];
 
 // The order of the buildings on the street: the strongest work first. Change it here only.

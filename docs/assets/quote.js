@@ -1,7 +1,7 @@
 // Adds up the estimate as the visitor chooses, and sends the same words to WhatsApp, Signal, email, print or the brief.
 (() => {
   const d = document, $ = s => d.querySelector(s), f = $('#q'); if (!f) return; const D = JSON.parse($('#qdata').textContent), ar = d.documentElement.lang === 'ar', num = n => n.toLocaleString(ar ? 'ar-EG' : 'en'), rng = ([a, b]) => D.w.range.replace('{a}', num(a)).replace('{b}', num(b));
-  const ask = new URLSearchParams(location.search).get('k'); if (D.kinds.some(k => k.id === ask)) f.querySelector(`[name=k][value=${ask}]`).checked = true;
+  let ask = new URLSearchParams(location.search).get('k'); if (!ask) try { ask = JSON.parse(localStorage.getItem('ys-need')); } catch { /* nothing chosen yet */ } if (D.kinds.some(k => k.id === ask)) f.querySelector(`[name=k][value=${ask}]`).checked = true;
   const day = new Date(), until = new Date(day.getTime() + D.days * 864e5), date = x => x.toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); let text = '', was = ''; const hint = $('#q-fit').textContent;
   const draw = () => {
     const k = D.kinds.find(x => x.id === f.k.value), z = +f.z.value, s = k.steps[z]; $('#q-size').textContent = k.size; [...f.z].forEach((r, i) => { r.nextElementSibling.textContent = D.w.up.replace('{n}', num(k.steps[i][0])); });

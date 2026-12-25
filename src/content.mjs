@@ -11,9 +11,9 @@ export const site = {
 };
 
 export const nav = [
-  ['work/', ['The street', 'شارع أعمالنا']],
   ['services/', ['Services', 'خدماتنا']],
-  ['try/', ['Try your site', 'جرّب موقعك']],
+  ['work/', ['Our work', 'شارع أعمالنا']],
+  ['try/', ['Design yours', 'جرّب موقعك']],
   ['approach/', ['How we work', 'كيف نعمل']],
   ['about/', ['About', 'من نحن']],
 ];

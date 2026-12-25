@@ -21,7 +21,7 @@ h3{font-size:22px;line-height:1.3;font-weight:700}
 :lang(ar) h2{font-size:clamp(29px,3.8vw,54px);line-height:1.4}
 .big{font-size:clamp(19px,1.7vw,24px);max-width:36em;text-wrap:pretty}
 .btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;padding:.85em 1.4em;border-radius:4px;text-decoration:none;border:0;font-family:inherit;font-size:18px;line-height:1.3;cursor:pointer}
-.btn:hover{background:var(--ink);color:#fff}.btn.ink,:is(.cta,.head) .btn{background:var(--ink);color:#fff}:is(.btn.ink,.cta .btn,.head .btn):hover{background:#fff;color:var(--ink)}:is(.case,.sheet) .btn.ink:hover{background:var(--sun)}
+.btn:hover{background:var(--ink);color:#fff}.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#fff;color:var(--ink)}:is(.case,.sheet) .btn.ink:hover{background:var(--sun)}
 .btn.small{font-size:16px;padding:.6em 1em}
 .link{font-weight:700}.link:hover{text-decoration-thickness:.18em}
 .acts{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
@@ -50,7 +50,7 @@ main{position:relative}.head,.start .head{margin-top:-104px;padding-top:calc(104
 /* sections */
 .block{padding-block:var(--gap)}.deep{background:var(--ink);color:#fff}.sun{background:var(--sun)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px)}
-.head{background:var(--sun);padding-block:clamp(56px,9vw,140px) clamp(48px,6vw,88px)}
+.head{background:#F4F3F1;padding-block:clamp(56px,9vw,140px) clamp(48px,6vw,88px)}
 .head h1{font-size:clamp(40px,6.2vw,96px);max-width:12em}:lang(ar) .head h1{font-size:clamp(34px,5.2vw,78px)}
 .head p{font-size:clamp(19px,1.7vw,24px);max-width:34em;margin-top:26px}.head .acts{margin-top:32px}.head.tall{min-height:62vh}
 .with{overflow:hidden}.with .wrap{position:relative;min-height:clamp(300px,30vw,460px)}.with :is(h1,p){max-width:min(12em,60%)}.with p{max-width:min(34em,54%)}.who{position:absolute;inset-inline-end:2%;bottom:calc(-1*clamp(48px,6vw,88px));height:clamp(360px,40vw,640px);width:auto;max-width:38%;object-fit:contain;object-position:bottom}
