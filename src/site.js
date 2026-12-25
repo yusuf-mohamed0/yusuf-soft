@@ -10,6 +10,8 @@
   if (world && root.classList.contains('gl')) { const s = d.createElement('script'); s.src = world.dataset.src; s.onerror = () => root.classList.remove('gl'); d.head.append(s); }
   if (world) addEventListener('scroll', () => root.classList.toggle('moved', scrollY > innerHeight * .6), { passive: true });
 
+  const H = d.querySelectorAll('[data-hard]'); H.forEach(b => b.addEventListener('click', () => { H.forEach(x => x.setAttribute('aria-pressed', x === b)); $('.ha p').textContent = b.dataset.a; const y = $('.yes'); y.classList.remove('hit'); void y.offsetWidth; y.classList.add('hit'); }));
+
   const demo = $('[data-demo]');
   demo?.addEventListener('click', e => {
     const l = e.target.dataset.l; if (!l) return;
@@ -55,8 +57,8 @@
     catch { out.textContent = body; getSelection().selectAllChildren(out); said.textContent = T.fail; }
     const box = send.querySelector('.acts'); box.textContent = '';
     const add = (label, href) => { const a = d.createElement('a'); a.className = 'link dark'; a.href = href; a.textContent = label; a.target = '_blank'; a.rel = 'noopener'; box.append(a); };
-    if (form.dataset.email) add(T.em, `mailto:${form.dataset.email}?subject=${encodeURIComponent(T.sub + ' ' + v('name'))}&body=${encodeURIComponent(body)}`);
     if (form.dataset.wa) add(T.wa, `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(body)}`);
+    if (form.dataset.email) add(T.em, `mailto:${form.dataset.email}?subject=${encodeURIComponent(T.sub + ' ' + v('name'))}&body=${encodeURIComponent(body)}`);
     add(T.li, 'https://www.linkedin.com/in/yusuf-mohamed0'); send.hidden = false;
   });
 })();

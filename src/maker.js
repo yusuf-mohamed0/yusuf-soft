@@ -10,7 +10,7 @@ export const TYPES = {
   trip: { n: ['Travel or events', 'سفر أو فعاليات'], h: ['Out before the wind, back by sunset.', 'نخرج قبل الريح ونعود مع الغروب.'], p: ['Day boats, reef stops and lunch on deck.', 'رحلات بحرية يومية ووقفات عند الشعاب وغداء على المركب.'], cta: ['Pick a date', 'اختر موعدًا'], t: ['Next departures', 'الرحلات القادمة'], act: ['Book', 'احجز'], items: [['Reef day', 'يوم الشعاب', '6 places left', 'متبقٍ ٦ أماكن'], ['Sunset sail', 'إبحار الغروب', '4 places left', 'متبقٍ ٤ أماكن'], ['Island lunch', 'غداء على الجزيرة', '9 places left', 'متبقٍ ٩ أماكن']] },
 };
 export const COLORS = ['#FDBE14', '#C2452D', '#17594A', '#1F4FD8', '#6B2D5C', '#141212', '#E8A0A8'];
-export const fresh = () => ({ n: '', t: 'shop', c: COLORS[2], s: 0, l: 0, wa: 1, bk: 0, of: 1 });
+export const fresh = () => ({ n: '', t: 'shop', c: COLORS[0], s: 0, l: 0, wa: 1, bk: 0, of: 1 });
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
 export const inkOn = h => { const L = lum(h); return 1.05 / (L + .05) > (L + .05) / .0565 ? '#fff' : '#141212'; };
@@ -22,7 +22,7 @@ export function render(s, base) {
   const days = l ? ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء'] : ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
   return `<div class="site s${s.s}" lang="${l ? 'ar' : 'en'}" dir="${l ? 'rtl' : 'ltr'}" style="--k:${s.c};--on:${inkOn(s.c)}">
 ${s.of ? `<p class="m-of">${buy ? (l ? 'توصيل مجاني لأول عشرة طلبات هذا الأسبوع' : 'Free delivery for the first ten orders this week') : (l ? 'أول استشارة مجانية هذا الشهر' : 'Your first consultation is free this month')}</p>` : ''}
-<div class="m-top"><b>${name}</b><span class="m-nav">${(l ? ['الرئيسية', x(T.t), 'تواصل'] : ['Home', x(T.t), 'Contact']).map(n => `<span>${n}</span>`).join('')}</span><span class="m-end"><span>${l ? 'English' : 'العربية'}</span>${buy ? `<span class="m-bag">${l ? 'السلة' : 'Bag'} <i data-bag>${l ? '٠' : '0'}</i></span>` : ''}</span></div>
+<div class="m-top"><b>${name}</b><span class="m-nav">${(l ? ['الرئيسية', x(T.t), 'تواصل'] : ['Home', x(T.t), 'Contact']).map(n => `<span>${n}</span>`).join('')}</span><span class="m-end">${buy ? `<span class="m-bag">${l ? 'السلة' : 'Bag'} <i data-bag>${l ? '٠' : '0'}</i></span>` : ''}</span></div>
 <div class="m-hero"><img src="${pic}" alt="" width="768" height="512"><div class="m-say"><p class="m-h">${x(T.h)}</p><p class="m-p">${x(T.p)}</p><span class="m-btn">${x(T.cta)}</span></div></div>
 <div class="m-sec"><p class="m-t">${x(T.t)}</p><div class="m-items">${T.items.map((it, i) => `<div class="m-it"><img src="${shop ? `${base}p${i + 1}.webp` : pic}" alt="" width="512" height="512" style="object-position:${[10, 55, 95][i]}% ${[80, 40, 70][i]}%"><b>${it[l]}</b><span>${it[2 + l]}</span><button type="button" data-add>${x(T.act)}</button></div>`).join('')}</div></div>
 ${s.bk ? `<div class="m-book"><p class="m-t">${l ? 'اختر يومًا' : 'Pick a day'}</p><div>${days.map((d, i) => `<button type="button" data-day${i === 3 ? ' disabled' : ''}>${d}<small>${i === 3 ? (l ? 'مكتمل' : 'Full') : (l ? 'متاح' : 'Open')}</small></button>`).join('')}</div></div>` : ''}

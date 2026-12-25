@@ -16,6 +16,7 @@ Software that holds together. The mark is a three-way joint: three bars, each re
 | One-colour printing | `lockup-*-black`, `lockup-*-white` |
 | Small square spaces | `favicon`, `app-icon`, `mark-*` |
 
+- The website is in English only. Its header shows the mark alone, the full name appears once, large, on the page.
 - Use the Arabic lockup on Arabic material and the English one on English material, not both together.
 - Leave clear space around it equal to the width of one bar.
 - Minimum height is 20 px on screen and 6 mm in print. Below that, use the mark alone.
@@ -32,6 +33,14 @@ Software that holds together. The mark is a three-way joint: three bars, each re
 | Soft ink | `#55504A` | Secondary text on white |
 
 Text on yellow is always ink. Yellow text on white is too faint to read, so never use it.
+
+## Scenery and icons
+
+Buildings, objects and icons are drawn like the bulb, window, rocket and mug of the portrait: uneven black ink, dry-brush shadow, flat yellow, white highlights. No plain line drawings and no colour outside the palette. A building shows what its owner sells. Client colours appear only on their own screens.
+
+## Voice
+
+We lead and others follow. Short, certain sentences, a little humour, and never a number or a claim we cannot prove.
 
 ## Type
 

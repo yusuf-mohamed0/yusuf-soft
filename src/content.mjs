@@ -4,9 +4,10 @@ export const site = {
   url: 'https://yusuf-mohamed0.github.io/yusuf-soft/',
   linkedin: 'https://www.linkedin.com/in/yusuf-mohamed0',
   github: 'https://github.com/yusuf-mohamed0',
-  // Fill these in to show "Send by email" and "Send on WhatsApp" on the start page.
-  email: '',
-  whatsapp: '', // digits only, with country code
+  // Shown in the footer and the closing section, and used by "Send by email" and "Send on WhatsApp" on the start page.
+  email: 'yusufmoahmed42@gmail.com',
+  whatsapp: '201039191542', // digits only, with country code
+  signal: 'https://signal.me/#p/+201039191542', // works once this number is registered on Signal
 };
 
 export const nav = [

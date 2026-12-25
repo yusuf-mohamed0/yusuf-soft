@@ -1,0 +1,456 @@
+{
+ "style": " Drawn by the same hand as the reference icons: bold uneven black ink outlines with dry brush edges, solid black shadow shapes with visible brush hatching, fine paper grain, small white highlight strokes, rich hand-drawn detail. Printed in black ink on white paper with one single spot colour, golden yellow; everything else is black, white or light grey. High quality editorial comic illustration. No text, no letters.",
+ "building": "Edit this ink drawing of a shop. Keep the ground floor exactly as it is: the blank white signboard, the empty grey shop window, the yellow door, the brick walls and the steps. Remove everything above the signboard and draw a completely different top there instead. {p} It is large, fills the space above the shop and is drawn in the same detailed black ink with brush hatching, cross-hatched shadows and golden yellow accents. Plain white background, everything fully inside the picture.",
+ "thing": "A single hand-drawn ink illustration of {p}. The whole object is visible, centred, with plain white background around it.",
+ "room": "A hand-drawn ink illustration of {p}",
+ "draw": {
+  "paperq": {
+   "size": [
+    512,
+    640
+   ],
+   "p": "one price quotation sheet of paper with a folded corner, a few blank ink lines as rows, a golden yellow round stamp seal at the bottom and a black fountain pen lying across it"
+  },
+  "arrow": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one big classic computer mouse arrow cursor pointing to the upper left, solid golden yellow with a very thick black ink outline and a small white highlight"
+  },
+  "pencil": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one short thick golden yellow pencil lying diagonally with its sharp black tip pointing to the upper left corner, black rubber end at the lower right, very thick black ink outline"
+  },
+  "splat": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one splash of black ink with drops flying outward in all directions"
+  },
+  "plain": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is an old Cairo shop house with wooden shutters, a balcony with an iron railing, a water tank and a satellite dish on the roof."
+  },
+  "lamp": {
+   "size": [
+    512,
+    1024
+   ],
+   "p": "one tall old cast-iron Cairo street lamp with a glowing yellow glass lantern, ornate post and heavy base"
+  },
+  "tuk": {
+   "size": [
+    832,
+    640
+   ],
+   "p": "one Egyptian tuk-tuk auto rickshaw seen from the side, glossy black body with yellow roof and decorations"
+  },
+  "tree": {
+   "size": [
+    640,
+    1024
+   ],
+   "p": "one tall date palm tree with a textured trunk, big ink leaves and bunches of yellow dates"
+  },
+  "cat": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one black street cat sitting, seen from the side, yellow eyes"
+  },
+  "sun": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "a round flat golden yellow sun disc with rough dry-brush ink outline and a few short ink rays around it"
+  },
+  "moon": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "a round full moon, white with grey ink craters and a rough dry-brush ink outline"
+  },
+  "plot": {
+   "size": [
+    816,
+    912
+   ],
+   "p": "an empty building plot in a street: a wooden fence, a pile of bricks, a shovel in sand, scaffolding poles and a small blank wooden board on a post"
+  },
+  "alamein": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper floor is a sunny roof terrace full of garden furniture: a giant wooden lounge chair stands on the roof as the shop landmark, with a big striped parasol, a garden table and potted plants."
+  },
+  "alma": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The whole upper building is a gigantic cast-iron cooking pot with two handles and a lid lifted by steam, sitting on the shop like a roof, with ladles and pans hanging on the wall."
+  },
+  "easycook": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a stack of giant frying pans and a kettle used as towers, spatulas and whisks crossing above the roof like flags."
+  },
+  "fredotheory": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a giant sculptural vase and rounded planters with cactus, modern art gallery shapes with speckled terrazzo texture, a recycling loop made of bottles on the roof."
+  },
+  "earthowls": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is made of giant cosmetic jars and a pump bottle, leaves growing around them, and a wise owl perched on the roof."
+  },
+  "flaunt": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building has one enormous open eye with long dramatic lashes as its round window, and a giant mascara wand and eyeliner pen standing like towers."
+  },
+  "celine": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is an elegant jewellery box with an open lid, a giant ring with a gemstone on the roof, and pearl necklaces and chains draped over the facade."
+  },
+  "shada": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "On the roof there is a giant soft square bed pillow with a button in its middle and frilled edges, a neatly folded pair of striped pyjamas with collar and buttons, a pair of fluffy slippers, and a crescent moon with stars above.",
+   "seed": 11
+  },
+  "caravanserai": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is an old Egyptian caravanserai with mashrabiya wooden lattice windows, pointed arches, hanging brass lanterns and a big brass bird standing on the roof."
+  },
+  "cadeau": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The whole upper building is a gigantic bouquet of tulips and roses wrapped in paper with a large ribbon bow, flowers bursting above the roof."
+  },
+  "santi": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a gothic perfume house shaped like a giant perfume bottle with a round stopper, one side with an angel wing and the other side with a small devil horn and tail."
+  },
+  "maat": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building carries one giant sneaker shoe balanced on huge ancient Egyptian scales, with a single feather on the other plate."
+  },
+  "fluid": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a gigantic coffee cup overflowing, coffee splashing and dripping down the walls in thick drops, coffee beans flying above."
+  },
+  "cld": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a giant clothes hanger holding a big shirt and trousers across the facade, with a megaphone on the roof and shopping bags."
+  },
+  "bostongroup": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a tall medical headquarters tower with a big medical cross on top, several smaller connected towers and a heartbeat line running around the facade."
+  },
+  "bostonpharma": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a pharmacy made of giant medicine bottles, pill capsules as columns and a huge mortar and pestle on the roof."
+  },
+  "nouran": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a calm coaching house with a giant round clock, a big comfortable armchair on the balcony and a speech bubble shaped window."
+  },
+  "edugistics": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a school whose roof is a giant open book, a school bell tower, a globe, and pencils as columns."
+  },
+  "flex": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is made of giant stacked books and sharpened pencils, with a graduation cap as the roof and paper planes flying around."
+  },
+  "csog": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a medical society hall with classical columns, a stethoscope wrapped around the facade and a stork carrying a bundle on the roof."
+  },
+  "sakkary": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a heavy machine workshop: giant gears, a big lathe machine and a saw-tooth roof with a smoking chimney, sparks flying."
+  },
+  "sakkary1958": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a giant CNC laser cutting machine, its laser head shooting a bright yellow beam into a steel sheet, sparks, pipes, and a crane arm on the roof."
+  },
+  "hoffen": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a laboratory of giant glass flasks, test tubes, a microscope and tubing with bubbling yellow liquid."
+  },
+  "cxperts": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a contact centre tower wearing giant headphones with a microphone, small lit windows with people silhouettes shaped speech bubbles, antennas on the roof."
+  },
+  "twoemms": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is an architect studio: half finished house with visible floor plan, giant set square, drawing compass and rulers standing as towers."
+  },
+  "loak": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a designer interior opened like a doll house, showing rooms with a lounge chair, arc lamp, stairs and plants, on slim modern pillars."
+  },
+  "digitalchampions": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a stage theatre with curtains and spotlights, wearing a giant crown on the roof, with a trophy cup in the middle."
+  },
+  "traffic": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "On the roof stands one giant round-headed vintage studio microphone with a metal mesh grille on a stand, a pair of big headphones hanging on it, a traffic light beside it, and curved sound waves on both sides.",
+   "seed": 12
+  },
+  "razways": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a small harbour house with a sailing boat resting on the roof, big white sails, a palm tree, a life ring and waves around the balcony."
+  },
+  "skydive-pharaohs": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a small aircraft hangar with a pyramid behind it, a skydiver parachute canopy open above the roof and a small propeller plane."
+  },
+  "ads-reporting": {
+   "layout": "base",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a small night office shaped like a stack of printed reports, giant bar chart columns as towers, a clock and a desk lamp glowing yellow."
+  },
+  "myfinance": {
+   "layout": "base2",
+   "size": [
+    704,
+    784
+   ],
+   "p": "The upper building is a giant piggy bank sitting on the roof with a coin falling into it, a phone with message bubbles and stacked coins as columns."
+  },
+  "skyline": {
+   "size": [
+    1280,
+    416
+   ],
+   "p": "the skyline of old Cairo along the bottom of a very wide picture: minarets, domes, water tanks, satellite dishes, apartment blocks, the lattice Cairo Tower and distant pyramids, loose ink line drawing in light grey"
+  },
+  "room-market": {
+   "size": [
+    960,
+    544
+   ],
+   "p": "the empty inside of a small Cairo shop: wooden shelves with vases, boxes and baskets at the far left and far right, a counter with a brass scale. Wide front view of the back wall and the floor. The middle of the wall is large, bare and empty. A hanging pendant lamp with a yellow shade at the top.",
+   "room": 1
+  },
+  "room-health": {
+   "size": [
+    960,
+    544
+   ],
+   "p": "the empty inside of a clean clinic and pharmacy: white cabinets with jars at the far left and far right, an examination lamp, a weighing scale. Wide front view of the back wall and the floor. The middle of the wall is large, bare and empty. A hanging pendant lamp with a yellow shade at the top.",
+   "room": 1
+  },
+  "room-learning": {
+   "size": [
+    960,
+    544
+   ],
+   "p": "the empty inside of a classroom: bookshelves at the far left, a globe and stacked books, a coat rack at the far right, wooden desks. Wide front view of the back wall and the floor. The middle of the wall is large, bare and empty. A hanging pendant lamp with a yellow shade at the top.",
+   "room": 1
+  },
+  "room-industry": {
+   "size": [
+    960,
+    544
+   ],
+   "p": "the empty inside of a machine workshop: a workbench with tools and gears at the far left, steel beams, pipes, a drill press at the far right. Wide front view of the back wall and the floor. The middle of the wall is large, bare and empty. A hanging pendant lamp with a yellow shade at the top.",
+   "room": 1
+  },
+  "room-studios": {
+   "size": [
+    960,
+    544
+   ],
+   "p": "the empty inside of a design studio: a drawing table with rolled plans at the far left, a plant and a lounge chair at the far right, sketches pinned near the edges. Wide front view of the back wall and the floor. The middle of the wall is large, bare and empty. A hanging pendant lamp with a yellow shade at the top.",
+   "room": 1
+  },
+  "room-travel": {
+   "size": [
+    960,
+    544
+   ],
+   "p": "the empty inside of a travel lounge: suitcases and a surfboard at the far left, a rope and life ring, a palm in a pot at the far right, wooden boards. Wide front view of the back wall and the floor. The middle of the wall is large, bare and empty. A hanging pendant lamp with a yellow shade at the top.",
+   "room": 1
+  },
+  "room-night": {
+   "size": [
+    960,
+    544
+   ],
+   "p": "the empty inside of a programmer room at night with dark black walls: a desk with an old computer glowing yellow at the far left, server racks at the far right, a window with a moon. Wide front view of the back wall and the floor. The middle of the wall is large, bare and empty. A hanging pendant lamp with a yellow shade at the top.",
+   "room": 1
+  },
+  "burst": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "a ring of short thick golden yellow and black ink dashes radiating outward around an empty white middle, like a comic impact burst"
+  },
+  "bag": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one shopping bag with rope handles, golden yellow, a small black price tag hanging from it"
+  },
+  "browser": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one browser window with a black title bar and three yellow dots, showing blank grey lines and one picture frame, slightly tilted"
+  },
+  "calendar": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one wall calendar with black binding rings, empty white day squares, one square filled golden yellow, slightly tilted"
+  },
+  "robot": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one friendly small robot head with an antenna, round yellow eyes, black visor and two gears behind it"
+  },
+  "shield": {
+   "size": [
+    512,
+    512
+   ],
+   "p": "one shield with a wrench crossed in front of it, golden yellow shield with black edge"
+  }
+ }
+}

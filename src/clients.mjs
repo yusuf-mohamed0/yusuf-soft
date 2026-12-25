@@ -5,7 +5,8 @@
 //   like   which kind of site "one like this" opens in the try page
 
 const SITE = ['Website', 'الموقع'], CARE = ['Website and ongoing care', 'الموقع والمتابعة المستمرة'], SEO = ['Website, ongoing care and search work', 'الموقع والمتابعة المستمرة وتحسين الظهور في البحث'];
-export const AGENCY = ['By our founder, as part of agency work', 'من عمل مؤسسنا ضمن وكالة'];
+// Client work was built by the founder while working at this company. Shown small, with a link, on each of those pages.
+export const AGENCY = { url: 'https://trafficdigitalsolutions.com/', by: ['Built by our founder, Yusuf Mohamed, at', 'من تنفيذ مؤسسنا يوسف محمد من خلال'], name: ['Traffic', 'ترافيك'] };
 const SHOP = ['Shopify', 'Shopify'], WP = ['WordPress', 'WordPress'], WOO = ['WordPress and WooCommerce', 'WordPress وWooCommerce'], ODOO = ['Odoo', 'Odoo'];
 
 export const districts = [
@@ -13,7 +14,9 @@ export const districts = [
   { id: 'industry', name: ['Industry', 'الصناعة والأعمال'] }, { id: 'studios', name: ['Studios', 'الاستوديوهات'] }, { id: 'travel', name: ['Travel', 'السفر'] }, { id: 'night', name: ['Night workshop', 'ورشة الليل'] },
 ];
 
-export const clients = [
+// The order of the buildings on the street: the strongest work first. Change it here only.
+const ORDER = ['flaunt', 'caravanserai', 'loak', 'bostongroup', 'alamein', 'sakkary', 'sakkary1958', 'digitalchampions', 'santi', 'cxperts', 'alma', 'skydive-pharaohs', 'fredotheory', 'csog', 'hoffen', 'cadeau', 'edugistics', 'bostonpharma', 'celine', 'maat', 'earthowls', 'razways', 'traffic', 'twoemms', 'shada', 'flex', 'easycook', 'nouran', 'cld', 'fluid', 'ads-reporting', 'myfinance'];
+const all = [
   { id: 'alamein', d: 'market', kind: 'house', color: '#5E8A66', ink: '#fff', like: 'shop', url: 'https://alameinegypt.com/', name: ['Alamein', 'العلمين'], what: ['Outdoor furniture', 'أثاث خارجي'], tech: SHOP, role: SEO,
     want: ['Need a chair for the garden?', 'محتاج كرسي للجنينة؟'],
     title: ['Pick a chair, then find the set it belongs to', 'اختر كرسيًا ثم اعثر على طقمه'],
@@ -62,6 +65,36 @@ export const clients = [
     steps: [['1', ['The volume goes down', 'ينخفض الصوت'], ['Blush colours, slow pictures and one line about how it feels to wear.', 'ألوان وردية وصور هادئة وسطر عن الإحساس عند اللبس.']],
       ['2', ['Every set on one rail', 'كل الأطقم على شماعة واحدة'], ['Full-length photos in a clean row, so colours and cuts are easy to compare.', 'صور كاملة الطول في صف منظّم تسهّل مقارنة الألوان والقصّات.']],
       ['m', ['Late-night browsing', 'تصفّح آخر الليل'], ['Built for the phone in bed: tall photos and one button at a time.', 'مصمّم للهاتف قبل النوم: صور طويلة وزر واحد في كل مرة.']]] },
+  { id: 'caravanserai', d: 'market', kind: 'gallery', color: '#B8863B', ink: '#141212', like: 'shop', url: 'https://caravanserai-design.com/', name: ['Caravanserai', 'كارافانسراي'], what: ['Handmade homeware', 'ديكور منزلي يدوي'], tech: SHOP, role: SITE,
+    want: ['Say hello to the brass bird.', 'سلّم على العصفور النحاس.'],
+    title: ['A shop that thinks in rooms, not in shelves', 'متجر يفكّر بالغرف لا بالرفوف'],
+    steps: [['1', ['Sit down first', 'اجلس أولًا'], ['The shop opens on a room: a brass table, a red chair, a lamp. You see how things live together before you see a price.', 'يفتح المتجر على غرفة: طاولة نحاس وكرسي أحمر ومصباح. ترى القطع معًا قبل أن ترى السعر.']],
+      ['2', ['One bird, three metals', 'عصفور واحد بثلاثة معادن'], ['Each card says how many finishes a piece comes in, so brass or black is decided early.', 'تذكر كل بطاقة عدد الألوان المتاحة للقطعة، فتختار بين النحاسي والأسود مبكرًا.']],
+      ['m', ['The room fits your hand', 'الغرفة في يدك'], ['On a phone the picture comes first and one button waits under it.', 'على الهاتف تأتي الصورة أولًا وتحتها زر واحد.']]] },
+  { id: 'cadeau', d: 'market', kind: 'boutique', color: '#C9DDEF', ink: '#141212', like: 'shop', url: 'https://cadeaufleur.com/', name: ['Cadeau Fleur', 'كادو فلور'], what: ['Flowers and gifts', 'زهور وهدايا'], tech: SHOP, role: SITE,
+    want: ['Forgot a birthday? In here.', 'نسيت عيد ميلاد؟ من هنا.'],
+    title: ['A flower shop for people who are already late', 'متجر زهور لمن تأخر بالفعل'],
+    steps: [['1', ['The promise is on the door', 'الوعد على الباب'], ['Same-day delivery is the first line you read, because that is the first thing you need to know.', 'التوصيل في اليوم نفسه أول سطر تقرؤه، لأنه أول ما تحتاج أن تعرفه.']],
+      ['2', ['Shop by the moment', 'اختر حسب المناسبة'], ['Birthday, wedding, thank you, sorry. The occasions have their own shelves, so you do not need to know flower names.', 'عيد ميلاد أو زفاف أو شكر أو اعتذار. لكل مناسبة رف، فلا تحتاج أن تعرف أسماء الزهور.']],
+      ['m', ['Send it from the taxi', 'أرسلها وأنت في التاكسي'], ['Two bouquets side by side, a price and a button. That is all a hurry allows.', 'باقتان متجاورتان وسعر وزر. وهذا كل ما تسمح به العجلة.']]] },
+  { id: 'santi', d: 'market', kind: 'house', color: '#6B0000', ink: '#fff', like: 'shop', url: 'https://santi-peccatori.com/', name: ['Santi Peccatori', 'سانتي بيكاتوري'], what: ['House of perfumery', 'دار عطور'], tech: SHOP, role: SITE,
+    want: ['Saint or sinner? Pick a bottle.', 'قديس ولا خاطي؟ اختار زجاجتك.'],
+    title: ['A perfume house drawn in black, white and red', 'دار عطور مرسومة بالأسود والأبيض والأحمر'],
+    steps: [['1', ['A pair of eyes meets you', 'عينان تستقبلانك'], ['No bottle yet. A moving drawing sets the mood, and the season has its own story.', 'لا زجاجات بعد. رسم متحرك يصنع الجو، وللموسم حكايته الخاصة.']],
+      ['2', ['A few bottles, all in one line', 'زجاجات قليلة في صف واحد'], ['The whole collection fits on one screen, with a discovery kit for anyone who wants to smell first.', 'المجموعة كلها في شاشة واحدة، ومعها علبة تجربة لمن يريد أن يشم أولًا.']],
+      ['m', ['The film goes with you', 'الفيلم معك'], ['On the phone the drawing fills the screen and the menu stays a thumb away.', 'على الهاتف يملأ الرسم الشاشة وتبقى القائمة قريبة من إبهامك.']]] },
+  { id: 'maat', d: 'market', kind: 'shop', color: '#7E9A83', ink: '#141212', like: 'shop', url: 'https://maatsupply.com/', name: ['Maat', 'ماعت'], what: ['Sneakers chosen by chance', 'حذاء تختاره الصدفة'], tech: SHOP, role: SITE,
+    want: ['You pick the size. Fate picks the colour.', 'انت تختار المقاس، والحظ يختار اللون.'],
+    title: ['A shop where you cannot choose the colour', 'متجر لا تختار فيه اللون'],
+    steps: [['1', ['One shoe, one question', 'حذاء واحد وسؤال واحد'], ['The page asks for your size and nothing else. The colour is drawn for you: 60, 30 or 10 per cent.', 'تسألك الصفحة عن المقاس فقط. أما اللون فيختاره لك الاحتمال: ٦٠ أو ٣٠ أو ١٠ بالمئة.']],
+      ['2', ['The reason why', 'السبب'], ['The concept page explains Ma’at, the Egyptian idea of balance, and why letting go is the product.', 'تشرح صفحة الفكرة ماعت، مبدأ التوازن المصري، ولماذا كان ترك الاختيار هو المنتج.']],
+      ['m', ['A game for one thumb', 'لعبة بإبهام واحد'], ['Shoe, odds, size, buy. The whole idea survives on a small screen.', 'الحذاء ثم النسب ثم المقاس ثم الشراء. الفكرة كلها تعمل على شاشة صغيرة.']]] },
+  { id: 'fluid', d: 'market', kind: 'boutique2', color: '#C6A8FF', ink: '#141212', like: 'food', url: 'https://yusuf-mohamed0.github.io/fluid-preview/', preview: true, own: true, name: ['Fluid', 'فلويد'], what: ['Coffee bar, concept', 'كافيه، تصميم تجريبي'], tech: ['HTML, CSS and JavaScript', 'HTML وCSS وJavaScript'], role: ['Design preview with sample drinks', 'معاينة تصميم بمشروبات تجريبية'],
+    want: ['How are you, really? It pours that.', 'عامل إيه بجد؟ هيصبّلك على مودك.'],
+    title: ['A coffee bar that asks how you are', 'كافيه يسألك عن حالك'],
+    steps: [['1', ['Stay fluid', 'خليك فلويد'], ['One cup, two words, one splash. You know the place before you read a line.', 'كوب وكلمتان ورشّة قهوة. تعرف المكان قبل أن تقرأ سطرًا.']],
+      ['2', ['Play with your order', 'العب بطلبك'], ['Tell it your mood and it suggests a drink. Pour your own cup, layer by layer.', 'قل له مزاجك فيقترح مشروبًا. أو صُبّ كوبك بنفسك طبقة بعد طبقة.']],
+      ['m', ['Order ahead', 'اطلب قبل أن تصل'], ['Built for the phone in your hand on the way there. Checkout is a demo.', 'مصمم للهاتف وأنت في الطريق. والدفع هنا تجريبي.']]] },
   { id: 'cld', d: 'market', kind: 'shop2', color: '#C2132E', ink: '#fff', like: 'shop', url: 'https://cld-egypt.com/', name: ['CLD', 'CLD'], what: ['Everyday menswear', 'ملابس رجالي يومية'], tech: SHOP, role: SITE,
     want: ['Loud window. Easy shop.', 'فاترينة صوتها عالي، بس الشرا سهل.'],
     title: ['A loud window and a quiet checkout', 'واجهة صاخبة وشراء هادئ'],
@@ -101,12 +134,18 @@ export const clients = [
     title: ['A medical society with its doors open', 'جمعية طبية أبوابها مفتوحة'],
     steps: [['1', ['Who we are, in one breath', 'من نحن في نَفَس واحد'], ['A society can be hard to explain. Here it takes a headline and a line beneath it.', 'قد يصعب شرح الجمعيات. هنا يكفي عنوان وسطر تحته.']],
       ['m', ['Courses, events, people', 'دورات وفعاليات وأشخاص'], ['Members find the next event and new doctors find how to join, on any screen.', 'يجد الأعضاء الفعالية التالية، ويعرف الأطباء الجدد طريقة الانضمام، من أي شاشة.']]] },
-  { id: 'sakkary', d: 'industry', kind: 'factory', color: '#D3242F', ink: '#fff', like: 'company', url: 'https://sakkary.com/', name: ['Sakkary Machinery', 'السقاري ماشينري'], what: ['Industrial machines since 1958', 'ماكينات صناعية منذ ١٩٥٨'], tech: ['Custom website', 'موقع بتطوير خاص'], role: SITE,
+  { id: 'sakkary', d: 'industry', kind: 'factory', color: '#D3242F', ink: '#fff', like: 'company', url: 'https://sakkary.com/', rec: 'https://sakkary.com/en/', name: ['Sakkary Machinery', 'السقاري ماشينري'], what: ['Industrial machines since 1958', 'ماكينات صناعية منذ ١٩٥٨'], tech: ['Custom website', 'موقع بتطوير خاص'], role: SITE,
     want: ['Mind the sparks.', 'خلّي بالك من الشرار.'],
     title: ['A price request for something you cannot post', 'طلب سعر لشيء لا يُشحن بالبريد'],
-    steps: [['1', ['The workshop, in Arabic', 'الورشة بالعربية'], ['Factory owners read Arabic first, so the site does too. The red button asks for a price.', 'أصحاب المصانع يقرؤون العربية أولًا وكذلك الموقع. والزر الأحمر يطلب عرض السعر.']],
-      ['2', ['The same workshop, in English', 'الورشة نفسها بالإنجليزية'], ['Suppliers abroad get a full English side, not a summary.', 'للموردين في الخارج نسخة إنجليزية كاملة وليست ملخصًا.']],
+    steps: [['1', ['You walk into the workshop', 'الورشة بالعربية'], ['A factory owner sees what the company does in one line. The red button asks for a price.', 'أصحاب المصانع يقرؤون العربية أولًا وكذلك الموقع. والزر الأحمر يطلب عرض السعر.']],
+      ['2', ['Nine kinds of machine', 'الورشة نفسها بالإنجليزية'], ['Cutting, welding, wood, metal. Each kind has its own door, with the request button beside it.', 'للموردين في الخارج نسخة إنجليزية كاملة وليست ملخصًا.']],
       ['m', ['Send a question from the floor', 'اسأل من أرض المصنع'], ['Search for a machine or a part, or message the team, standing next to the old one.', 'ابحث عن ماكينة أو قطعة غيار أو راسل الفريق وأنت واقف بجوار القديمة.']]] },
+  { id: 'sakkary1958', d: 'industry', kind: 'tower', color: '#0B3B2E', ink: '#fff', like: 'company', url: 'https://www.sakkary1958.com/', name: ['Sakkary 1958', 'السقاري ١٩٥٨'], what: ['Laser and CNC machines', 'ماكينات ليزر وCNC'], tech: ODOO, role: SITE,
+    want: ['Same family, second door.', 'نفس العيلة، باب تاني.'],
+    title: ['A machine catalogue that lives inside the company system', 'دليل ماكينات يعيش داخل نظام الشركة'],
+    steps: [['1', ['Since 1958, said first', 'منذ ١٩٥٨، قبل أي شيء'], ['The year, the warranty and two buttons. A factory owner knows who is speaking before the first scroll.', 'السنة والضمان وزران. يعرف صاحب المصنع من يحدّثه قبل أن يبدأ التصفح.']],
+      ['2', ['Choose the maker, then the machine', 'اختر الشركة المصنّعة ثم الماكينة'], ['Bodor, Baykal, Weida and Karmetal each have a door of their own, because buyers ask for the brand.', 'لكل من Bodor وBaykal وWeida وKarmetal باب خاص، لأن المشتري يسأل عن الماركة.']],
+      ['m', ['Ask while you are looking', 'اسأل وأنت تشاهد'], ['WhatsApp stays in the corner of the phone from the first screen to the last.', 'واتساب حاضر في ركن الهاتف من أول شاشة حتى آخرها.']]] },
   { id: 'hoffen', d: 'industry', kind: 'lab', color: '#F2752E', ink: '#141212', like: 'company', url: 'https://hoffenegypt.com/', name: ['Hoffen', 'هوفن'], what: ['Laboratory furniture', 'أثاث المعامل'], tech: WP, role: CARE,
     want: ['Every lab you’ve seen, someone built it.', 'أي معمل شفته، حد فرشه.'],
     title: ['For the engineer who has to choose the bench', 'للمهندس الذي سيختار طاولة المعمل'],
@@ -163,3 +202,5 @@ export const clients = [
     steps: [['myfinance-1', ['Drop in the messages', 'ضع الرسائل'], ['It reads Arabic bank texts, sorts each payment and says what is left for this week.', 'تقرأ رسائل البنوك العربية وتصنّف كل عملية وتخبرك بالمتبقي لهذا الأسبوع.']],
       ['myfinance-phone-1', ['It never leaves home', 'لا تخرج من بيتك'], ['Everything runs on your own computer. The screens here use sample data.', 'كل شيء يعمل على جهازك أنت. والشاشات هنا ببيانات تجريبية.']]] },
 ];
+for (const c of all) if (!ORDER.includes(c.id)) throw new Error('Give ' + c.id + ' a place in ORDER');
+export const clients = ORDER.map(id => all.find(c => c.id === id));
