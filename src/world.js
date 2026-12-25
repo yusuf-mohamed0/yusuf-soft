@@ -59,9 +59,10 @@ function size() {
   const cy = V.narrow ? -.02 * VH : -VH / 2 + k * (1192 / 1312) * .5 - .05 * k;
   const at = (n, dx = 0, dy = 0, z = 0) => { const P = PIECES[n]; return { x: (P.x - .5) * k + dx, y: cy + (.5 - P.y) * k * (1192 / 1312) + dy, z, s: P.w * k / P.a }; };
   const e = V.narrow ? 0 : clamp((V.w - k * 1.15) / 2, 0, 2.6);
-  HOME = { k, cy, figure: at('figure'), bulb: { ...at('bulb', -e * .8, V.narrow ? -.1 : -.2, .9), rz: 0 }, window: { ...at('window', V.narrow ? -.1 : e * .62, V.narrow ? .3 : -1.75, .6), rz: .19 }, rocket: at('rocket', V.narrow ? -.55 : e * 1.05, V.narrow ? .2 : -.55, 1.3),
-    tri1: at('tri1', e * 1.25, V.narrow ? .1 : -2.6, .4), tri2: at('tri2', -e * .35, V.narrow ? 0 : .1, 1.2), tri3: at('tri3', -e * 1.1, -.4, -.5), tri4: at('tri4', e * 1.4, V.narrow ? -.6 : 1.45, 1),
-    scribble: { x: (158 / 1312 - .5) * k - e * .9, y: cy + (.5 - 392 / 1192) * k * (1192 / 1312) - (V.narrow ? -.2 : .95), z: .2, s: 306 * S * k } };
+  const up = V.narrow ? 0 : clamp((1.65 - a) * 5, 0, 1.7);         // squarer screens: lift the floating things clear of the words
+  HOME = { k, cy, figure: at('figure'), bulb: { ...at('bulb', -e * .8, V.narrow ? -.1 : -.2, .9), rz: 0 }, window: { ...at('window', V.narrow ? -.1 : e * .3, V.narrow ? .3 : -1.05 + up * .6, .6), rz: .19 }, rocket: at('rocket', V.narrow ? -.55 : e * 1.05, V.narrow ? .2 : .35 + up, 1.3),
+    tri1: at('tri1', e * 1.25, V.narrow ? .1 : -1.45 + up, .4), tri2: at('tri2', -e * .35, V.narrow ? 0 : .1, 1.2), tri3: at('tri3', -e * 1.1, -.4 + up, -.5), tri4: at('tri4', e * 1.4, V.narrow ? -.6 : 1.45, 1),
+    scribble: { x: (158 / 1312 - .5) * k - e * .9, y: cy + (.5 - 392 / 1192) * k * (1192 / 1312) - (V.narrow ? -.2 : .95 - up), z: .2, s: 306 * S * k } };
 }
 // One day with the founder: the yellow disc from the portrait rises, peaks, becomes the moon and rises again. Light and shadows follow it.
 const DAY = { understand: { d: [.86, -.28, .5], c: SUN, l: [9, 3.5], o: .24 }, plan: { d: [.5, .3, .62], c: WHITE, l: [0, 12], o: .2 }, build: { d: [.52, .2, .8], c: SUN, l: [-7, 7], o: .3 }, check: { d: [.14, -.3, .5], c: SUN, l: [-9, 3], o: .24 }, handover: { d: [.5, .06, .86], c: WHITE, l: [-3, 10], o: .2 }, lock: { d: [.6, .04, .74], c: SUN, l: [-5, 8], o: .3 } }, NOON = { l: [-5, 8], o: .2 };

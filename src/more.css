@@ -118,7 +118,7 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}input,
 @media (max-width:560px){.qk:not(.three){grid-template-columns:1fr}.cards{grid-template-columns:1fr}.dir{columns:1}.shelf{gap:10px}.prod{font-size:15px}.week{grid-template-columns:repeat(3,1fr)}.exit .facts{grid-template-columns:1fr}}
 /* ---------- phones and tablets: every text has its own place, and the price bar never lies on top of it ---------- */
 .orb{z-index:-1}
-@media (min-width:961px){.gate{padding-top:clamp(100px,14svh,150px)}.gate :is(h1,h2){font-size:clamp(38px,min(5vw,9svh),80px)}.gate p{font-size:clamp(17px,1.35vw,21px);margin-top:14px;max-width:30em}.far img{height:30svh}}
+@media (min-width:961px){.hero h1{white-space:nowrap;font-size:clamp(24px,2.3vw,44px)}.gate{padding-top:clamp(100px,14svh,150px)}.gate :is(h1,h2){font-size:clamp(38px,min(5vw,9svh),80px)}.gate p{font-size:clamp(17px,1.35vw,21px);margin-top:14px;max-width:30em}.far img{height:30svh}}
 @media (max-width:960px){
 .dock,.onstreet .dock{inset:auto 0 0;bottom:0;justify-content:center;border-width:3px 0 0;border-radius:0;background:var(--sun);padding:0 0 env(safe-area-inset-bottom)}.dk-q{width:100%;justify-content:center;min-height:54px;padding-inline:44px 0;font-size:18px}.dk-q span{position:relative}.dk-q img{width:38px;inset-inline-start:calc(50% - 82px);bottom:6px}
 body:not(:has(.quote)) .foot{padding-bottom:calc(86px + env(safe-area-inset-bottom))}.bagchip{top:auto!important;bottom:70px!important;inset-inline-end:12px}
