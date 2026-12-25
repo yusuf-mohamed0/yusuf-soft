@@ -9,18 +9,19 @@
   const end = d.querySelector('.f-in'); if (end) new IntersectionObserver(([e]) => d.body.classList.toggle('atend', e.isIntersecting), { rootMargin: '0px 0px -90px' }).observe(end); // the footer already holds every way to reach us
   if (!AC || !btns.length) { btns.forEach(b => { b.hidden = true; }); return; }
   let on = get(localStorage, 'ys-sound') !== 'off', ac, J, reel, onset = {}, master, tone, touch, layers, loading, last = 0, note = 0; const quiet = () => navigator.connection?.saveData;
-  const show = () => { const live = on && ac?.state === 'running'; btns.forEach(b => { b.setAttribute('aria-pressed', !!live); const w = b.querySelector('b'); if (w) w.textContent = live ? 'on' : 'off'; }); root.dataset.sound = live && layers ? 'playing' : live ? 'loading' : 'off'; };
+  const show = () => { const live = on && ac?.state === 'running'; btns.forEach(b => { b.setAttribute('aria-pressed', !!live); const w = b.querySelector('b'); if (w) w.textContent = live ? 'on' : 'off'; }); root.dataset.sound = live && layers?.[0] ? 'playing' : live ? 'loading' : 'off'; };
   const ramp = (p, v, s) => { const t = ac.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, s / 3); };
   // which layers belong to where the visitor is: [keys, walk, tune, how open the sound is]
   const place = () => { const b = d.body.classList, room = d.querySelector('.room,.job'), step = [...d.querySelectorAll('.home .trip li')].findIndex(l => l.classList.contains('on')); if (b.contains('home')) return scrollY < innerHeight * .4 ? [1, 0, .5, 9000] : [[1, .55, .4, 9000], [1, 1, 0, 14000], [1, 1, 1, 16000], [1, .8, .5, 12000], [1, 1, 1, 18000]][Math.max(0, step)]; if (/\/work\/[^/]+\//.test(location.pathname)) return room && scrollY < innerHeight * 3 ? [1, .35, .9, 3200] : [1, .9, .8, 12000]; if (/\/(quote|start|privacy)\//.test(location.pathname)) return [.9, 0, .35, 6000]; return [1, 1, .85, 15000]; };
-  const mix = s => { if (!layers) return; const p = place(); layers.forEach((g, i) => ramp(g.gain, p[i], s)); ramp(tone.frequency, p[3], s); };
-  const grab = async f => { const r = await fetch(base + f); if (!r.ok) throw new Error(f); return r; };
+  const mix = s => { if (!layers) return; const p = place(); layers.forEach((g, i) => { if (g) ramp(g.gain, p[i], s); }); ramp(tone.frequency, p[3], s); };
+  const got = {}, grab = f => got[f] ||= fetch(base + f).then(r => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); }).catch(e => { delete got[f]; throw e; });
+  // the first layer and the presses are fetched while the page rests, so the first press is answered at once
+  if (on && !quiet() && !/2g|3g/.test(navigator.connection?.effectiveType || '')) addEventListener('load', () => setTimeout(() => ['sound.json', 'touch.mp3', 'keys.mp3'].forEach(f => grab(f).catch(() => {})), 600));
   const load = () => loading ||= (async () => {
-    J = await (await grab('sound.json')).json(); const dec = async f => ac.decodeAudioData(await (await grab(f)).arrayBuffer()); reel = await dec('touch.mp3'); const x = reel.getChannelData(0), R = reel.sampleRate;
+    const dec = async f => ac.decodeAudioData((await grab(f)).slice(0)), three = ['keys.mp3', 'rhythm.mp3', 'tune.mp3'], sent = three.map(f => grab(f)); sent.forEach(x => x.catch(() => {})); J = JSON.parse(new TextDecoder().decode(await grab('sound.json'))); const t0 = +get(sessionStorage, 'ys-t0') || Date.now(); put(sessionStorage, 'ys-t0', t0); reel = await dec('touch.mp3'); const x = reel.getChannelData(0), R = reel.sampleRate;
     for (const [k, [a, len]] of Object.entries(J.touch)) { let i = Math.floor(a * R); const end = i + len * R * .5; while (i < end && Math.abs(x[i]) < .012) i++; onset[k] = Math.max(0, i / R - .002); } // decoders add a little silence: start at the sound itself
-    const bufs = await Promise.all(['keys.mp3', 'rhythm.mp3', 'tune.mp3'].map(dec)), t0 = +get(sessionStorage, 'ys-t0') || Date.now(); put(sessionStorage, 'ys-t0', t0); const at = ac.currentTime + .06, gone = (Date.now() - t0) / 1000;
-    layers = bufs.map((b, i) => { const s = ac.createBufferSource(), g = ac.createGain(), L = J.loop * (i === 2 ? 2 : 1); s.buffer = b; s.loop = true; s.loopStart = J.pre; s.loopEnd = J.pre + L; g.gain.value = 0; s.connect(g).connect(tone); s.start(at, J.pre + gone % L); return g; });
-    if (get(sessionStorage, 'ys-inside')) { sessionStorage.removeItem('ys-inside'); tone.frequency.value = 260; } mix(1.8); show();
+    if (get(sessionStorage, 'ys-inside')) { sessionStorage.removeItem('ys-inside'); tone.frequency.value = 260; } layers = [];
+    await Promise.all(three.map(async (f, i) => { const b = await dec(f), s = ac.createBufferSource(), g = ac.createGain(), L = J.loop * (i === 2 ? 2 : 1), at = ac.currentTime + .06; s.buffer = b; s.loop = true; s.loopStart = J.pre; s.loopEnd = J.pre + L; g.gain.value = 0; s.connect(g).connect(tone); s.start(at, J.pre + ((Date.now() - t0) / 1000 + .06) % L); layers[i] = g; mix(1.2); show(); }));   // each layer joins on the shared clock as soon as it arrives
   })().catch(() => { loading = null; });
   const start = async () => {
     if (!on || quiet()) return;
