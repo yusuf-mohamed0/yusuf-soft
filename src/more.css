@@ -58,7 +58,7 @@ input[type=color]{width:100%;height:46px;padding:4px;border:2px solid #827C74;bo
 /* ---------- the drawn pointer and what a press leaves behind ---------- */
 @media (hover:hover) and (pointer:fine){html,.walks .view{cursor:url(cur-arrow.png) 4 3,auto}a,button,label,summary,select,.toy,[type=radio],[type=checkbox],.qk input,.btn{cursor:url(cur-pencil.png) 2 2,pointer!important}.walks .view:active{cursor:url(cur-pencil.png) 2 2,grabbing}}
 .dot{position:fixed;left:0;top:0;z-index:99;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--sun);mix-blend-mode:multiply;pointer-events:none;transition:scale .22s cubic-bezier(.2,1.6,.4,1),opacity .2s}.dot.big{scale:3.6}.dot.off{opacity:0}
-.tap{position:fixed;z-index:98;pointer-events:none;max-width:none;height:auto;transform:translate(-50%,-50%)}.tapw{font-size:54px;line-height:1;font-weight:800;color:var(--ink);background:var(--sun);border:4px solid var(--ink);border-radius:50%;width:78px;height:78px;display:grid;place-items:center}
+
 body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}input,textarea,#out,.may,a[href^="mailto:"]{user-select:text;-webkit-user-select:text}img{-webkit-user-drag:none}
 .nocopy{position:fixed;z-index:97;left:50%;bottom:26px;translate:-50% 160%;background:var(--ink);color:#fff;font-weight:700;font-size:18px;padding:14px 24px;border-radius:6px;transition:translate .3s cubic-bezier(.2,1.3,.4,1),visibility .3s;visibility:hidden;width:max-content;max-width:calc(100vw - 32px);text-align:center}.nocopy.on{translate:-50% 0;visibility:visible}
 @media (min-width:961px){.home .hfoot{padding-bottom:92px}}
