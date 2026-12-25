@@ -19,3 +19,6 @@ brand/character/raw/plan-52.png
 brand/character/raw/plan-61.png
 brand/character/raw/ai-40.png
 brand/scenery/raw/
+
+# full-size photos, the site uses the .webp copies
+src/features/*.png

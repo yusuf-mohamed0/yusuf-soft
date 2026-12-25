@@ -35,3 +35,18 @@ const me = d.querySelector('.yours'); if (me) {
   const draw = () => { const s = { ...fresh(), l: ar ? 1 : 0, n: f.n.value.trim().slice(0, 40), t: Object.hasOwn(TYPES, f.t.value) ? f.t.value : 'shop' }; box.innerHTML = render(s, me.dataset.base); re(); a.href = base + '#' + pack(s); addr.textContent = (s.n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-name') + '.com'; };
   f.addEventListener('input', draw); f.addEventListener('submit', e => { e.preventDefault(); location.href = a.href; }); draw();
 }
+
+// Everything inside: press one thing, the window shows it.
+const fx = d.querySelector('.fx-w');
+if (fx) {
+  const shot = fx.querySelector('.fx-s'), at = fx.querySelector('.mk-url'), rows = [...d.querySelectorAll('.fx-l>li')], calm = matchMedia('(prefers-reduced-motion:reduce)').matches; let turn = 0;
+  rows.forEach(li => { const b = li.querySelector('h3 button'), get = () => { new Image().src = b.dataset.src; }; b.addEventListener('pointerenter', get, { once: true }); b.addEventListener('focus', get, { once: true });
+    b.addEventListener('click', async () => {
+      const top = b.getBoundingClientRect().top; rows.forEach(r => { r.classList.toggle('on', r === li); r.querySelector('h3 button').setAttribute('aria-expanded', r === li); });
+      scrollBy({ top: b.getBoundingClientRect().top - top, behavior: 'instant' });                 // the row they pressed stays under their finger
+      const low = li.getBoundingClientRect().bottom - innerHeight + 90; if (low > 0) scrollBy({ top: low, behavior: calm ? 'instant' : 'smooth' });
+      const me = ++turn, old = shot.querySelector('img'), im = new Image(1120, 700); im.src = b.dataset.src; im.alt = b.textContent; at.textContent = b.dataset.at; try { await im.decode(); } catch { /* show it when it arrives */ } if (me !== turn) return;
+      [...shot.children].slice(0, -1).forEach(x => x.remove()); shot.append(im); const done = () => { if (im.isConnected) while (shot.firstElementChild !== im) shot.firstElementChild.remove(); };
+      if (calm) done(); else im.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0)' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(done, done); });
+  });
+}

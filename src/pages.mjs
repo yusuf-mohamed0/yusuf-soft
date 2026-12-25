@@ -1,5 +1,5 @@
 // The street, the inside of each building, the services with working samples, the try page and the check page.
-import { services, projects } from './content.mjs'; import { clients, districts } from './clients.mjs'; import { pic as art, vars, door } from './street.mjs'; import { TYPES, COLORS } from './maker.js'; import { visit, ideas, yours, facts, TOURS } from './tour.mjs';
+import { services, projects } from './content.mjs'; import { clients, districts } from './clients.mjs'; import { pic as art, vars, door } from './street.mjs'; import { TYPES, COLORS } from './maker.js'; import { visit, features, ideas, yours, facts, TOURS } from './tour.mjs';
 import fs from 'node:fs'; const STEP = JSON.parse(fs.readFileSync(new URL('./cast/stride.json', import.meta.url)));
 const by = id => clients.find(c => c.id === id), pic = (c, k) => /^[123m]$/.test(k) ? `${c.id}-${k}` : k, isPhone = k => k === 'm' || /phone/.test(k);
 export const liveCount = clients.filter(c => c.url && !c.preview).reduce((n, c) => n + 1 + (c.url2 ? 1 : 0), 0);
@@ -44,6 +44,7 @@ export function inside(h, c) {
 ${phone ? `<div class="hand"><img src="${asset(`shots/${pic(c, phone[0])}.webp`)}" alt="" width="390" height="844" loading="lazy"></div>` : ''}<img class="host" src="${asset(`cast/${who}.webp`)}" alt="" width="${h.CAST[who].w}" height="${h.CAST[who].h}"></div>
 <div class="beats"><div class="beat first"><div class="say"><p class="whose">${t(c.name)}</p><h1>${t(c.title)}</h1><p>${c.d === 'night' ? t('Come in. This is what we build for ourselves and our colleagues.', 'تفضّل. هذا ما نبنيه لأنفسنا ولزملائنا.') : t('Come in. You are the customer now.', 'تفضّل. أنت الزبون الآن.')}</p></div></div>
 ${c.steps.map(s => `<div class="beat" data-p="${isPhone(s[0]) ? 'phone' : pic(c, s[0])}"><div class="say"><h2>${t(s[1])}</h2><p>${t(s[2])}</p></div></div>`).join('')}</div></section>
+${features(h, c)}
 ${visit(h, c)}
 ${ideas(h, c)}
 ${job ? `<section class="job"><div class="wrap"><h2>${t('What it had to fix', 'المشكلة التي حلّها')}</h2><div><p class="big">${t(job.problem)}</p><ul class="ticks">${job.did.map(d => `<li>${t(d)}</li>`).join('')}</ul></div></div></section>` : ''}
