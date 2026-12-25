@@ -57,7 +57,7 @@ Every number on the price page is in `src/prices.mjs`. They are ranges, and the 
 
 ### Pointer, presses and copying
 
-`src/touch.js` draws the pointer's dot, presses a button in very slightly and stops pictures and text from being copied by hand. No website can fully prevent copying: whatever a browser shows can be saved by someone who knows how.
+The pointer is the visitor's own and nothing moves under it or at a press; a colour or an underline shows what can be pressed. `src/touch.js` stops pictures and text from being copied by hand. No website can fully prevent copying: whatever a browser shows can be saved by someone who knows how.
 
 ## How the pieces connect
 
