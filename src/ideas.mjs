@@ -2,7 +2,7 @@
 export const IDEAS = {
   alamein: [['A menu sorted by how people use things', 'قائمة مرتبة حسب طريقة الاستخدام'], ['One piece that leads to the full set', 'قطعة تقود إلى الطقم كامل']],
   alma: [['A free shipping line on top of every page', 'شرط الشحن المجاني أعلى كل صفحة'], ['Products sorted by material', 'منتجات مرتبة حسب الخامة']],
-  easycook: [['A shop written in Arabic first', 'متجر مكتوب بالعربية أولًا'], ['Main buttons at the bottom of the phone', 'الأزرار الرئيسية أسفل شاشة الهاتف']],
+  easycook: [['Colours you pick on the card', 'متجر مكتوب بالعربية أولًا'], ['Main buttons at the bottom of the phone', 'الأزرار الرئيسية أسفل شاشة الهاتف']],
   fredotheory: [['Products shown like pieces in a gallery', 'منتجات معروضة كقطع في معرض'], ['The story behind the product', 'الحكاية وراء المنتج']],
   earthowls: [['One star product with its own scene', 'منتج رئيسي له مشهد خاص'], ['A wishlist for later', 'مفضلة للشراء لاحقًا']],
   flaunt: [['Two countries, two shops, one brand', 'دولتان ومتجران وعلامة واحدة'], ['A small range with plenty of space', 'منتجات قليلة ومساحة واسعة']],

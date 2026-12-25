@@ -19,10 +19,10 @@
       left.textContent = !done ? left.dataset.zero : done === fs.length && !list.length ? left.dataset.done : (ar ? `أجبت عن ${num(done)} من ${num(fs.length)}.` : `${done} of ${fs.length} answered.`) + (list.length ? '' : ' ' + left.dataset.good); };
     chk.addEventListener('change', draw); draw(); send.addEventListener('click', () => sessionStorage.setItem('ys-note', JSON.stringify({ need: ['care'], text: send.dataset.note + '\n' + list.map(x => '- ' + x.fix).join('\n') }))); }
 
-  const room = d.querySelector('.room'); if (room) { const beats = all('.beat', room), imgs = all('.tv img', room), set = room.querySelector('.set');
+  const room = d.querySelector('.room'); if (room) { const beats = all('.beat', room), imgs = all('.tv>img', room), set = room.querySelector('.set');
     const tall = imgs.find(m => m.dataset.tall); if (tall) { const t = new Image(); t.onload = () => { tall.src = t.src; tall.classList.add('tall'); roll(); }; t.src = tall.dataset.tall; }
     // The page on the wall screen rolls as you scroll through the room.
-    const roll = () => { if (!tall?.classList.contains('tall')) return; const r = room.getBoundingClientRect(), q = Math.min(1, Math.max(0, -r.top / (beats[Math.min(2, beats.length - 1)].offsetTop || 1))), H = tall.clientHeight - tall.parentElement.clientHeight; tall.style.transform = `translateY(${-Math.min(H, tall.parentElement.clientHeight * 2.6) * q}px)`; }; addEventListener('scroll', roll, { passive: true });
+    const roll = () => { if (!tall?.classList.contains('tall')) return; const r = room.getBoundingClientRect(), q = Math.min(1, Math.max(0, -r.top / (beats[Math.min(2, beats.length - 1)].offsetTop || 1))), H = tall.clientHeight - tall.parentElement.clientHeight; tall.style.transform = `translateY(${-Math.min(H, tall.parentElement.clientHeight * .4) * q}px)`; }; addEventListener('scroll', roll, { passive: true });
     const go = b => { const i = beats.indexOf(b), p = b.dataset.p; set.dataset.at = i; set.classList.toggle('ph', p === 'phone'); if (p && p !== 'phone') imgs.forEach(m => m.classList.toggle('on', m.dataset.p === p)); beats.forEach(x => x.classList.toggle('on', x === b)); }; imgs[0]?.classList.add('on'); go(beats[0]);
     const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && go(e.target)), { rootMargin: matchMedia('(max-width:960px)').matches ? '-70% 0px -30% 0px' : '-50% 0px -50% 0px' }); beats.forEach(b => io.observe(b)); }
 })();
