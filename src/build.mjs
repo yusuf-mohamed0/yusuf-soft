@@ -34,7 +34,7 @@ function shell(title, desc, body, cls = '', data, js = []) {
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${full}</title>
 <meta name="description" content="${desc}">
-${is404 ? `<meta name="robots" content="noindex"><script>location.pathname.includes('/ar/')&&location.replace(location.pathname.replace('/ar/','/')+location.hash)</script>` : `<link rel="canonical" href="${abs(page, L)}">
+${is404 ? `<meta name="robots" content="noindex"><script>var p=location.pathname,q=p.replace('/ar/','/').replace('/work/sakkary/','/work/sakkary1958/');q!==p&&location.replace(q+location.hash)</script>` : `<link rel="canonical" href="${abs(page, L)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Yusuf Soft"><meta property="og:title" content="${full}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${abs(page, L)}"><meta property="og:image" content="${site.url}assets/og-${L ? 'ar' : 'en'}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${L ? 'ar_EG' : 'en_US'}"><meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="${G}">
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${asset('app-icon.png')}">

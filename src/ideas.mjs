@@ -20,7 +20,6 @@ export const IDEAS = {
   edugistics: [['Two paths for two kinds of visitor', 'طريقان لنوعين من الزوار'], ['Courses on the website', 'دورات على الموقع']],
   flex: [['Bold colours and one promise', 'ألوان جريئة ووعد واحد'], ['Ask a question before enrolling', 'سؤال قبل التسجيل']],
   csog: [['Say who we are in one line', 'من نحن في سطر واحد'], ['Events and people in one place', 'الفعاليات والأشخاص في مكان واحد']],
-  sakkary: [['A price request instead of a price tag', 'طلب سعر بدلًا من بطاقة سعر'], ['Full Arabic and full English', 'عربي كامل وإنجليزي كامل']],
   sakkary1958: [['Sort by brand', 'ترتيب حسب الماركة'], ['A website joined to our company system', 'موقع مرتبط بنظام الشركة']],
   hoffen: [['Long technical answers, well organised', 'إجابات فنية طويلة ومنظمة'], ['A catalogue to take away', 'كتالوج للتحميل']],
   cxperts: [['One drawing that explains the service', 'رسم واحد يشرح الخدمة'], ['Separate doors for clients and applicants', 'باب للعملاء وباب للمتقدمين']],

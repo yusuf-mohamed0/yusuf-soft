@@ -20,7 +20,7 @@ for (const bad of ['', 'YS1.', 'YS1.abc', 'YS1.bnVsbA', 'YS1.e30']) ok(C.readBri
 // ---- files and links
 const cast = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/cast/cast.json'))), planned = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/character.json'))).scenes);
 for (const n of planned) ok(cast[n] && fs.existsSync(path.join(ROOT, 'src/cast', n + '.webp')), 'missing drawing ' + n);
-const pages = fs.readdirSync(DOCS, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.html')); ok(pages.length === 43, 'page count ' + pages.length);
+const pages = fs.readdirSync(DOCS, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.html')); ok(pages.length === 42, 'page count ' + pages.length);
 const scene = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/scene/scene.json')));
 for (const n of Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/scenery.json'))).draw)) ok(scene[n], 'missing drawing ' + n);
 for (const [n, s] of Object.entries(scene)) if (s.glass) for (const [k, lo, hi] of [['glass', 45, 66], ['sign', 60, 92], ['door', 9, 19]]) ok(s[k][2] > lo && s[k][2] < hi && s[k][3] > 5 && s[k][3] < 40, `${n} ${k} is measured wrong: ${s[k]}`);

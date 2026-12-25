@@ -23,7 +23,7 @@ export const services = [
   { id: 'stores', name: ['Online stores', 'المتاجر الإلكترونية'], near: ['alamein', 'flaunt', 'alma'],
     line: ['Shops people can finish buying from, on a phone, in Arabic or English.', 'متاجر يكمل فيها الناس الشراء من الهاتف بالعربية أو الإنجليزية.'],
     body: ['We build on Shopify or WooCommerce, whichever your team can run without calling us. Try this one: buy something and watch what happens on both sides of the counter.', 'نبني على Shopify أو WooCommerce، أيهما يستطيع فريقك إدارته دون الرجوع إلينا. جرّب هذا المتجر: اشترِ شيئًا وشاهد ما يحدث على جانبي الكاونتر.'] },
-  { id: 'websites', name: ['Company websites', 'مواقع الشركات'], near: ['sakkary', 'hoffen', 'cxperts'],
+  { id: 'websites', name: ['Company websites', 'مواقع الشركات'], near: ['sakkary1958', 'hoffen', 'cxperts'],
     line: ['Sites that turn a visitor into a request on the right desk.', 'مواقع تحوّل الزائر إلى طلب على المكتب الصحيح.'],
     body: ['A company site has one job after explaining who you are: getting the question to the person who can answer it. Send a pretend request and see where it lands.', 'بعد التعريف بالشركة يبقى للموقع مهمة واحدة: أن يصل السؤال إلى من يملك الإجابة. أرسل طلبًا تجريبيًا وشاهد أين يصل.'] },
   { id: 'booking', name: ['Booking and courses', 'الحجز والدورات'], near: ['razways', 'edugistics', 'nouran'],

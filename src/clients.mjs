@@ -15,7 +15,7 @@ export const districts = [
 ];
 
 // The order of the buildings on the street: the strongest work first. Change it here only.
-const ORDER = ['flaunt', 'caravanserai', 'loak', 'bostongroup', 'alamein', 'sakkary', 'sakkary1958', 'digitalchampions', 'santi', 'cxperts', 'alma', 'skydive-pharaohs', 'fredotheory', 'csog', 'hoffen', 'cadeau', 'edugistics', 'bostonpharma', 'celine', 'maat', 'earthowls', 'razways', 'traffic', 'twoemms', 'shada', 'flex', 'easycook', 'nouran', 'cld', 'fluid', 'ads-reporting', 'myfinance'];
+const ORDER = ['flaunt', 'caravanserai', 'loak', 'bostongroup', 'alamein', 'sakkary1958', 'digitalchampions', 'santi', 'cxperts', 'alma', 'skydive-pharaohs', 'fredotheory', 'csog', 'hoffen', 'cadeau', 'edugistics', 'bostonpharma', 'celine', 'maat', 'earthowls', 'razways', 'traffic', 'twoemms', 'shada', 'flex', 'easycook', 'nouran', 'cld', 'fluid', 'ads-reporting', 'myfinance'];
 const all = [
   { id: 'alamein', d: 'market', kind: 'house', color: '#5E8A66', ink: '#fff', like: 'shop', url: 'https://alameinegypt.com/', name: ['Alamein', 'العلمين'], what: ['Outdoor furniture', 'أثاث خارجي'], tech: SHOP, role: SEO,
     want: ['Need a chair for the garden?', 'محتاج كرسي للجنينة؟'],
@@ -134,14 +134,8 @@ const all = [
     title: ['A medical society with its doors open', 'جمعية طبية أبوابها مفتوحة'],
     steps: [['1', ['Who we are, in one breath', 'من نحن في نَفَس واحد'], ['A society can be hard to explain. Here it takes a headline and a line beneath it.', 'قد يصعب شرح الجمعيات. هنا يكفي عنوان وسطر تحته.']],
       ['m', ['Courses, events, people', 'دورات وفعاليات وأشخاص'], ['Members find the next event and new doctors find how to join, on any screen.', 'يجد الأعضاء الفعالية التالية، ويعرف الأطباء الجدد طريقة الانضمام، من أي شاشة.']]] },
-  { id: 'sakkary', d: 'industry', kind: 'factory', color: '#D3242F', ink: '#fff', like: 'company', url: 'https://sakkary.com/', rec: 'https://sakkary.com/en/', name: ['Sakkary Machinery', 'السقاري ماشينري'], what: ['Industrial machines since 1958', 'ماكينات صناعية منذ ١٩٥٨'], tech: ['Custom website', 'موقع بتطوير خاص'], role: SITE,
-    want: ['Mind the sparks.', 'خلّي بالك من الشرار.'],
-    title: ['A price request for something you cannot post', 'طلب سعر لشيء لا يُشحن بالبريد'],
-    steps: [['1', ['You walk into the workshop', 'الورشة بالعربية'], ['A factory owner sees what the company does in one line. The red button asks for a price.', 'أصحاب المصانع يقرؤون العربية أولًا وكذلك الموقع. والزر الأحمر يطلب عرض السعر.']],
-      ['2', ['Nine kinds of machine', 'الورشة نفسها بالإنجليزية'], ['Cutting, welding, wood, metal. Each kind has its own door, with the request button beside it.', 'للموردين في الخارج نسخة إنجليزية كاملة وليست ملخصًا.']],
-      ['m', ['Send a question from the floor', 'اسأل من أرض المصنع'], ['Search for a machine or a part, or message the team, standing next to the old one.', 'ابحث عن ماكينة أو قطعة غيار أو راسل الفريق وأنت واقف بجوار القديمة.']]] },
   { id: 'sakkary1958', d: 'industry', kind: 'tower', color: '#0B3B2E', ink: '#fff', like: 'company', url: 'https://www.sakkary1958.com/', name: ['Sakkary 1958', 'السقاري ١٩٥٨'], what: ['Laser and CNC machines', 'ماكينات ليزر وCNC'], tech: ODOO, role: SITE,
-    want: ['Same family, second door.', 'نفس العيلة، باب تاني.'],
+    want: ['Mind the sparks.', 'خلّي بالك من الشرار.'],
     title: ['A machine catalogue that lives inside the company system', 'دليل ماكينات يعيش داخل نظام الشركة'],
     steps: [['1', ['Since 1958, said first', 'منذ ١٩٥٨، قبل أي شيء'], ['The year, the warranty and two buttons. A factory owner knows who is speaking before the first scroll.', 'السنة والضمان وزران. يعرف صاحب المصنع من يحدّثه قبل أن يبدأ التصفح.']],
       ['2', ['Choose the maker, then the machine', 'اختر الشركة المصنّعة ثم الماكينة'], ['Bodor, Baykal, Weida and Karmetal each have a door of their own, because buyers ask for the brand.', 'لكل من Bodor وBaykal وWeida وKarmetal باب خاص، لأن المشتري يسأل عن الماركة.']],
