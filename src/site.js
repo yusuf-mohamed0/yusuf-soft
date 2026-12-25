@@ -12,6 +12,7 @@
 
   const H = d.querySelectorAll('[data-hard]'); H.forEach(b => b.addEventListener('click', () => { H.forEach(x => x.setAttribute('aria-pressed', x === b)); $('.ha p').textContent = b.dataset.a; const y = $('.yes'); y.classList.remove('hit'); void y.offsetWidth; y.classList.add('hit'); }));
 
+  const sc = () => d.body.classList.toggle('sc', scrollY > 160); addEventListener('scroll', sc, { passive: true }); sc();
   const demo = $('[data-demo]');
   demo?.addEventListener('click', e => {
     const l = e.target.dataset.l; if (!l) return;
@@ -46,7 +47,8 @@
     for (const k in bad) { const e = $(`#${k}-e`); e.hidden = !bad[k]; e.textContent = bad[k] ? T['e' + k] : ''; if (k !== 'need') $('#' + k).setAttribute('aria-invalid', bad[k]); }
     return Object.keys(bad).find(k => bad[k]);
   };
-  const draw = () => { out.textContent = text() || T.empty; said.textContent = ''; send.hidden = true; if (tried) check(); };
+  const bub = $('#b-bub'), nod = () => { const n = [picked().length, v('problem').length > 9, v('name'), okContact(v('contact'))].filter(Boolean).length; bub.textContent = ['Start anywhere. I’ll tidy it up.', 'Good. Keep going.', 'Now it makes sense.', 'One more and it’s ready.', 'That’s a brief. Copy it and send it.'][n]; };
+  const draw = () => { nod(); out.textContent = text() || T.empty; said.textContent = ''; send.hidden = true; if (tried) check(); };
   try { const n = JSON.parse(sessionStorage.getItem('ys-note')); if (n) { (n.need || []).forEach(k => { const c = form.querySelector(`[name=need][value="${CSS.escape(k)}"]`); if (c) c.checked = true; }); $('#problem').value = String(n.text || '').slice(0, 1500); $('#company').value = String(n.company || '').slice(0, 80); sessionStorage.removeItem('ys-note'); } } catch { /* nothing carried over */ }
   form.addEventListener('input', draw); form.addEventListener('submit', e => e.preventDefault()); draw();
   $('#copy').addEventListener('click', async () => {
