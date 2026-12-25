@@ -12,8 +12,8 @@ export const site = {
   signal: 'https://signal.me/#p/+201039191542', // works once this number is registered on Signal
 };
 
-// The first music was rejected by the owner on 2026-12-25. Turn this on only when the new recording is ready.
-export const MUSIC = false;
+// The second music (src/music.py): recorded guitar, piano and double bass. false takes every sound off the site.
+export const MUSIC = true;
 export const nav = [
   ['services/', ['Services', 'خدماتنا']],
   ['work/', ['Our work', 'شارع أعمالنا']],

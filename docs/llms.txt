@@ -1,0 +1,76 @@
+# Yusuf Soft
+
+> Yusuf Soft is a founder-led software studio in Cairo, Egypt. Founder and software engineer: Yusuf Mohamed. It builds online stores, company websites, booking and course websites, and business systems and automation, and looks after websites after launch. The work uses Shopify, WordPress, WooCommerce, Odoo and custom code.
+
+Prices are estimates in Egyptian pounds (EGP). The binding price is the written one agreed before work starts. Payment is 40% to start, 30% at preview approval and 30% at handover. Faults are fixed free for 30 days, and the client owns the result after the final payment.
+
+## Pages
+
+- [Yusuf Soft: websites, online stores and business systems in Egypt](https://yusuf-mohamed0.github.io/yusuf-soft/): Yusuf Soft is a software studio in Cairo that builds online stores, company websites, booking and business systems. See your website and its price first.
+- [Websites and systems we built: 31 projects](https://yusuf-mohamed0.github.io/yusuf-soft/work/): 31 websites and systems on Shopify, WordPress and Odoo or written from scratch. Go inside each one and see everything it does.
+- [Online stores, company websites, booking and Odoo systems](https://yusuf-mohamed0.github.io/yusuf-soft/services/): Try a working sample of each service: online stores, company websites, booking, systems and automation, and website care, with starting prices in EGP.
+- [Design your own website in a minute, free](https://yusuf-mohamed0.github.io/yusuf-soft/try/): Type your business name, pick a colour and see a first version of your website on a computer and a phone. Free, no account.
+- [Check your website: ten questions, free](https://yusuf-mohamed0.github.io/yusuf-soft/check/): Ten questions that show what to fix first on the website you already have. Free, and you see the result straight away.
+- [Website and online store prices in Egypt](https://yusuf-mohamed0.github.io/yusuf-soft/quote/): See what your website costs in EGP straight away, with the time it takes. Company websites from EGP 45,000, online stores from EGP 70,000.
+- [How we build a website, in five steps](https://yusuf-mohamed0.github.io/yusuf-soft/approach/): Follow a made-up kitchen through our five stages, from first conversation to handover, and see what you receive at each.
+- [About Yusuf Soft, a software studio in Cairo](https://yusuf-mohamed0.github.io/yusuf-soft/about/): Yusuf Soft is a founder-led software studio in Cairo, started by software engineer Yusuf Mohamed. Ask him yourself.
+- [Website costs, timing and ownership: plain answers](https://yusuf-mohamed0.github.io/yusuf-soft/answers/): What a website or online store costs in Egypt, how long it takes, Shopify or WordPress, who owns it, and what happens after launch.
+
+## Prices
+
+- Company website: EGP 45,000 to 75,000, 2 to 4 weeks. Includes: design, phone and computer, contact form, basic search setup.
+- Online store: EGP 70,000 to 120,000, 3 to 5 weeks. Includes: Shopify or WooCommerce, products added, bag, checkout and delivery rules.
+- Booking or courses: EGP 75,000 to 130,000, 4 to 6 weeks. Includes: calendar, limited places, confirmations and a page to manage them.
+- System or automation: EGP 110,000 to 220,000, 4 to 8 weeks. Includes: one repeated task mapped, built, tested and handed to your team.
+- Monthly care: EGP 6,000 to 12,000 a month.
+- Extra, Arabic and English: EGP 15,000 to 25,000.
+- Extra, Card payments: EGP 10,000 to 18,000.
+- Extra, we write the words: EGP 12,000 to 22,000.
+- Extra, Move my old website: EGP 10,000 to 20,000.
+- Extra, Search and AI answers setup: EGP 15,000 to 26,000.
+- Extra, AI assistant: EGP 35,000 to 70,000.
+
+## Projects
+
+- [Flaunt Cosmetics](https://yusuf-mohamed0.github.io/yusuf-soft/work/flaunt/): Eye makeup. Shopify. One brand, two countries, two shops.
+- [Caravanserai](https://yusuf-mohamed0.github.io/yusuf-soft/work/caravanserai/): Handmade homeware. Shopify. A shop that thinks in rooms, not in shelves.
+- [LOAK](https://yusuf-mohamed0.github.io/yusuf-soft/work/loak/): Holistic design house. WordPress. A portfolio you browse by the kind of place.
+- [Boston Group](https://yusuf-mohamed0.github.io/yusuf-soft/work/bostongroup/): Pharma and veterinary group. WordPress. A lobby that sends you to the right company.
+- [Alamein](https://yusuf-mohamed0.github.io/yusuf-soft/work/alamein/): Outdoor furniture. Shopify. Pick a chair, then find the set it belongs to.
+- [Sakkary 1958](https://yusuf-mohamed0.github.io/yusuf-soft/work/sakkary1958/): Laser and CNC machines. Odoo. A machine catalogue that lives inside the company system.
+- [Digital Champions](https://yusuf-mohamed0.github.io/yusuf-soft/work/digitalchampions/): Social-first agency. WordPress. An agency site that behaves like a stage.
+- [Santi Peccatori](https://yusuf-mohamed0.github.io/yusuf-soft/work/santi/): House of perfumery. Shopify. A perfume house drawn in black, white and red.
+- [CXperts](https://yusuf-mohamed0.github.io/yusuf-soft/work/cxperts/): Customer service teams. Next.js. Explaining an invisible service with one drawing.
+- [Alma Cookware](https://yusuf-mohamed0.github.io/yusuf-soft/work/alma/): Pots and pans. Shopify. A cookware shop sorted by what the pan is made of.
+- [Skydive Pharaohs](https://yusuf-mohamed0.github.io/yusuf-soft/work/skydive-pharaohs/): Jump booking. HTML, CSS and JavaScript. A booking that feels like the jump.
+- [The Fredo Theory](https://yusuf-mohamed0.github.io/yusuf-soft/work/fredotheory/): Objects from recycled plastic. Shopify. Selling the idea and the vase together.
+- [CSOG](https://yusuf-mohamed0.github.io/yusuf-soft/work/csog/): Society of obstetricians and gynaecologists. Odoo. A medical society with its doors open.
+- [Hoffen](https://yusuf-mohamed0.github.io/yusuf-soft/work/hoffen/): Laboratory furniture. WordPress. For the engineer who has to choose the bench.
+- [Cadeau Fleur](https://yusuf-mohamed0.github.io/yusuf-soft/work/cadeau/): Flowers and gifts. Shopify. A flower shop for people who are already late.
+- [Edugistics](https://yusuf-mohamed0.github.io/yusuf-soft/work/edugistics/): School development. Odoo. From an empty plot to an open school.
+- [Boston Pharma](https://yusuf-mohamed0.github.io/yusuf-soft/work/bostonpharma/): Medicines and supplements. WordPress and WooCommerce. A medicine catalogue sorted by need.
+- [Celine & Erika](https://yusuf-mohamed0.github.io/yusuf-soft/work/celine/): Layered jewellery. Shopify. Jewellery sold the way it is worn.
+- [Maat](https://yusuf-mohamed0.github.io/yusuf-soft/work/maat/): Sneakers chosen by chance. Shopify. A shop where you cannot choose the colour.
+- [Earthowls](https://yusuf-mohamed0.github.io/yusuf-soft/work/earthowls/): Skin and body care. WordPress and WooCommerce. A skincare shelf you can almost smell.
+- [RazWays](https://yusuf-mohamed0.github.io/yusuf-soft/work/razways/): Wellness retreats. WordPress with its own theme. A retreat that starts before you pay.
+- [Traffic](https://yusuf-mohamed0.github.io/yusuf-soft/work/traffic/): Marketing agency. WordPress. A marketing agency with a podcast and a shop.
+- [Two Emms](https://yusuf-mohamed0.github.io/yusuf-soft/work/twoemms/): Architecture and interiors. WordPress. The founders are on the wall, not in the footer.
+- [Shada Homewear](https://yusuf-mohamed0.github.io/yusuf-soft/work/shada/): Loungewear. Shopify. A soft shop for soft clothes.
+- [FLEX](https://yusuf-mohamed0.github.io/yusuf-soft/work/flex/): Training for educators. WordPress. A course catalogue that feels like day one.
+- [Easycook](https://yusuf-mohamed0.github.io/yusuf-soft/work/easycook/): Everyday kitchenware. Shopify. A pan you can choose in three taps.
+- [Nouran A. Badawy](https://yusuf-mohamed0.github.io/yusuf-soft/work/nouran/): Fitness coach. WordPress. A coach, a clock and a limited number of places.
+- [CLD](https://yusuf-mohamed0.github.io/yusuf-soft/work/cld/): Everyday menswear. Shopify. A loud window and a quiet checkout.
+- [Fluid](https://yusuf-mohamed0.github.io/yusuf-soft/work/fluid/): Coffee bar, concept. HTML, CSS and JavaScript. A coffee bar that asks how you are.
+- [Ads reporting](https://yusuf-mohamed0.github.io/yusuf-soft/work/ads-reporting/): Reports that build themselves. Python, SQLite, Meta Marketing API. The office where nobody stays late.
+- [MyFinance](https://yusuf-mohamed0.github.io/yusuf-soft/work/myfinance/): A budget from bank messages. Python, HTML and JavaScript. A budget that reads your bank messages.
+
+## Contact
+
+- Email: yusufmoahmed42@gmail.com
+- Phone and WhatsApp: +201039191542
+- Book a call, Sunday to Thursday, 9 am to 6 pm Cairo time: https://yusuf-mohamed0.github.io/yusuf-soft/call/
+
+## Optional
+
+- [Everything in one file](https://yusuf-mohamed0.github.io/yusuf-soft/llms-full.txt)
+- [Privacy](https://yusuf-mohamed0.github.io/yusuf-soft/privacy/)

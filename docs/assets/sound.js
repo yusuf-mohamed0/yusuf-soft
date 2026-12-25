@@ -1,5 +1,5 @@
 // The studio's own music and press sounds (written in music.py). The music has three layers on one clock and the journey adds them one by one.
-// It begins softly with the visitor's first press, one button stops it, and the choice is remembered on this device.
+// It plays only for a visitor who presses the music button, one press stops it, and the choice is remembered on this device.
 (() => {
   const d = document, root = d.documentElement, base = new URL('sound/', d.currentScript.src).href, btns = [...d.querySelectorAll('[data-snd]')], AC = window.AudioContext || window.webkitAudioContext;
   const get = (s, k) => { try { return s.getItem(k); } catch { return null; } }, put = (s, k, v) => { try { s.setItem(k, v); } catch { /* storage is off */ } };
@@ -8,11 +8,12 @@
   const tuk = d.querySelector('[data-tuk]'); tuk?.addEventListener('click', () => { if (tuk.dataset.go || matchMedia('(prefers-reduced-motion:reduce)').matches) return; tuk.dataset.go = 1; const r = tuk.getBoundingClientRect(), out = -(r.right + 40), back = innerWidth - r.left + 40; tuk.animate([{ transform: 'none' }, { transform: 'translateX(26px)', offset: .09 }, { transform: `translateX(${out}px)`, offset: .52, easing: 'steps(1)' }, { transform: `translateX(${back}px)`, offset: .56, easing: 'cubic-bezier(.1,.7,.3,1)' }, { transform: 'none' }], { duration: 3600, easing: 'cubic-bezier(.5,0,.8,.6)' }).finished.finally(() => delete tuk.dataset.go); });
   const end = d.querySelector('.f-in'); if (end) new IntersectionObserver(([e]) => d.body.classList.toggle('atend', e.isIntersecting), { rootMargin: '0px 0px -90px' }).observe(end); // the footer already holds every way to reach us
   if (!AC || !btns.length) { btns.forEach(b => { b.hidden = true; }); return; }
-  let on = get(localStorage, 'ys-sound') !== 'off', ac, J, reel, onset = {}, master, tone, touch, layers, loading, last = 0, note = 0; const quiet = () => navigator.connection?.saveData;
+  let on = get(localStorage, 'ys-sound') === 'on', ac, J, reel, onset = {}, master, tone, touch, layers, loading, last = 0, note = 0; const quiet = () => navigator.connection?.saveData;
   const show = () => { const live = on && ac?.state === 'running'; btns.forEach(b => { b.setAttribute('aria-pressed', !!live); const w = b.querySelector('b'); if (w) w.textContent = live ? 'on' : 'off'; }); root.dataset.sound = live && layers?.[0] ? 'playing' : live ? 'loading' : 'off'; };
   const ramp = (p, v, s) => { const t = ac.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, s / 3); };
   // which layers belong to where the visitor is: [keys, walk, tune, how open the sound is]
-  const place = () => { const b = d.body.classList, room = d.querySelector('.room,.job'), step = [...d.querySelectorAll('.home .trip li')].findIndex(l => l.classList.contains('on')); if (b.contains('home')) return scrollY < innerHeight * .4 ? [1, 0, .5, 9000] : [[1, .55, .4, 9000], [1, 1, 0, 14000], [1, 1, 1, 16000], [1, .8, .5, 12000], [1, 1, 1, 18000]][Math.max(0, step)]; if (/\/work\/[^/]+\//.test(location.pathname)) return room && scrollY < innerHeight * 3 ? [1, .35, .9, 3200] : [1, .9, .8, 12000]; if (/\/(quote|start|privacy)\//.test(location.pathname)) return [.9, 0, .35, 6000]; return [1, 1, .85, 15000]; };
+  const HOME = { need: [1, .4, .8, 9000], work: [1, .9, .9, 13000], yours: [1, 1, 1, 16000], steps: [1, .8, .5, 11000], price: [1, 1, 1, 17000] };
+  const place = () => { const p = location.pathname; if (d.body.classList.contains('home')) return HOME[d.querySelector('.map [aria-current]')?.hash.slice(1)] || HOME.yours; if (/\/work\/[^/]+\//.test(p)) return d.querySelector('.room,.job') && scrollY < innerHeight * 2 ? [1, .4, .9, 4200] : [1, .9, .8, 12000]; return /\/(quote|start|call|privacy)\//.test(p) ? [.9, .3, .3, 6000] : [1, 1, .85, 14000]; };
   const mix = s => { if (!layers) return; const p = place(); layers.forEach((g, i) => { if (g) ramp(g.gain, p[i], s); }); ramp(tone.frequency, p[3], s); };
   const got = {}, grab = f => got[f] ||= fetch(base + f).then(r => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); }).catch(e => { delete got[f]; throw e; });
   // the first layer and the presses are fetched while the page rests, so the first press is answered at once
