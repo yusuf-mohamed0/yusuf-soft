@@ -44,7 +44,8 @@ if (fx) {
     b.addEventListener('click', async () => {
       const top = b.getBoundingClientRect().top; rows.forEach(r => { r.classList.toggle('on', r === li); r.querySelector('h3 button').setAttribute('aria-expanded', r === li); });
       scrollBy({ top: b.getBoundingClientRect().top - top, behavior: 'instant' });                 // the row they pressed stays under their finger
-      const low = li.getBoundingClientRect().bottom - innerHeight + 90; if (low > 0) scrollBy({ top: low, behavior: calm ? 'instant' : 'smooth' });
+      const w = fx.querySelector('.win').getBoundingClientRect(), low = Math.max(li.getBoundingClientRect().bottom - innerHeight + 90, Math.min(w.bottom - innerHeight + 24, w.top - 96));   // the row, and as much of its photo as the screen can hold
+      if (low > 0) scrollBy({ top: low, behavior: calm ? 'instant' : 'smooth' });
       const me = ++turn, old = shot.querySelector('img'), im = new Image(1120, 700); im.src = b.dataset.src; im.alt = b.textContent; at.textContent = b.dataset.at; try { await im.decode(); } catch { /* show it when it arrives */ } if (me !== turn) return;
       [...shot.children].slice(0, -1).forEach(x => x.remove()); shot.append(im); const done = () => { if (im.isConnected) while (shot.firstElementChild !== im) shot.firstElementChild.remove(); };
       if (calm) done(); else im.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0)' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.then(done, done); });

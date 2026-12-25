@@ -4,12 +4,11 @@ export const site = {
   url: 'https://yusuf-mohamed0.github.io/yusuf-soft/',
   linkedin: 'https://www.linkedin.com/in/yusuf-mohamed0',
   github: 'https://github.com/yusuf-mohamed0',
-  // Shown in the footer and the closing section, and used by "Send by email" and "Send on WhatsApp" on the start page.
+  // Shown in the footer and the closing section, and the one way to write to us.
   email: 'yusufmoahmed42@gmail.com',
-  whatsapp: '201039191542', // digits only, with country code
-  // The booking server in the owner's Google account (backend/booking/README.md). Empty: a call is asked for on WhatsApp instead.
+  phone: '201039191542', // digits only, with country code. Shown as a number; people write to us by email
+  // The booking server in the owner's Google account (backend/booking/README.md). Empty: a call is asked for by email instead.
   booking: '',
-  signal: 'https://signal.me/#p/+201039191542', // works once this number is registered on Signal
 };
 
 // The second music (src/music.py): recorded guitar, piano and double bass. false takes every sound off the site.

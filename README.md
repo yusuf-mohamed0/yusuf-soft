@@ -33,7 +33,7 @@ Every project is a building the visitor can walk into. To add one, put its scree
 | The street | walks past the projects from morning to night, then builds on the empty plot | `street.mjs`, `street.js` |
 | A project | goes through the site as its customer, one scene at a time | `pages.mjs`, `demos.js` |
 | Inside a project | browses the client's website without leaving ours, plays "find it", collects ideas in a bag | `tour.mjs`, `tour.js`, `bag.js` |
-| Get a price | builds an estimate and sends it by WhatsApp, Signal or email, or saves it as PDF | `quote.mjs`, `quote.js`, `prices.mjs` |
+| Get a price | builds an estimate and sends it by email, or saves it as a picture or PDF | `quote.mjs`, `quote.js`, `prices.mjs` |
 | Try your site | sees a first version with their name, kind, colour and language, and can share the link | `maker.js` |
 | Services | uses a small working sample of each service | `pages.mjs`, `demos.js` |
 | Check your site | answers ten questions and leaves with a list in order of urgency | `pages.mjs`, `demos.js` |
@@ -72,7 +72,7 @@ Studio data stays in the browser it was typed into. Use **احفظ نسخة** to
 
 ## Contact details
 
-`site.email`, `site.whatsapp` and `site.signal` in `src/content.mjs` are used in the footer, the closing sections and the start page. If the number changes, also change the readable version in the footer in `src/build.mjs`.
+`site.email` and `site.phone` in `src/content.mjs` are used in the footer, the closing sections and the start page. If the number changes, also change the readable version in the footer in `src/build.mjs`.
 
 ## Credits
 

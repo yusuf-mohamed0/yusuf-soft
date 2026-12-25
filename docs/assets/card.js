@@ -1,4 +1,4 @@
-// The estimate as a picture, drawn on the visitor's own device, so it can be sent on WhatsApp in full colour.
+// The estimate as a picture, drawn on the visitor's own device, so it can be shared in full colour.
 async function ysCard(o, base) {
   const W = 1080, P = 64, INK = '#141212', SUN = '#FDBE14', c = document.createElement('canvas'), x = c.getContext('2d'), img = u => new Promise((r, no) => { const i = new Image(); i.onload = () => r(i); i.onerror = no; i.src = base + u; });
   await Promise.all([400, 600, 800].map(w => document.fonts.load(`${w} 40px Archivo`))); const [logo, man] = await Promise.all([img('mail/logo.png'), img('cast/hello.webp')]);

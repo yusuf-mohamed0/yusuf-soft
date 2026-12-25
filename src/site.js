@@ -20,11 +20,11 @@
   const ar = form.dataset.lang === 'ar', T = ar ? {
     need: 'المطلوب', problem: 'المشكلة', success: 'علامة النجاح', langs: 'اللغات', when: 'الموعد', budget: 'الميزانية', name: 'الاسم', company: 'الشركة', contact: 'للتواصل', code: 'رمز مرجعي لفريقنا',
     empty: 'ابدأ بالإجابة وسيظهر الملخّص هنا.', eneed: 'اختر خدمة واحدة على الأقل، أو «لست متأكدًا بعد».', eproblem: 'اكتب جملة على الأقل عما لا يعمل.', ename: 'اكتب اسمك.', econtact: 'اكتب بريدًا إلكترونيًا أو رقم هاتف صحيحًا.',
-    fix: 'أكمل الحقول المحددة ثم انسخ الملخّص.', done: 'نُسخ الملخّص.', fail: 'تعذّر النسخ تلقائيًا. حدّدنا النص، انسخه من لوحة المفاتيح.', li: 'أرسله عبر LinkedIn', em: 'أرسله بالبريد', wa: 'أرسله عبر واتساب', sub: 'ملخّص مشروع'
+    fix: 'أكمل الحقول المحددة ثم انسخ الملخّص.', done: 'نُسخ الملخّص.', fail: 'تعذّر النسخ تلقائيًا. حدّدنا النص، انسخه من لوحة المفاتيح.', em: 'أرسله بالبريد', sub: 'ملخّص مشروع'
   } : {
     need: 'Needs', problem: 'Problem', success: 'Sign of success', langs: 'Languages', when: 'Timing', budget: 'Budget', name: 'Name', company: 'Company', contact: 'Reply to', code: 'Reference code for our team',
     empty: 'Start answering and your brief appears here.', eneed: 'Choose at least one service, or “Not sure yet”.', eproblem: 'Write at least a sentence about what is not working.', ename: 'Enter your name.', econtact: 'Enter a valid email address or phone number.',
-    fix: 'Complete the marked fields, then copy the brief.', done: 'Brief copied.', fail: 'Your browser blocked copying. The text is selected, so copy it from the keyboard.', li: 'Send on LinkedIn', em: 'Send by email', wa: 'Send on WhatsApp', sub: 'Project brief'
+    fix: 'Complete the marked fields, then copy the brief.', done: 'Brief copied.', fail: 'Your browser blocked copying. The text is selected, so copy it from the keyboard.', em: 'Send by email', sub: 'Project brief'
   };
   const out = $('#out'), said = $('#said'), send = $('#send'), v = id => $('#' + id).value.trim();
   const picked = () => [...form.querySelectorAll('[name=need]:checked')];
@@ -54,9 +54,21 @@
     try { await navigator.clipboard.writeText(body); said.textContent = T.done; }
     catch { out.textContent = body; getSelection().selectAllChildren(out); said.textContent = T.fail; }
     const box = send.querySelector('.acts'); box.textContent = '';
-    const add = (label, href) => { const a = d.createElement('a'); a.className = 'link dark'; a.href = href; a.textContent = label; a.target = '_blank'; a.rel = 'noopener'; box.append(a); };
-    if (form.dataset.wa) add(T.wa, `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(body.replace(/^(?!http)([A-Z][^:\n]{1,40}):/gm, '*$1:*'))}`);
+    const add = (label, href) => { const a = d.createElement('a'); a.className = 'btn'; a.href = href; a.textContent = label; box.append(a); };
     if (form.dataset.email) add(T.em, `mailto:${form.dataset.email}?subject=${encodeURIComponent(T.sub + ' ' + v('name'))}&body=${encodeURIComponent(body)}`);
-    add(T.li, 'https://www.linkedin.com/in/yusuf-mohamed0'); send.hidden = false;
+    send.hidden = false;
+  });
+})();
+
+// Email links. Many computers have no mail program, so a small note offers Gmail or the address itself; nobody is left with a button that does nothing.
+(() => {
+  const d = document; let box;
+  d.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href^="mailto:"]'); if (!a) return; setTimeout(() => {
+      if (e.defaultPrevented) return; const u = new URL(a.href), q = u.search, to = decodeURIComponent(u.pathname), P = new URLSearchParams(q.replace(/\+/g, '%2B')), g = new URLSearchParams({ view: 'cm', fs: '1', to, su: P.get('subject') || '', body: P.get('body') || '' });
+      if (!box) { box = d.createElement('div'); box.className = 'mailn'; box.setAttribute('role', 'status'); d.body.append(box); }
+      const el = (t, x) => { const n = d.createElement(t); n.textContent = x; return n; }, m = el('a', 'Open Gmail'), c = el('button', 'Copy the address'), x = el('button', 'Close'); m.href = 'https://mail.google.com/mail/?' + g; m.target = '_blank'; m.rel = 'noopener'; c.type = x.type = 'button';
+      c.onclick = () => navigator.clipboard?.writeText(to).then(() => { c.textContent = 'Copied'; }, () => { c.textContent = to; }); x.onclick = () => { box.hidden = true; }; const p = el('p', 'Your email program should be open now. If it is not:'), r = el('div', ''); r.append(m, c, x); box.replaceChildren(p, r); box.hidden = false;
+    }, 0);
   });
 })();
