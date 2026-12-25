@@ -12,7 +12,7 @@ function plan() {
   const N = D[need || 'any'], name = f.n.value.trim(), been = read('ys-been', []), bag = read('ys-bag', []), seen = (Array.isArray(been) ? been : []).map(i => D.names[i]).filter(Boolean).slice(-5), want = (Array.isArray(bag) ? bag : []).map(x => x?.x).filter(x => typeof x === 'string').slice(0, 12), egp = `EGP ${N.price.toLocaleString('en')}${N.month ? ' a month' : ''}`, time = N.weeks ? `${N.weeks[0]} to ${N.weeks[1]} weeks` : '';
   if (need) put('need', N.name); if (name) put('name', name); put('seen', seen.join(', ')); put('want', want.join(', ')); put('price', egp); put('time', time);
   text = ['Hello Yusuf, this is my plan from your website.', need && `I need: ${N.name}`, name && `Name: ${name}`, seen.length && `Projects I opened: ${seen.join(', ')}`, want.length && `Things I want: ${want.join(', ')}`, need && `Price starts at: ${egp}`, time && `Time: ${time}`].filter(Boolean).join('\n');
-  $('.plan').dataset.text = text; $('[data-send]').href = `https://wa.me/${D.wa}?text=${encodeURIComponent(text)}`; const q = $('[data-full]'); q.href = q.href.split('?')[0] + (need && need !== 'care' ? `?k=${need}` : ''); q.hidden = need === 'care';
+  $('.plan').dataset.text = text; $('[data-send]').href = `https://wa.me/${D.wa}?text=${encodeURIComponent(text.replace(/^(?!http)([A-Z][^:\n]{1,40}):/gm, '*$1:*'))}`; const q = $('[data-full]'); q.href = q.href.split('?')[0] + (need && need !== 'care' ? `?k=${need}` : ''); q.hidden = need === 'care';
 }
 const choose = (k, first) => {
   need = k; const N = D[k || 'any']; pickd.forEach(a => a.dataset.need === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
