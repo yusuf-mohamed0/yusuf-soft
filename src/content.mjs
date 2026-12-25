@@ -7,9 +7,13 @@ export const site = {
   // Shown in the footer and the closing section, and used by "Send by email" and "Send on WhatsApp" on the start page.
   email: 'yusufmoahmed42@gmail.com',
   whatsapp: '201039191542', // digits only, with country code
+  // The booking server in the owner's Google account (backend/booking/README.md). Empty: a call is asked for on WhatsApp instead.
+  booking: '',
   signal: 'https://signal.me/#p/+201039191542', // works once this number is registered on Signal
 };
 
+// The first music was rejected by the owner on 2026-12-25. Turn this on only when the new recording is ready.
+export const MUSIC = false;
 export const nav = [
   ['services/', ['Services', 'خدماتنا']],
   ['work/', ['Our work', 'شارع أعمالنا']],
@@ -72,3 +76,6 @@ export const steps = [
   { id: 'check', art: 'face', name: ['Check', 'نفحص'], body: ['We test every page and flow on phone and desktop, by keyboard, in every language you asked for, and with wrong input.', 'نختبر كل صفحة ومسار على الهاتف والكمبيوتر وبلوحة المفاتيح وبكل لغة طلبتها ومع المدخلات الخاطئة.'], out: ['A completed checklist', 'قائمة فحص مكتملة'] },
   { id: 'handover', art: 'rocket', name: ['Hand over', 'نسلّم'], body: ['The code, accounts and written guides move to you. After final payment it is yours, and another developer could take it from there.', 'ينتقل إليك الكود والحسابات والأدلة المكتوبة. بعد السداد النهائي يصبح ملكك ويستطيع أي مطوّر آخر أن يكمل منه.'], out: ['Everything in your name', 'كل شيء باسمك'] },
 ];
+
+// "Send it to Yusuf": saved on our own server and mailed to both sides. Hidden until site.booking is filled in.
+export const keepForm = (page, from) => `<form class="keepf" data-keep="${page}" data-from="${from}" data-api="${site.booking}" novalidate hidden><p><b>Or leave it with Yusuf.</b> He answers by email, and you get a copy.</p><label>Your name<input name="name" type="text" maxlength="80" autocomplete="name"></label><label>Your email<input name="email" type="email" maxlength="120" autocomplete="email" required></label><input class="trap" name="trap" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">Send it to Yusuf</button><p role="status"></p></form>`;

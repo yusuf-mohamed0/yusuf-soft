@@ -108,7 +108,7 @@ main{position:relative}.head,.start .head{margin-top:-104px;padding-top:calc(104
 /* brief */
 .brief{display:grid;grid-template-columns:7fr 5fr;gap:clamp(36px,6vw,96px);padding-block:clamp(48px,6vw,96px) var(--gap);align-items:start}
 .field{border:0;padding:0;margin-bottom:34px;min-width:0}.field label,legend{font-weight:700;font-size:20px;display:block;padding:0}.hint{color:var(--soft)}
-input[type=text],textarea,select{width:100%;margin-top:10px;font:inherit;color:inherit;padding:13px 14px;border:2px solid #827C74;border-radius:4px;background:#fff}textarea{resize:vertical}select{min-height:56px}
+input:is([type=text],[type=email],[type=tel]),textarea,select{width:100%;margin-top:10px;font:inherit;color:inherit;padding:13px 14px;border:2px solid #827C74;border-radius:4px;background:#fff}textarea{resize:vertical}select{min-height:56px}
 [aria-invalid=true]{border-color:#B3240F!important}.err{color:#B3240F;font-weight:650;margin-top:8px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .picks{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.picks label{font-size:17px;font-weight:600;position:relative;cursor:pointer}.picks input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}.picks span{display:block;padding:11px 18px;border:2px solid #827C74;border-radius:4px}.picks input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.picks input:focus-visible+span{outline:3px solid var(--sun);outline-offset:3px}

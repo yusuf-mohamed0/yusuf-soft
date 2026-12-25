@@ -14,7 +14,7 @@ const SV = {
   systems: { ask: 'We copy numbers all week.', room: 'night', who: 'automation', tone: 'deep', say: 'Put your own numbers in. It may sting.' },
   care: { ask: 'It broke on Friday. We heard on Monday.', room: 'industry', who: 'check', tone: 'white', say: 'Go on, break something.' },
 };
-export const careDemo = h => `<div class="dm dm-care" data-dm="care"><div class="pane"><p class="pt">Break this website</p><div class="brk">${[['form', 'Stop the contact form'], ['slow', 'Upload a giant photo'], ['cert', 'Let the certificate expire'], ['old', 'Forget the backup']].map(([k, n]) => `<button type="button" data-brk="${k}">${n}</button>`).join('')}</div><a class="link" href="${h.to('check/')}">Check my own website</a></div><div class="pane dark"><p class="pt">What we do about it</p><ol class="feed" aria-live="polite"><li>All quiet. Nothing is broken yet.</li></ol></div></div>`;
+import { careDemo } from './samples.mjs'; export { careDemo };
 export function servicesPage(h, DEMO, FAQ) {
   const price = id => { const k = KINDS.find(x => x.id === id) || CARE; return `<p class="tag"><span>From</span> <b>EGP ${money(k.price[0])}</b> <span>${k.weeks ? `${k.weeks[0]} to ${k.weeks[1]} weeks` : 'a month'}</span></p>`; };
   return `<section class="mad"><div class="wrap"><div class="mad-t"><h1>What do you want to fix?</h1><p class="big">Pick the sentence that sounds like you. Each service has a sample you can use right here.</p></div>${h.cast('ai', 'mad-w', '', true)}<ul class="mad-l">${services.map(s => `<li><a href="#${s.id}">${pic(h, ICONS[s.id], '', false)}<strong>${SV[s.id].ask}</strong><span>${en(s.name)}</span></a></li>`).join('')}</ul></div></section>

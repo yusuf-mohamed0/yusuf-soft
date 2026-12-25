@@ -1,0 +1,81 @@
+// The website a visitor designs for themselves. Seven kinds of business, seven different designs, and every one of them works.
+// render() draws it, alive() runs it. Looks are in sites.css, photographs come from src/photos.py. Used on the home page, the try page, the street and the project pages.
+export const TYPES = {
+  shop: { n: ['A shop', 'متجر'], c: '#B4552D', s: 0, h: 'Made slowly, delivered quickly.', p: 'Vases, bowls and lamps for the room you actually live in.', cta: 'Shop the collection', nav: ['Shop', 'Our makers', 'Visit us'], t: 'New on the shelf', items: [['Olive vase', 850], ['Cobalt bowl', 620], ['Pleated lamp', 1900], ['Palm basket', 740]] },
+  clinic: { n: ['A clinic', 'عيادة'], c: '#17594A', s: 0, h: 'See the right doctor this week.', p: 'Choose who, choose when, and it is booked. No calls, no waiting on hold.', cta: 'Book a visit', nav: ['Doctors', 'Clinics', 'Insurance'], t: 'Who would you like to see?', items: [['Dr Salma', 'Dentist'], ['Dr Hany', 'Heart'], ['Dr Nour', 'Children']] },
+  school: { n: ['A school or courses', 'مدرسة أو دورات'], c: '#1F4FD8', s: 0, h: 'The next class starts Saturday.', p: 'Small groups, clear levels and a certificate when you finish.', cta: 'Choose a course', nav: ['Courses', 'Teachers', 'Free lesson'], t: 'Open courses', items: [['English, level 1', 12, 7], ['Drawing', 8, 6], ['First robot', 10, 4]] },
+  food: { n: ['A restaurant or café', 'مطعم أو كافيه'], c: '#E0912B', s: 2, h: 'The table is ready.', p: 'Charcoal grill, warm bread and salads made when you order.', cta: 'See the menu', nav: ['Menu', 'Book a table', 'Find us'], t: 'Tonight on the fire', items: [['Whole sea bass', 320, 'Lemon, cumin, charcoal'], ['Mezze for two', 210, 'Tahini, hummus, baba ghanoush'], ['Mint lemonade', 60, 'Crushed ice, fresh mint'], ['Kunafa', 140, 'Pistachio, warm syrup']] },
+  interior: { n: ['A design studio', 'استوديو تصميم'], c: '#6E6A3C', s: 0, h: 'From the first line to the last lamp.', p: 'Homes, offices and cafés. Drag the handle to watch the sketch become the room.', cta: 'See the rooms', nav: ['Rooms', 'Studio', 'Contact'], t: 'Recent rooms', items: [['Garden flat', 'Home'], ['Quiet office', 'Office'], ['Corner café', 'Café']] },
+  company: { n: ['A company or factory', 'شركة أو مصنع'], c: '#F26A1B', s: 2, h: 'Parts that fit the first time.', p: 'Machining, sheet metal and repair under one roof. Get a first price now, before you call.', cta: 'Get a price', nav: ['What we make', 'Machines', 'Quality'], t: 'What we make', items: [['Machined parts', 'From one piece'], ['Sheet metal', 'Up to 6 mm'], ['Motor repair', 'At your site']] },
+  trip: { n: ['Travel or events', 'سفر أو فعاليات'], c: '#0E6E83', s: 0, h: 'Out before the wind, back by sunset.', p: 'Day boats, reef stops and lunch on an island with nobody on it.', cta: 'Pick a day', nav: ['Trips', 'The boat', 'Questions'], t: 'Three ways to spend a day', items: [['Reef day', 1900, 6], ['Sunset sail', 1200, 4], ['Island lunch', 2300, 9]] },
+};
+export const COLORS = ['#17594A', '#B4552D', '#FDBE14', '#1F4FD8', '#6B2D5C', '#141212', '#E8A0A8'];
+export const fresh = (t = 'shop') => ({ n: '', t, c: TYPES[t].c, s: TYPES[t].s, wa: 1, bk: 0, of: 1 });
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), egp = n => `EGP ${Math.round(n).toLocaleString('en')}`;
+const lum = h => { const v = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+export const inkOn = h => { const L = lum(h); return 1.05 / (L + .05) > (L + .05) / .0565 ? '#fff' : '#141212'; };
+export const pack = s => new URLSearchParams(Object.entries(s).map(([k, v]) => [k, String(v)])).toString();
+export const unpack = q => { const p = new URLSearchParams(q), s = fresh(Object.hasOwn(TYPES, p.get('t') ?? '') ? p.get('t') : 'shop'); if (p.has('n')) s.n = p.get('n').slice(0, 40); if (/^#[0-9a-f]{6}$/i.test(p.get('c') ?? '')) s.c = p.get('c'); if (/^[012]$/.test(p.get('s') ?? '')) s.s = +p.get('s'); for (const k of ['wa', 'bk', 'of']) if (/^[01]$/.test(p.get(k) ?? '')) s[k] = +p.get(k); return s; };
+export const DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
+
+const im = (b, n, w = 640, h = 800, cls = '') => `<img class="${cls}" src="${b}${n}.webp" alt="" width="${w}" height="${h}" decoding="async">`;
+const days = (full = 2) => `<div class="m-days">${DAYS.map((d, i) => `<button type="button" data-day${i === full ? ' disabled' : ''}>${d}<small>${i === full ? 'Full' : 'Open'}</small></button>`).join('')}</div>`;
+const buy = (i, [n, p], w = 'Add to bag') => `<button type="button" data-add data-n="${n}" data-p="${p}" data-i="${i}">${w}<span class="sr"> ${n}</span></button>`;
+const BODY = {
+  shop: (T, b) => `<div class="m-hero">${im(b, 'shop-0', 1200, 821)}<div class="m-say"><p class="m-h">${T.h}</p><p class="m-p">${T.p}</p><button type="button" class="m-btn" data-to>${T.cta}</button></div><div class="m-spot"><i></i><b>${T.items[0][0]}</b><span>${egp(T.items[0][1])}</span></div></div>
+<div class="m-sec"><div class="m-hd"><p class="m-t">${T.t}</p><span>Pay when it arrives</span></div><div class="m-row4">${T.items.map((x, i) => `<div class="m-it"><div>${im(b, 'shop-' + (i + 1))}${buy(i + 1, x)}</div><b>${x[0]}</b><span>${egp(x[1])}</span></div>`).join('')}</div></div>
+<div class="m-line"><p>Every piece is signed by the person who made it.</p></div>`,
+  food: (T, b) => `<div class="m-hero">${im(b, 'food-0', 1200, 821)}<div class="m-say"><p class="m-h">${T.h}</p><p class="m-p">${T.p}</p><button type="button" class="m-btn" data-to>${T.cta}</button></div></div>
+<div class="m-sec m-menu"><div class="m-plate">${T.items.map((x, i) => im(b, 'food-' + (i + 1), 640, 640, i ? '' : 'on')).join('')}</div><div><p class="m-t">${T.t}</p><ul>${T.items.map((x, i) => `<li data-dish="${i}"${i ? '' : ' class="on"'}><p><b>${x[0]}</b><i></i><span>${x[1]}</span></p><small>${x[2]}</small>${buy(i + 1, x, 'Add')}</li>`).join('')}</ul></div></div>`,
+  clinic: (T, b) => `<div class="m-hero"><div class="m-say"><p class="m-h">${T.h}</p><p class="m-p">${T.p}</p></div>${im(b, 'clinic-0', 1200, 821)}<div class="m-card" data-visit><p class="m-t">${T.t}</p><div class="m-docs">${T.items.map(([n, k], i) => `<button type="button" data-doc="${n}"${i ? '' : ' class="on"'}>${im(b, 'clinic-' + (i + 1))}<b>${n}</b><span>${k}</span></button>`).join('')}</div>${days()}<div class="m-times">${['10:00', '12:30', '5:30', '7:00'].map(x => `<button type="button" data-time>${x}</button>`).join('')}</div><button type="button" class="m-btn" data-book disabled>Choose a day and a time</button></div></div>
+<div class="m-sec m-trust"><p><b>1</b>Choose a doctor</p><p><b>2</b>Pick a time that is really free</p><p><b>3</b>Get a reminder the day before</p></div>`,
+  school: (T, b) => `<div class="m-hero"><div class="m-say"><p class="m-h">${T.h}</p><p class="m-p">${T.p}</p><button type="button" class="m-btn" data-to>${T.cta}</button></div><div class="m-bl">${im(b, 'school-0', 1200, 821)}${im(b, 'school-2', 640, 640)}${im(b, 'school-3', 640, 640)}</div></div>
+<div class="m-sec"><p class="m-t">${T.t}</p><div class="m-crs">${T.items.map(([n, all, took], i) => `<div class="m-c c${i}">${im(b, 'school-' + (i + 1), 640, 640)}<b>${n}</b><div class="m-seats" aria-hidden="true">${Array.from({ length: all }, (_, k) => `<i${k < took ? ' class="x"' : ''}></i>`).join('')}</div><p data-left>${all - took} seats left</p><button type="button" data-seat>Save my seat</button></div>`).join('')}</div></div>`,
+  interior: (T, b) => `<div class="m-hero" style="--at:46%"><div class="m-ba">${im(b, 'interior-0', 1200, 821)}${im(b, 'interior-s', 1200, 821, 'sk')}<input type="range" min="2" max="98" value="46" data-ba aria-label="From sketch to room"><i></i></div><div class="m-say"><p class="m-h">${T.h}</p><p class="m-p">${T.p}</p></div></div>
+<div class="m-sec"><p class="m-t">${T.t}</p><div class="m-rooms">${T.items.map(([n, k], i) => `<div class="m-r">${im(b, 'interior-' + (i + 1))}<b>${n}</b><span>${k}</span></div>`).join('')}</div></div>`,
+  company: (T, b) => `<div class="m-hero">${im(b, 'company-0', 1200, 821)}<div class="m-say"><p class="m-h">${T.h}</p><p class="m-p">${T.p}</p></div><div class="m-card" data-calc><p class="m-t">First price</p><div class="m-seg">${[['Steel', 1], ['Aluminium', 1.35], ['Brass', 1.9]].map(([n, k], i) => `<button type="button" data-mat="${k}"${i ? '' : ' class="on"'}>${n}</button>`).join('')}</div><label>Pieces <output>50</output><input type="range" min="1" max="500" value="50" data-qty></label><p class="m-sum"><b data-sum></b><span data-each></span></p><button type="button" class="m-btn" data-ask>Send this to sales</button></div></div>
+<div class="m-sec"><p class="m-t">${T.t}</p><div class="m-cap">${T.items.map(([n, k], i) => `<div>${im(b, 'company-' + (i + 1), 640, 640)}<p><b>${n}</b><span>${k}</span></p></div>`).join('')}</div></div>`,
+  trip: (T, b) => `<div class="m-hero">${im(b, 'trip-0', 1200, 821)}<div class="m-say"><p class="m-h">${T.h}</p><p class="m-p">${T.p}</p></div></div>
+<div class="m-pass" data-trip><div class="m-pick">${T.items.map(([n, p, l], i) => `<button type="button" data-tour="${p}" data-l="${l}"${i ? '' : ' class="on"'}>${n}<small>${l} places left</small></button>`).join('')}</div>${days(3)}<div class="m-who"><button type="button" data-ppl="-1" aria-label="One less">−</button><output>2</output><button type="button" data-ppl="1" aria-label="One more">+</button><span>people</span></div><button type="button" class="m-btn" data-sail></button></div>
+<div class="m-sec"><p class="m-t">${T.t}</p><div class="m-rooms">${T.items.map(([n, p], i) => `<div class="m-r">${im(b, 'trip-' + (i + 1))}<b>${n}</b><span>${egp(p)} a person</span></div>`).join('')}</div></div>`,
+};
+export function render(s, base) {
+  const T = TYPES[s.t], name = esc(s.n || 'Your name here'), bag = s.t === 'shop' || s.t === 'food';
+  return `<div class="site t-${s.t} s${s.s}" lang="en" dir="ltr" style="--k:${s.c};--on:${inkOn(s.c)}">
+${s.of ? `<p class="m-of">${bag ? 'Free delivery for the first ten orders this week' : 'Your first consultation is free this month'}</p>` : ''}
+<div class="m-top"><b data-nm>${name}</b><span class="m-nav">${T.nav.map(n => `<span>${n}</span>`).join('')}</span><span class="m-end">${bag ? `<button type="button" class="m-bag" data-open>${s.t === 'food' ? 'Order' : 'Bag'} <i data-bag>0</i></button>` : ''}</span></div>
+${BODY[s.t](T, base)}
+${s.bk && !['clinic', 'trip'].includes(s.t) ? `<div class="m-sec m-book"><p class="m-t">Come and see us</p>${days()}<p class="m-ok" data-ok></p></div>` : ''}
+<div class="m-foot"><b data-nm>${name}</b><span>Cairo</span></div>
+${s.wa ? '<span class="m-wa">WhatsApp us</span>' : ''}${bag ? `<div class="m-draw" data-draw inert><div><p class="m-t">Your ${s.t === 'food' ? 'order' : 'bag'}</p><button type="button" data-shut aria-label="Close">×</button></div><ul></ul><p class="m-sum"><span>Total</span><b></b></p><button type="button" class="m-btn" data-pay>Pay on delivery</button></div>` : ''}</div>`;
+}
+// Draws again only when the design changes. While a name is being typed, only the name changes, so nothing jumps.
+export const put = (frame, s, base) => { const key = JSON.stringify({ ...s, n: '' }); if (frame.dataset.key === key && frame.firstElementChild) { frame.querySelectorAll('[data-nm]').forEach(e => { e.textContent = s.n || 'Your name here'; }); return; } frame.dataset.key = key; frame.innerHTML = render(s, base); frame.scrollTop = 0; settle(frame.firstElementChild); };
+const settle = site => {   // sums and labels that depend on what is chosen
+  const q = x => site.querySelector(x), calc = q('[data-calc]'), trip = q('[data-trip]'), visit = q('[data-visit]'), day = q('[data-day].on')?.firstChild.textContent;
+  if (calc) { const n = +calc.querySelector('[data-qty]').value, each = 180 * calc.querySelector('[data-mat].on').dataset.mat * (.45 + .55 / Math.sqrt(n)); calc.querySelector('output').textContent = n; q('[data-sum]').textContent = egp(Math.round(each * n / 10) * 10); q('[data-each]').textContent = `${egp(each)} each`; }
+  if (trip) { const t = trip.querySelector('[data-tour].on'), o = trip.querySelector('output'), n = Math.min(+t.dataset.l, Math.max(1, +o.textContent)); o.textContent = n; trip.querySelector('[data-sail]').textContent = trip.dataset.done ? 'See you on deck' : `${day ? `Book ${day}` : 'Book'}, ${egp(t.dataset.tour * n)}`; }
+  if (visit) { const at = q('[data-time].on')?.textContent, who = q('[data-doc].on').dataset.doc, b = q('[data-book]'); b.disabled = !(day && at); b.textContent = visit.dataset.done ? `Booked: ${who}, ${day} ${at}` : day && at ? `Book ${who}, ${day} ${at}` : 'Choose a day and a time'; }
+};
+const only = (site, sel, b) => site.querySelectorAll(sel).forEach(x => x.classList.toggle('on', x === b));
+export const alive = el => {
+  el.addEventListener('click', e => {
+    const b = e.target.closest('button'), site = e.target.closest('.site'); if (!b || !site || !el.contains(site)) return; const D = b.dataset, draw = site.querySelector('[data-draw]');
+    const show = on => { draw.classList.toggle('on', on); draw.inert = !on; };
+    if ('add' in D) { const li = draw.querySelector(`[data-i="${D.i}"]`) || Object.assign(document.createElement('li'), { innerHTML: `<img src="${b.closest('.m-it,.m-menu').querySelector(site.matches('.t-food') ? `.m-plate img:nth-child(${D.i})` : 'img').src}" alt="" width="64" height="64"><b>${D.n}</b><span></span>` }); li.dataset.i = D.i; li.dataset.p = D.p; li.dataset.q = +(li.dataset.q || 0) + 1; li.lastChild.textContent = `${li.dataset.q} × ${egp(D.p)}`; draw.querySelector('ul').append(li); const all = [...draw.querySelectorAll('li')]; site.querySelector('[data-bag]').textContent = all.reduce((a, x) => a + +x.dataset.q, 0); draw.querySelector('.m-sum b').textContent = egp(all.reduce((a, x) => a + x.dataset.q * x.dataset.p, 0)); draw.querySelector('[data-pay]').textContent = 'Pay on delivery'; show(true); }
+    if ('open' in D) show(true); if ('shut' in D) show(false);
+    if ('pay' in D && draw.querySelector('li')) { draw.querySelector('ul').textContent = ''; site.querySelector('[data-bag]').textContent = 0; draw.querySelector('.m-sum b').textContent = ''; b.textContent = 'Thank you. It is on its way.'; }
+    if ('to' in D) el.scrollTo({ top: site.querySelector('.m-sec').offsetTop * (parseFloat(site.style.zoom) || 1), behavior: 'smooth' });
+    if ('day' in D) { only(site, '[data-day]', b); const ok = site.querySelector('[data-ok]'); if (ok) ok.textContent = `See you on ${b.firstChild.textContent}.`; }
+    if ('time' in D) only(site, '[data-time]', b); if ('doc' in D) only(site, '[data-doc]', b); if ('mat' in D) only(site, '[data-mat]', b); if ('tour' in D) only(site, '[data-tour]', b);
+    const card = b.closest('[data-visit],[data-trip]'); if (card) { if ('book' in D || 'sail' in D) card.dataset.done = 1; else delete card.dataset.done; }
+    if ('ppl' in D) { const o = b.parentElement.querySelector('output'); o.textContent = +o.textContent + +D.ppl; }
+    if ('ask' in D) b.textContent = 'Sent. A person answers today.';
+    if ('seat' in D) { const c = b.closest('.m-c'), i = c.querySelector('i:not(.x)'); if (i && !b.classList.contains('done')) { i.className = 'x me'; c.querySelector('[data-left]').textContent = `${c.querySelectorAll('i:not(.x)').length} seats left`; b.classList.add('done'); b.textContent = 'Your seat is saved'; } }
+    settle(site);
+  });
+  el.addEventListener('input', e => { const i = e.target, site = i.closest('.site'); if (!site) return; e.stopPropagation(); if ('ba' in i.dataset) i.closest('.m-hero').style.setProperty('--at', i.value + '%'); settle(site); });
+  el.addEventListener('pointerover', e => { const li = e.target.closest('[data-dish]'); if (li) { const m = li.closest('.m-menu'); only(m, '[data-dish]', li); m.querySelectorAll('.m-plate img').forEach((x, i) => x.classList.toggle('on', i === +li.dataset.dish)); } });
+};
+// Fits a fixed-width page into its frame.
+export const fit = (frame, w) => { const f = () => { const p = frame.firstElementChild; if (p) { const n = typeof w === 'function' ? w() : w; p.style.width = n + 'px'; p.style.zoom = frame.clientWidth / n; } }; new ResizeObserver(f).observe(frame); return f; };

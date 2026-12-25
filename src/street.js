@@ -1,5 +1,5 @@
 // Walking the street. The page scrolls down, the street moves sideways, the day passes.
-import { inkOn, render, fresh, alive, fit, pack, TYPES } from './maker.js';
+import { inkOn, put, fresh, alive, fit, pack, TYPES } from './maker.js';
 const d = document, st = d.querySelector('.street'), rtl = d.documentElement.dir === 'rtl' ? -1 : 1, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (st) {
   const track = st.querySelector('.track'), view = st.querySelector('.view'), blds = [...st.querySelectorAll('.bld')], chips = [...st.querySelectorAll('[data-go]')], me = st.querySelector('.me'), line = st.querySelector('.line'), go = st.querySelector('.golink'), far = st.querySelector('.far'), sun = st.querySelector('.orb');
@@ -37,7 +37,7 @@ if (st) {
   const been = st.querySelector('.been'), seen = () => { let v = []; try { v = JSON.parse(localStorage.getItem('ys-been')) || []; } catch { /* storage is off */ } if (!Array.isArray(v)) v = []; blds.forEach(b => b.classList.toggle('seen', v.includes(b.dataset.id))); const ok = blds.filter(b => v.includes(b.dataset.id)).length, L = d.documentElement.lang, f = n => n.toLocaleString(L === 'ar' ? 'ar-EG' : 'en'); been.hidden = !ok; been.textContent = L === 'ar' ? `دخلت ${f(ok)} من ${f(blds.length)}` : `${ok} of ${blds.length} doors opened`; }; seen(); addEventListener('pageshow', seen);
   // The empty plot: type a name and the building goes up.
   const plot = st.querySelector('.plot'), ar = d.documentElement.lang === 'ar', f = plot.querySelector('form'), glass = plot.querySelector('.glass'), sign = plot.querySelector('.sign'), fr = fit(glass, 1000); alive(glass);
-  const build = () => { const s = { ...fresh(), l: ar ? 1 : 0, n: f.n.value.trim().slice(0, 40), t: Object.hasOwn(TYPES, f.t.value) ? f.t.value : 'shop', c: f.c.value }; const up = !!s.n; plot.classList.toggle('built', up); if (!up) return; sign.innerHTML = '<span></span>'; sign.firstChild.textContent = s.n; sign.firstChild.style.setProperty('--n', Math.max(9, s.n.length)); sign.style.background = s.c; sign.style.color = inkOn(s.c); glass.innerHTML = render(s, plot.dataset.base); fr(); f.querySelector('a').href = f.querySelector('a').href.split('#')[0] + '#' + pack(s); };
+  const build = () => { const s = { ...fresh(Object.hasOwn(TYPES, f.t.value) ? f.t.value : 'shop'), n: f.n.value.trim().slice(0, 40), c: f.c.value }; const up = !!s.n; plot.classList.toggle('built', up); if (!up) return; sign.innerHTML = '<span></span>'; sign.firstChild.textContent = s.n; sign.firstChild.style.setProperty('--n', Math.max(9, s.n.length)); sign.style.background = s.c; sign.style.color = inkOn(s.c); put(glass, s, plot.dataset.base); fr(); f.querySelector('a').href = f.querySelector('a').href.split('#')[0] + '#' + pack(s); };
   f.addEventListener('input', build); f.addEventListener('submit', e => { e.preventDefault(); if (f.n.value.trim()) location.href = f.querySelector('a').href; else f.n.focus(); }); build();
 }
 

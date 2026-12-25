@@ -1,5 +1,5 @@
 // Browsing a client's website inside our page: pages, screens, the live switch, the finding game, and the visitor's own name.
-import { fit, fresh, pack, render, alive, TYPES } from './maker.js';
+import { fit, fresh, pack, put, alive, TYPES } from './maker.js';
 const d = document, sec = d.querySelector('.visit'), $ = (s, r = sec) => r.querySelector(s), $$ = (s, r = sec) => [...r.querySelectorAll(s)];
 if (sec) {
   const D = JSON.parse($('.tdata').textContent), scr = $('.scr'), note = $('.vnote'), url = $('.mk-url'), win = $('.win'), num = n => n.toLocaleString(d.documentElement.lang === 'ar' ? 'ar-EG' : 'en', { maximumFractionDigits: 1 });
@@ -31,8 +31,8 @@ if (sec) {
   show(false);
 }
 const me = d.querySelector('.yours'); if (me) {
-  const f = $('form', me), box = $('.ys', me), addr = $('.mk-url', me), a = $('a.btn', me), base = a.href.split('#')[0], ar = d.documentElement.lang === 'ar', re = fit(box, 1100); alive(box);
-  const draw = () => { const s = { ...fresh(), l: ar ? 1 : 0, n: f.n.value.trim().slice(0, 40), t: Object.hasOwn(TYPES, f.t.value) ? f.t.value : 'shop' }; box.innerHTML = render(s, me.dataset.base); re(); a.href = base + '#' + pack(s); addr.textContent = (s.n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-name') + '.com'; };
+  const f = $('form', me), box = $('.ys', me), addr = $('.mk-url', me), a = $('a.btn', me), base = a.href.split('#')[0], re = fit(box, 1200); alive(box);
+  const draw = () => { const s = { ...fresh(Object.hasOwn(TYPES, f.t.value) ? f.t.value : 'shop'), n: f.n.value.trim().slice(0, 40) }; put(box, s, me.dataset.base); re(); a.href = base + '#' + pack(s); addr.textContent = (s.n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-name') + '.com'; };
   f.addEventListener('input', draw); f.addEventListener('submit', e => { e.preventDefault(); location.href = a.href; }); draw();
 }
 

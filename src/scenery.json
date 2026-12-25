@@ -4,6 +4,9 @@
  "thing": "A single hand-drawn ink illustration of {p}. The whole object is visible, centred, with plain white background around it.",
  "room": "A hand-drawn ink illustration of {p}",
  "draw": {
+  "plank": {"size": [1024, 384], "p": "one single blank wooden arrow signboard pointing to the right, a long horizontal white painted plank with a pointed right end, thick black ink outline, wood grain only along the edges, two nails, completely empty white face, seen exactly from the front"},
+  "pole": {"size": [384, 1024], "p": "one tall straight old wooden signpost pole standing in a small pile of stones with a little grass, no signs on it, a small yellow round cap on top, seen exactly from the front"},
+  "billboard": {"size": [800, 512], "p": "one very large empty street billboard seen exactly from the front: a wide perfectly rectangular blank white panel in a thick black frame, four lamps on top bent over it, standing on two short steel posts with cross bracing at the bottom"},
   "paperq": {
    "size": [
     512,

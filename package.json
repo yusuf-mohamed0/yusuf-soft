@@ -13,6 +13,13 @@
     "@axe-core/playwright": "^4.14.1",
     "@fontsource-variable/alexandria": "^5.3.1",
     "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/barlow-condensed": "^6.0.0",
+    "@fontsource/bricolage-grotesque": "^6.0.0",
+    "@fontsource/fredoka": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@fontsource/italiana": "^6.0.0",
+    "@fontsource/syne": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.0",
     "esbuild": "^0.28.2",
     "playwright": "^1.66.1",
     "three": "^0.188.0"
