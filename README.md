@@ -72,6 +72,8 @@ Studio data stays in the browser it was typed into. Use **احفظ نسخة** to
 
 ## Contact details
 
+The site's address is `site.url` in `src/content.mjs` and nowhere else. To move: change it, run `npm run build`, publish `docs/` at the new address, then publish the output of `node src/move.mjs <empty folder>` at the old one so shared links keep working.
+
 `site.email` and `site.phone` in `src/content.mjs` are used in the footer, the closing sections and the start page. If the number changes, also change the readable version in the footer in `src/build.mjs`.
 
 ## Credits

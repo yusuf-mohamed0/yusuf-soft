@@ -1,6 +1,7 @@
 // All words on the website. Every string is [English, Arabic]; the build fails if either is missing.
 
 export const site = {
+  // The one place that holds our address. After changing it run npm run build; it reaches the emails, the studio and the search files too (src/move.mjs moves the old address).
   url: 'https://yusuf-mohamed0.github.io/yusuf-soft/',
   linkedin: 'https://www.linkedin.com/in/yusuf-mohamed0',
   github: 'https://github.com/yusuf-mohamed0',
