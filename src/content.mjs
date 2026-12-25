@@ -71,7 +71,7 @@ export const services = [
   },
 ];
 
-const TDS = ['Built by our founder, Yusuf Mohamed, as part of agency work', 'من تنفيذ مؤسسنا يوسف محمد ضمن العمل في وكالة'];
+const AGENCY = ['Built by our founder, Yusuf Mohamed, as part of agency work', 'من تنفيذ مؤسسنا يوسف محمد ضمن العمل في وكالة'];
 
 export const projects = [
   {
@@ -80,7 +80,7 @@ export const projects = [
     title: ['A skydive booking that feels like the jump', 'حجز قفزة يشبه القفزة نفسها'],
     line: ['Eight full-screen steps from choosing a flight to a confirmed place.', 'ثماني خطوات بملء الشاشة من اختيار الرحلة حتى تأكيد المكان.'],
     status: ['Design preview, bookings are simulated', 'معاينة تصميم والحجوزات فيها تجريبية'],
-    year: '2026', credit: TDS,
+    year: '2026', credit: AGENCY,
     tech: ['HTML, CSS, JavaScript', 'HTML وCSS وJavaScript'],
     link: 'https://yusuf-mohamed0.github.io/skydive-pharaohs-preview/', linkText: ['Open the preview', 'افتح المعاينة'],
     problem: ['Booking a jump involves a flight type, a drop zone, a date, the people jumping, camera options and payment. On one long form that is a lot to face, especially for a first-time jumper on a phone.', 'حجز القفزة يشمل نوع الرحلة وموقع القفز والتاريخ والمشاركين وخيارات التصوير والدفع. في نموذج واحد طويل يصبح ذلك كثيرًا، خصوصًا لمن يقفز أول مرة ويحجز من هاتفه.'],
@@ -100,7 +100,7 @@ export const projects = [
     title: ['A retreat site that answers questions before asking for money', 'موقع رحلات يجيب عن الأسئلة قبل أن يطلب الدفع'],
     line: ['Fifteen pages in English and fifteen in Arabic for a hosted travel brand.', 'خمس عشرة صفحة بالإنجليزية ومثلها بالعربية لعلامة رحلات مُستضافة.'],
     status: ['Client design preview', 'معاينة تصميم للعميل'],
-    year: '2026', credit: TDS,
+    year: '2026', credit: AGENCY,
     tech: ['HTML, CSS, JavaScript, planned for Odoo', 'HTML وCSS وJavaScript مع تخطيط للتنفيذ على Odoo'],
     link: 'https://yusuf-mohamed0.github.io/razways-preview/', linkText: ['Open the preview', 'افتح المعاينة'],
     problem: ['A week-long retreat is a personal purchase. People want to know who is hosting, who else is coming and whether it suits them before they look at a price.', 'رحلة تمتد أسبوعًا قرار شخصي. يريد الناس معرفة من يستضيفهم ومن سيشاركهم وهل تناسبهم الرحلة قبل النظر إلى السعر.'],
@@ -120,7 +120,7 @@ export const projects = [
     title: ['Monthly client reports that build themselves', 'تقارير شهرية للعملاء تُبنى تلقائيًا'],
     line: ['Collects advertising results on the first of the month and emails a finished 17-page PDF.', 'يجمع نتائج الإعلانات في أول الشهر ويرسل ملف PDF جاهزًا من 17 صفحة.'],
     status: ['Internal tool', 'أداة داخلية'],
-    year: '2026', credit: TDS,
+    year: '2026', credit: AGENCY,
     tech: ['Python, Jinja, SQLite, Meta Marketing API', 'Python وJinja وSQLite وMeta Marketing API'],
     problem: ['An agency reports to each client every month. By hand, that means opening each account, copying numbers and laying out the same document again.', 'ترسل الوكالة تقريرًا لكل عميل شهريًا. يدويًا يعني ذلك فتح كل حساب ونسخ الأرقام وتنسيق المستند نفسه من جديد.'],
     did: [
